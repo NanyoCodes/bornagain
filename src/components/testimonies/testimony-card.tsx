@@ -858,7 +858,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                                 </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left">
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase text-amber-600 text-left text-left"><Target className="h-5 w-5 mr-2 inline text-left" />Answered Prayer</DrawerTitle>
-                                    <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">The specific request that God has fulfilled.</DrawerDescription>
+                                    <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left">The specific request that God has fulfilled.</DrawerDescription>
                                 </DrawerHeader>
                             </div>
                             <ScrollArea className="flex-grow px-8 py-10 text-left text-left">
@@ -879,12 +879,12 @@ export const TestimonyCard = memo(function TestimonyCard({
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-left text-left">Swipe down to close</span>
                                     </div>
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left text-left" onClick={() => setIsCommentsOpen(false)}>
-                                        <X className="h-4 w-4 text-left" />
+                                        <X className="h-4 w-4 text-left text-left" />
                                     </Button>
                                 </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left">
-                                    <DrawerTitle className="text-2xl font-black font-headline uppercase text-left text-left">Responses</DrawerTitle>
-                                    <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left text-left">GATHERED JOY FOR {authorName}</DrawerDescription>
+                                    <DrawerTitle className="text-2xl font-black font-headline uppercase text-left text-left text-left text-left">Responses</DrawerTitle>
+                                    <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left text-left text-left">GATHERED JOY FOR {authorName}</DrawerDescription>
                                 </DrawerHeader>
                             </div>
                             <div className="flex-grow min-h-0 text-left">{isCommentsOpen && <CommentSection path={`testimonies/${testimony.id}/comments`} />}</div>
@@ -900,7 +900,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                                         <ChevronDown className="h-4 w-4 animate-bounce text-left text-left" />
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-emerald-700/60 text-left">Swipe to close</span>
                                     </div>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left text-left" onClick={() => setIsWitnessOpen(false)}>
+                                    <Button variant="outline" size="icon" className="rounded-full h-8 w-8 border bg-background text-left text-left" onClick={() => setIsWitnessOpen(false)}>
                                         <X className="h-4 w-4 text-left" />
                                     </Button>
                                 </div>
@@ -928,3 +928,4 @@ export const TestimonyCard = memo(function TestimonyCard({
   );
 });
 TestimonyCard.displayName = "TestimonyCard";
+

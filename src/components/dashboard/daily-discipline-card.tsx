@@ -332,14 +332,14 @@ export function DailyDisciplineCard() {
               <CardDescription className="text-xs font-medium text-left text-left text-left text-left">Your spiritual checklist for today.</CardDescription>
             </div>
             {currentDate && (
-              <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 text-left text-left text-left">
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 text-left text-left text-left">
                 {format(currentDate, 'PPPP')}
               </div>
             )}
           </div>
         </CardHeader>
         <CardContent className="space-y-6 text-left text-left">
-            <div className="space-y-4 text-left text-left text-left">
+            <div className="space-y-4 text-left text-left text-left text-left">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button 
