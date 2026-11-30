@@ -307,9 +307,9 @@ function WitnessSection({ testimonyId, testimonyAuthorId }: { testimonyId: strin
         <div className="space-y-8 text-left">
             {user && !isAuthor && (
                 <form onSubmit={handlePostWitness} className="space-y-4 p-6 bg-primary/5 rounded-[2rem] border-2 border-dashed border-primary/20 shadow-inner text-left">
-                    <div className="flex items-center gap-2 mb-1">
-                        <ShieldCheck className="h-4 w-4 text-primary" />
-                        <span className="text-[10px] font-black uppercase text-primary tracking-widest">Add Your Account</span>
+                    <div className="flex items-center gap-2 mb-1 text-left">
+                        <ShieldCheck className="h-4 w-4 text-primary text-left" />
+                        <span className="text-[10px] font-black uppercase text-primary tracking-widest text-left">Add Your Account</span>
                     </div>
                     <Textarea 
                         placeholder="I was there, I saw this miracle too..."
@@ -339,8 +339,8 @@ function WitnessSection({ testimonyId, testimonyAuthorId }: { testimonyId: strin
 
             <div className="space-y-6 text-left">
                 <div className="flex items-center gap-2 px-1 text-left">
-                    <Users className="h-4 w-4 text-primary" />
-                    <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground">The Cloud of Witnesses</h3>
+                    <Users className="h-4 w-4 text-primary text-left" />
+                    <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground text-left">The Cloud of Witnesses</h3>
                 </div>
                 
                 {loading ? (
@@ -351,11 +351,11 @@ function WitnessSection({ testimonyId, testimonyAuthorId }: { testimonyId: strin
                             <div key={w.id} className="flex gap-4 items-start p-4 rounded-3xl bg-muted/20 border text-left">
                                 <LiveAuthorAvatar userId={w.authorId} fallbackInitials={w.authorFirstName?.charAt(0)} className="h-10 w-10 border shadow-sm shrink-0" />
                                 <div className="min-w-0 flex-1 text-left">
-                                    <div className="flex justify-between items-baseline mb-1">
-                                        <p className="font-black text-sm uppercase tracking-tight">{w.authorFirstName} {w.authorLastName}</p>
-                                        <span className="text-[8px] font-bold text-muted-foreground uppercase opacity-60">{w.createdAt ? format(safeToDate(w.createdAt)!, 'MMM d') : 'Just now'}</span>
+                                    <div className="flex justify-between items-baseline mb-1 text-left">
+                                        <p className="font-black text-sm uppercase tracking-tight text-left">{w.authorFirstName} {w.authorLastName}</p>
+                                        <span className="text-[8px] font-bold text-muted-foreground uppercase opacity-60 text-left">{w.createdAt ? format(safeToDate(w.createdAt)!, 'MMM d') : 'Just now'}</span>
                                     </div>
-                                    <p className="text-sm text-muted-foreground leading-relaxed italic">&ldquo;{w.text}&rdquo;</p>
+                                    <p className="text-sm text-muted-foreground leading-relaxed italic text-left">&ldquo;{w.text}&rdquo;</p>
                                 </div>
                             </div>
                         ))}
@@ -594,7 +594,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                         <AvatarFallback className="bg-primary/10 text-primary font-bold text-left"><Users className="h-5 w-5 text-left" /></AvatarFallback>
                     </Avatar>
                 ) : (
-                    <LiveAuthorAvatar userId={String(testimony.authorId)} fallbackInitials={initials} className="h-11 w-11 sm:h-14 sm:w-14" />
+                    <LiveAuthorAvatar userId={String(testimony.authorId)} fallbackInitials={initials} className="h-10 w-10 sm:h-11 sm:w-11" />
                 )}
                 <div className="min-w-0 flex-1 text-left">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 min-w-0 text-left">
@@ -609,16 +609,6 @@ export const TestimonyCard = memo(function TestimonyCard({
                                 <Sparkles className="h-2 w-2 text-left" />
                                 {testimony.category}
                             </Badge>
-
-                            {testimony.witnessType && (
-                                <Badge variant="outline" className={cn(
-                                    "h-4 px-1.5 text-[7px] uppercase font-black tracking-tighter flex items-center gap-1 shrink-0 text-left",
-                                    testimony.witnessType === 'Beneficiary' ? "bg-primary/5 text-primary border-primary/20" : "bg-indigo-500/5 text-indigo-600 border-indigo-500/20"
-                                )}>
-                                    <User className="h-2 w-2 text-left" />
-                                    {testimony.witnessType}
-                                </Badge>
-                            )}
 
                             {isPartner && <Badge variant="secondary" className="h-4 px-1.5 text-[9px] uppercase font-bold tracking-tighter bg-primary/10 text-primary border-primary/20 shrink-0 text-left">Partner</Badge>}
                             {!isAuthor && !isPartner && currentUserProfile && (
@@ -642,12 +632,12 @@ export const TestimonyCard = memo(function TestimonyCard({
                 </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0 text-left text-left text-left">
-                <Button variant="outline" size="icon" className="h-10 w-10 rounded-full bg-background" onClick={handleShare}>
+                <Button variant="outline" size="icon" className="h-8 w-8 rounded-full bg-background" onClick={handleShare}>
                     <Share2 className="h-3.5 w-3.5" /><span className="sr-only text-left">Share</span>
                 </Button>
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
                             <MoreVertical className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
@@ -836,18 +826,18 @@ export const TestimonyCard = memo(function TestimonyCard({
             <AnimatePresence>
                 {showFullText && (
                     <Drawer open={showFullText} onOpenChange={setShowFullText}>
-                        <DrawerContent className="h-[95dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left">
+                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-muted/20 text-left text-left text-left text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2 opacity-40">
                                         <ChevronDown className="h-4 w-4 animate-bounce" />
                                         <span className="text-[8px] font-bold uppercase tracking-widest">Swipe to close</span>
                                     </div>
-                                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border bg-background" onClick={() => setShowFullText(false)}>
-                                        <X className="h-6 w-6" />
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background" onClick={() => setShowFullText(false)}>
+                                        <X className="h-4 w-4" />
                                     </Button>
                                 </div>
-                                <DrawerHeader className="text-left p-0 text-left text-left text-left text-left">
+                                <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left">
                                     <DrawerTitle className="text-2xl font-black font-headline text-left text-left text-left text-left text-left">Kingdom Testimony</DrawerTitle>
                                     <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left text-left text-left text-left text-left">BY {authorName} • {displayDate}</DrawerDescription>
                                 </DrawerHeader>
@@ -859,23 +849,23 @@ export const TestimonyCard = memo(function TestimonyCard({
                 {showFullPrayer && (
                     <Drawer open={showFullPrayer} onOpenChange={setShowFullPrayer}>
                         <DrawerContent className="h-auto max-h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left">
-                            <div className="p-8 border-b shrink-0 bg-amber-500/10 text-left text-left text-left text-left text-left text-left">
+                            <div className="p-8 border-b shrink-0 bg-amber-500/10 text-left text-left text-left text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2 opacity-40">
                                         <ChevronDown className="h-4 w-4 animate-bounce" />
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-amber-700/60">Swipe to close</span>
                                     </div>
-                                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border bg-background" onClick={() => setShowFullPrayer(false)}>
-                                        <X className="h-6 w-6" />
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background" onClick={() => setShowFullPrayer(false)}>
+                                        <X className="h-4 w-4" />
                                     </Button>
                                 </div>
-                                <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left text-left">
-                                    <DrawerTitle className="text-2xl font-black font-headline uppercase text-amber-600 text-left text-left text-left text-left text-left text-left"><Target className="h-5 w-5 mr-2 inline text-left text-left text-left text-left" />Answered Prayer</DrawerTitle>
-                                    <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left">The specific request that God has fulfilled.</DrawerDescription>
+                                <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left text-left text-left">
+                                    <DrawerTitle className="text-2xl font-black font-headline uppercase text-amber-600 text-left text-left text-left text-left text-left text-left"><Target className="h-5 w-5 mr-2 inline text-left text-left text-left text-left text-left" />Answered Prayer</DrawerTitle>
+                                    <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left">The specific request that God has fulfilled.</DrawerDescription>
                                 </DrawerHeader>
                             </div>
-                            <ScrollArea className="flex-grow px-8 py-10 text-left text-left text-left text-left text-left">
-                                <div className="text-base text-muted-foreground whitespace-pre-wrap leading-relaxed italic text-left text-left text-left text-left text-left">
+                            <ScrollArea className="flex-grow px-8 py-10 text-left text-left text-left text-left text-left text-left">
+                                <div className="text-base text-muted-foreground whitespace-pre-wrap leading-relaxed italic text-left text-left text-left text-left text-left text-left">
                                     {testimony.answeredPrayerContent}
                                 </div>
                             </ScrollArea>
@@ -884,12 +874,20 @@ export const TestimonyCard = memo(function TestimonyCard({
                 )}
                 {isCommentsOpen && (
                     <Drawer open={isCommentsOpen} onOpenChange={setIsCommentsOpen}>
-                        <DrawerContent className="h-[95dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left text-left">
+                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4 text-left">
+                                    <div className="flex items-center gap-2 opacity-40 text-left">
+                                        <ChevronDown className="h-4 w-4 animate-bounce text-left" />
+                                        <span className="text-[8px] font-bold uppercase tracking-widest text-left">Swipe down to close</span>
+                                    </div>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left" onClick={() => setIsCommentsOpen(false)}>
+                                        <X className="h-4 w-4 text-left" />
+                                    </Button>
+                                </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left">
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase text-left text-left text-left text-left text-left text-left">Responses</DrawerTitle>
                                     <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left text-left text-left text-left text-left">GATHERED JOY FOR {authorName}</DrawerDescription>
-                                    <div className="flex items-center gap-2 mt-4 text-left text-left text-left text-left text-left text-left"><ChevronDown className="h-3 w-3 text-muted-foreground animate-bounce text-left text-left text-left text-left text-left text-left" /><span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest text-center text-left text-left text-left text-left text-left">Swipe down to close</span></div>
                                 </DrawerHeader>
                             </div>
                             <div className="flex-grow min-h-0 text-left text-left text-left text-left">{isCommentsOpen && <CommentSection path={`testimonies/${testimony.id}/comments`} />}</div>
@@ -898,16 +896,24 @@ export const TestimonyCard = memo(function TestimonyCard({
                 )}
                 {isWitnessOpen && (
                     <Drawer open={isWitnessOpen} onOpenChange={setIsWitnessOpen}>
-                        <DrawerContent className="h-[95dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left">
+                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-emerald-500/10 text-left text-left text-left text-left text-left text-left">
-                                <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-2 opacity-40">
+                                        <ChevronDown className="h-4 w-4 animate-bounce" />
+                                        <span className="text-[8px] font-bold uppercase tracking-widest text-emerald-700/60">Swipe down to close</span>
+                                    </div>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background" onClick={() => setIsWitnessOpen(false)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                                <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left text-left text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left">
                                         <ShieldCheck className="h-4 w-4 text-emerald-600 text-left text-left text-left text-left text-left text-left" />
                                         <span className="text-[10px] font-black uppercase text-emerald-600 tracking-[0.3em] text-left text-left text-left text-left text-left text-left">Miracle Verification</span>
                                     </div>
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase text-left text-left text-left text-left text-left text-left">The Cloud of Witnesses</DrawerTitle>
                                     <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left">The testimony of two men is true.</DrawerDescription>
-                                    <div className="flex items-center gap-2 mt-4 text-left text-left text-left text-left text-left text-left"><ChevronDown className="h-3 w-3 text-muted-foreground animate-bounce text-left text-left text-left text-left text-left text-left" /><span className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest text-center text-left text-left text-left text-left text-left">Swipe down to close</span></div>
                                 </DrawerHeader>
                             </div>
                             <ScrollArea className="flex-grow min-h-0 text-left text-left text-left text-left text-left">

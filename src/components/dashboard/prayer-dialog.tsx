@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -40,6 +41,7 @@ import { Checkbox } from '../ui/checkbox';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useIsMobile } from '@/hooks/use-mobile';
+import Link from 'next/link';
 
 const prayerPoints = [
   {
@@ -242,13 +244,13 @@ function DialogBody({
             </div>
           </div>
 
-          {prayerLinks.length > 0 && (
+          {userProfile?.prayerLinks && userProfile.prayerLinks.length > 0 && (
             <div className="space-y-4 pt-6 border-t mt-4 text-left">
               <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left">
                 JOIN A PRAYER STREAM
               </h4>
               <div className="space-y-3 text-left">
-                {prayerLinks.map((link, index) => (
+                {userProfile.prayerLinks.map((link, index) => (
                   <Button
                     key={index}
                     variant="secondary"
@@ -327,7 +329,7 @@ export function PrayerDialog({
     return (
       <Drawer open={isOpen} onOpenChange={onOpenChange}>
         <DrawerContent
-          className="p-0 flex flex-col h-[95dvh] rounded-t-[2.5rem] text-left"
+          className="p-0 flex flex-col h-[85dvh] rounded-t-[2rem] text-left"
         >
           <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left">
             <DrawerHeader className="text-left p-0">
@@ -366,9 +368,6 @@ export function PrayerDialog({
             >
               MARK AS PRAYED
             </Button>
-            <p className="text-[10px] text-center text-muted-foreground mt-4 font-medium tracking-wide w-full text-center">
-                Complete all {prayerPoints.length} focus points to mark as finished.
-            </p>
           </div>
         </DrawerContent>
       </Drawer>
@@ -377,7 +376,7 @@ export function PrayerDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl flex flex-col max-h-[90vh] p-0 overflow-hidden text-left">
+      <DialogContent className="sm:max-w-xl flex flex-col h-[85vh] max-h-[85vh] p-0 overflow-hidden text-left">
         <div className="p-6 border-b shrink-0 text-left">
             <DialogHeader className="text-left">
                 <DialogTitle className="text-left">Secret Place</DialogTitle>

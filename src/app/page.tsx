@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
@@ -202,31 +203,31 @@ export default function LandingPage() {
       </nav>
 
       <main className="flex-grow pt-16">
-        <section className="relative h-[85vh] min-h-[500px] flex items-center justify-center overflow-hidden bg-zinc-950">
+        <section className="relative h-[70vh] min-h-[450px] flex items-center justify-center overflow-hidden bg-zinc-950">
           <div className="absolute inset-0 z-0">
              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-zinc-950 to-zinc-950" />
              <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_50%_50%,rgba(249,116,22,0.4),transparent_50%)]" />
           </div>
           <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center text-left">
-            <div className="max-w-4xl mx-auto space-y-8">
+            <div className="max-w-4xl mx-auto space-y-6">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
                 <div className="flex justify-center mb-4">
-                  <Badge className="bg-primary text-primary-foreground px-6 py-2 rounded-full font-black uppercase tracking-[0.2em] text-[10px] shadow-lg shadow-primary/20 border-none">
+                  <Badge className="bg-primary text-primary-foreground px-6 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] shadow-lg shadow-primary/20 border-none">
                     ENTER THE NEW LIFE
                   </Badge>
                 </div>
-                <h1 className="text-4xl sm:text-6xl md:text-8xl font-black font-headline text-white leading-[1.1] tracking-tighter text-balance text-center">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-black font-headline text-white leading-[1.1] tracking-tighter text-balance text-center">
                   Are you Born Again?
                 </h1>
-                <h2 className="text-primary text-sm sm:text-lg md:text-xl block mt-6 uppercase tracking-wider font-black px-4 text-center">
-                   The global Christian community and evangelism platform. Experience the joy of being BornAgain and reconciling the world to God.
+                <h2 className="text-primary text-sm sm:text-lg md:text-xl block mt-4 uppercase tracking-wider font-black px-4 text-center">
+                   The global Christian community and evangelism platform.
                 </h2>
-                <p className="mt-8 text-sm sm:text-lg text-white/60 font-medium max-xl mx-auto italic leading-relaxed text-pretty text-center">
+                <p className="mt-6 text-sm sm:text-lg text-white/60 font-medium max-w-2xl mx-auto italic leading-relaxed text-pretty text-center">
                   "Truly, truly, I say to you, unless one is born again he cannot see the kingdom of God." — John 3:3
                 </p>
               </motion.div>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
                 <Button asChild size="sm" className="h-10 px-8 text-[11px] font-black rounded-2xl shadow-xl shadow-primary/30 uppercase tracking-widest bg-primary hover:bg-primary/90 flex items-center justify-center text-center">
                   <Link href="/signup">I AM READY <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
@@ -430,7 +431,7 @@ export default function LandingPage() {
                             <div className="h-16 w-16 rounded-[1.5rem] bg-white/5 border border-white/10 flex items-center justify-center shadow-2xl text-left">
                                 <fact.icon className="h-8 w-8 text-primary text-left" />
                             </div>
-                            <div className="space-y-3 text-center text-left text-left">
+                            <div className="space-y-3 text-center text-left text-left text-left text-left">
                                 <h4 className="text-xl font-black uppercase tracking-tight text-center text-left">{fact.title}</h4>
                                 <p className="text-sm text-zinc-400 leading-relaxed font-medium text-balance text-center text-left">{fact.description}</p>
                                 <Badge variant="outline" className="mt-2 border-primary/20 text-primary uppercase font-bold tracking-widest text-[9px] mx-auto flex items-center justify-center w-fit text-left"> {fact.ref}</Badge>
@@ -447,7 +448,7 @@ export default function LandingPage() {
                     <div className="space-y-4 relative z-10 text-center text-left">
                         <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-center text-left">Caring for the One</h3>
                         <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed font-medium italic text-pretty text-center text-left">
-                            True spiritual success is measured by the depth of your care for those who are BornAgain. BornAgain makes it easy to stay present in the lives of your family and friends.
+                            True spiritual success is measured by the depth of your care for those who are BornAgain. BornAgain makes it easy to stay present in the lives of your family and friends, ensuring they grow deep in the Word and established in the Kingdom.
                         </p>
                     </div>
                     <div className="flex justify-center relative z-10 items-center text-left text-left">
@@ -501,7 +502,7 @@ export default function LandingPage() {
                                 "A sanctuary for the global redeemed."
                             ].map((item, i) => (
                                 <li key={i} className="flex items-start gap-3 group text-left">
-                                    <div className="mt-1 h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 group-hover:bg-primary transition-colors text-left text-left">
+                                    <div className="mt-1 h-5 w-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 group-hover:bg-primary transition-colors text-left">
                                         <Check className="h-3 w-3 text-primary group-hover:text-white text-left" />
                                     </div>
                                     <span className="text-sm sm:text-base font-bold text-muted-foreground group-hover:text-foreground transition-colors text-left">{item}</span>
@@ -545,7 +546,7 @@ export default function LandingPage() {
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1 }}
                   >
-                    <Card className="rounded-[2.5rem] border-none shadow-lg bg-card/50 backdrop-blur-sm group hover:bg-primary/5 transition-colors overflow-hidden text-left text-left text-left">
+                    <Card className="rounded-[2.5rem] border-none shadow-lg bg-card/50 backdrop-blur-sm group hover:bg-primary/5 transition-colors overflow-hidden text-left text-left text-left text-left">
                       <CardContent className="p-8 flex gap-6 text-left text-left text-left text-left">
                         <Quote className="h-10 w-10 text-primary opacity-20 shrink-0 mt-1 text-left text-left" />
                         <div className="min-w-0 flex-1 text-left text-left text-left">
