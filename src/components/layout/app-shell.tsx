@@ -741,7 +741,7 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
           >
               <div className={cn(
               "mx-auto h-full", 
-              (!isTakeoverPage || isMobile) ? "max-w-7xl p-3 md:p-6 pb-24 sm:pb-6" : "w-full flex flex-col" 
+              isTakeoverPage ? "w-full flex flex-col" : "max-w-7xl p-3 md:p-6 pb-24 sm:pb-6" 
               )}>
                   <PageTransition>{children}</PageTransition>
               </div>
