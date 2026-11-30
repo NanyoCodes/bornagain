@@ -144,6 +144,7 @@ function CartButton() {
   const { user } = useUser();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
   
   const cartQuery = useMemo(() => (user && firestore) ? query(collection(firestore, 'users', user.uid, 'cart')) : null, [user, firestore]);
@@ -203,7 +204,7 @@ function CartButton() {
                 ))}
                 <div className="pt-4 border-t border-dashed">
                     <Button asChild className="w-full h-12 rounded-xl font-black uppercase tracking-widest shadow-lg shadow-primary/20 text-center">
-                        <Link href="/marketplace/checkout" onClick={() => setIsOpen(false)}>PROCEED TO HUB</Link>
+                        <Link href="/marketplace/checkout" onClick={() => setIsOpen(false)}>PROCEED TO CART</Link>
                     </Button>
                 </div>
             </div>
@@ -218,6 +219,29 @@ function CartButton() {
         )}
     </div>
   );
+
+  if (isMobile) {
+    return (
+        <Drawer open={isOpen} onOpenChange={setIsOpen}>
+            <DrawerTrigger asChild>{trigger}</DrawerTrigger>
+            <DrawerContent className="h-auto max-h-[85dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
+                <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
+                    <div className="flex items-center gap-2 mb-1">
+                        <ShoppingCart className="h-5 w-5 text-primary" />
+                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em]">Kingdom Offering</span>
+                    </div>
+                    <DrawerHeader className="text-left flex-shrink-0">
+                        <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight">Kindness Package</DrawerTitle>
+                        <DrawerDescription className="text-sm font-medium mt-1">Review selection for gifting.</DrawerDescription>
+                    </DrawerHeader>
+                </div>
+                <ScrollArea className="flex-grow">
+                    {listContent}
+                </ScrollArea>
+            </DrawerContent>
+        </Drawer>
+    );
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -372,11 +396,11 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
                   )}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-64 rounded-[1.5rem] shadow-2xl p-2 border-none max-h-[70vh] overflow-y-auto no-scrollbar" align="end" forceMount>
+              <DropdownMenuContent className="w-56 rounded-[1.5rem] shadow-2xl p-2 border-none max-h-[70vh] overflow-y-auto no-scrollbar" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal p-4">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-black leading-none truncate uppercase tracking-tight">{user.displayName || 'User'}</p>
-                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">{user.email}</p>
+                    <p className="text-[10px] text-muted-foreground truncate">{user.email}</p>
                   </div>
                 </DropdownMenuLabel>
                 

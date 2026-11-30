@@ -107,10 +107,6 @@ interface DialogBodyProps {
   onOpenChange: (open: boolean) => void;
 }
 
-/**
- * DialogBody Component
- * Defined outside to prevent unmounting/remounting loop during state changes.
- */
 function DialogBody({ 
   userProfile, 
   checkedPrayers, 

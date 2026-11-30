@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useUser, useDoc, useFirestore, useCollection } from '@/firebase';
+import { useUser, useDoc, useUserProfile, useFirestore, useCollection } from '@/firebase';
 import { doc, serverTimestamp, writeBatch, collection, query, where, orderBy } from 'firebase/firestore';
 import type { UserProfile, Fellowship } from '@/lib/types';
 import { isToday, format } from 'date-fns';
