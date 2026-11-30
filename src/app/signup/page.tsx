@@ -1,3 +1,4 @@
+
 'use client';
 
 /**
@@ -174,7 +175,7 @@ export default function SignUpPage() {
                   {isGoogleLoading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin text-primary text-left text-left" />
                   ) : (
-                    <Icons.google className="mr-2 h-4 w-4 text-left text-left" />
+                    <Icons.google className="mr-2 h-4 w-4 text-left" />
                   )}
                   Google
               </Button>

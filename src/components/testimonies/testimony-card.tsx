@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from "react";
@@ -24,6 +25,7 @@ import {
   Users,
   Camera,
   X,
+  ChevronRight,
   ChevronDown,
   TrendingUp,
   Target,
@@ -796,7 +798,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                     <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left text-left text-left text-left">
                         <div className="p-0 text-left text-left text-left">
                             <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left">
-                                <TrendingUp className="h-5 w-5 text-indigo-600 text-left text-left text-left" />
+                                <TrendingUp className="h-5 w-5 text-indigo-600" />
                                 <span className="text-[10px] font-black uppercase text-indigo-600 tracking-[0.3em] text-left text-left text-left">Kingdom Promotion</span>
                             </div>
                             <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left">Boost Your Testimony</DrawerTitle>
@@ -836,6 +838,15 @@ export const TestimonyCard = memo(function TestimonyCard({
                     <Drawer open={showFullText} onOpenChange={setShowFullText}>
                         <DrawerContent className="h-[95dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-muted/20 text-left text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-2 opacity-40">
+                                        <ChevronDown className="h-4 w-4 animate-bounce" />
+                                        <span className="text-[8px] font-bold uppercase tracking-widest">Swipe to close</span>
+                                    </div>
+                                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border bg-background" onClick={() => setShowFullText(false)}>
+                                        <X className="h-6 w-6" />
+                                    </Button>
+                                </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left text-left text-left">
                                     <DrawerTitle className="text-2xl font-black font-headline text-left text-left text-left text-left text-left">Kingdom Testimony</DrawerTitle>
                                     <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left text-left text-left text-left text-left">BY {authorName} • {displayDate}</DrawerDescription>
@@ -849,6 +860,15 @@ export const TestimonyCard = memo(function TestimonyCard({
                     <Drawer open={showFullPrayer} onOpenChange={setShowFullPrayer}>
                         <DrawerContent className="h-auto max-h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-amber-500/10 text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="flex items-center gap-2 opacity-40">
+                                        <ChevronDown className="h-4 w-4 animate-bounce" />
+                                        <span className="text-[8px] font-bold uppercase tracking-widest text-amber-700/60">Swipe to close</span>
+                                    </div>
+                                    <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border bg-background" onClick={() => setShowFullPrayer(false)}>
+                                        <X className="h-6 w-6" />
+                                    </Button>
+                                </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left text-left text-left text-left text-left">
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase text-amber-600 text-left text-left text-left text-left text-left text-left"><Target className="h-5 w-5 mr-2 inline text-left text-left text-left text-left" />Answered Prayer</DrawerTitle>
                                     <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left">The specific request that God has fulfilled.</DrawerDescription>
