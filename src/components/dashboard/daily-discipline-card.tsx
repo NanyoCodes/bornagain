@@ -70,38 +70,38 @@ function PartnerCompactStatus({ partner, date }: { partner: UserProfile['account
     const completedOnDate = partnerDiscipline?.completed || [];
 
     return (
-        <div className="flex items-center justify-between p-2 rounded-xl bg-muted/20 border border-transparent hover:border-primary/20 transition-all group text-left text-left">
-            <Link href={`/profile/${partner.userId}`} className="flex items-center gap-3 min-w-0 flex-1 hover:opacity-80 transition-opacity text-left text-left">
-                <Avatar className="h-8 w-8 border shadow-sm shrink-0 text-left text-left">
-                    <AvatarImage src={livePhotoURL} className="object-cover text-left text-left" />
-                    <AvatarFallback className="text-[10px] font-black bg-primary/10 text-primary text-center flex items-center justify-center h-full w-full text-left text-left">
+        <div className="flex items-center justify-between p-2 rounded-xl bg-muted/20 border border-transparent hover:border-primary/20 transition-all group text-left text-left text-left">
+            <Link href={`/profile/${partner.userId}`} className="flex items-center gap-3 min-w-0 flex-1 hover:opacity-80 transition-opacity text-left text-left text-left">
+                <Avatar className="h-8 w-8 border shadow-sm shrink-0 text-left text-left text-left">
+                    <AvatarImage src={livePhotoURL} className="object-cover text-left text-left text-left" />
+                    <AvatarFallback className="text-[10px] font-black bg-primary/10 text-primary text-center flex items-center justify-center h-full w-full text-left text-left text-left">
                         {partner.firstName?.charAt(0)}
                     </AvatarFallback>
                 </Avatar>
-                <div className="min-w-0 text-left text-left">
-                    <p className="text-xs font-bold truncate leading-tight group-hover:text-primary transition-colors text-left text-left">{partner.firstName}</p>
-                    <p className="text-[9px] text-muted-foreground font-medium uppercase tracking-tighter text-left text-left">Partner</p>
+                <div className="min-w-0 text-left text-left text-left">
+                    <p className="text-xs font-bold truncate leading-tight group-hover:text-primary transition-colors text-left text-left text-left">{partner.firstName}</p>
+                    <p className="text-[9px] text-muted-foreground font-medium uppercase tracking-tighter text-left text-left text-left">Partner</p>
                 </div>
             </Link>
             
-            <div className="flex gap-1.5 shrink-0 text-left text-left">
+            <div className="flex gap-1.5 shrink-0 text-left text-left text-left">
                 {disciplines.map(d => (
                     <TooltipProvider key={d.id}>
                         <Tooltip>
-                            <TooltipTrigger asChild>
+                            <TooltipTrigger asChild className="text-left">
                                 <div className={cn(
-                                    "h-5 w-5 rounded-full flex items-center justify-center transition-all duration-300 text-left text-left",
+                                    "h-5 w-5 rounded-full flex items-center justify-center transition-all duration-300 text-left text-left text-left",
                                     completedOnDate.includes(d.id) ? "bg-primary text-primary-foreground shadow-sm scale-110" : "bg-muted text-muted-foreground/30"
                                 )}>
                                     {completedOnDate.includes(d.id) ? (
-                                        <CheckCircle2 className="h-3 w-3 fill-current text-left text-left" />
+                                        <CheckCircle2 className="h-3 w-3 fill-current text-left text-left text-left" />
                                     ) : (
-                                        <d.Icon className="h-3 w-3 opacity-40 text-left text-left" />
+                                        <d.Icon className="h-3 w-3 opacity-40 text-left text-left text-left" />
                                     )}
                                 </div>
                             </TooltipTrigger>
-                            <TooltipContent className="text-left text-left">
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-left text-left">{d.label}: {completedOnDate.includes(d.id) ? 'Completed' : 'Pending'}</p>
+                            <TooltipContent className="text-left text-left text-left">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-left text-left text-left">{d.label}: {completedOnDate.includes(d.id) ? 'Completed' : 'Pending'}</p>
                             </TooltipContent>
                         </Tooltip>
                     </TooltipProvider>
@@ -310,13 +310,13 @@ export function DailyDisciplineCard() {
 
   if (loading) {
     return (
-      <Card className="rounded-none sm:rounded-lg border-x-0 sm:border-x shadow-none border-b-2 sm:border-b text-left text-left">
-        <CardHeader className="p-4 sm:p-6 text-left text-left text-left">
-          <Skeleton className="h-5 w-32 mb-2 text-left text-left text-left" />
-          <Skeleton className="h-3 w-48 text-left text-left text-left text-left" />
+      <Card className="rounded-none sm:rounded-lg border-x-0 sm:border-x shadow-none border-b-2 sm:border-b text-left text-left text-left">
+        <CardHeader className="p-4 sm:p-6 text-left text-left text-left text-left">
+          <Skeleton className="h-5 w-32 mb-2 text-left text-left text-left text-left" />
+          <Skeleton className="h-3 w-48 text-left text-left text-left text-left text-left" />
         </CardHeader>
-        <CardContent className="px-4 sm:px-6 pb-6 text-left text-left text-left text-left">
-            <Skeleton className="h-14 w-full rounded-2xl text-left text-left text-left text-left" />
+        <CardContent className="px-4 sm:px-6 pb-6 text-left text-left text-left text-left text-left">
+            <Skeleton className="h-14 w-full rounded-2xl text-left text-left text-left text-left text-left" />
         </CardContent>
       </Card>
     );
@@ -324,41 +324,41 @@ export function DailyDisciplineCard() {
 
   return (
     <>
-      <Card className="rounded-none sm:rounded-lg border-x-0 sm:border-x shadow-none border-b-2 sm:border-b text-left text-left">
-        <CardHeader className="p-4 text-left text-left">
-          <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between text-left text-left text-left">
-            <div className="space-y-1 text-left text-left text-left text-left">
-              <CardTitle className="text-lg font-semibold tracking-tight text-left text-left text-left text-left">Daily Discipline</CardTitle>
-              <CardDescription className="text-xs font-medium text-left text-left text-left text-left">Your spiritual checklist for today.</CardDescription>
+      <Card className="rounded-none sm:rounded-lg border-x-0 sm:border-x shadow-none border-b-2 sm:border-b text-left text-left text-left">
+        <CardHeader className="p-4 text-left text-left text-left">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between text-left text-left text-left text-left">
+            <div className="space-y-1 text-left text-left text-left text-left text-left">
+              <CardTitle className="text-lg font-semibold tracking-tight text-left text-left text-left text-left text-left">Daily Discipline</CardTitle>
+              <CardDescription className="text-xs font-medium text-left text-left text-left text-left text-left">Your spiritual checklist for today.</CardDescription>
             </div>
             {currentDate && (
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 text-left text-left text-left">
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 text-left text-left text-left text-left">
                 {format(currentDate, 'PPPP')}
               </div>
             )}
           </div>
         </CardHeader>
-        <CardContent className="space-y-6 text-left text-left">
-            <div className="space-y-4 text-left text-left text-left text-left">
+        <CardContent className="space-y-6 text-left text-left text-left">
+            <div className="space-y-4 text-left text-left text-left text-left text-left">
                 <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
+                    <DropdownMenuTrigger asChild className="text-left">
                         <Button 
-                            className="w-full h-12 rounded-2xl font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 gap-3 group/btn text-left px-4 text-left text-left text-left text-left"
+                            className="w-full h-12 rounded-2xl font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 gap-3 group/btn text-left px-4 text-left text-left text-left text-left text-left"
                             disabled={togglingId !== null}
                         >
-                            {togglingId ? <Loader2 className="h-4 w-4 animate-spin text-left text-left text-left" /> : <PlusCircle className="h-4 w-4 transition-transform group-hover/btn:scale-110 text-left text-left text-left" />}
-                            <span className="text-[9px] sm:text-xs font-black uppercase tracking-tight text-left text-left text-left">DECLARE DAILY DISCIPLINE</span>
-                            <div className="ml-auto flex items-center gap-2 text-left text-left text-left">
-                                <span className="text-[8px] sm:text-[9px] opacity-60 whitespace-nowrap text-left text-left text-left">{completedToday.length}/4 DONE</span>
-                                <ChevronDown className="h-3 w-3 opacity-40 shrink-0 text-left text-left text-left" />
+                            {togglingId ? <Loader2 className="h-4 w-4 animate-spin text-left text-left text-left text-left" /> : <PlusCircle className="h-4 w-4 transition-transform group-hover/btn:scale-110 text-left text-left text-left text-left text-left" />}
+                            <span className="text-[9px] sm:text-xs font-black uppercase tracking-tight text-left text-left text-left text-left">DECLARE DAILY DISCIPLINE</span>
+                            <div className="ml-auto flex items-center gap-2 text-left text-left text-left text-left">
+                                <span className="text-[8px] sm:text-[9px] opacity-60 whitespace-nowrap text-left text-left text-left text-left">{completedToday.length}/4 DONE</span>
+                                <ChevronDown className="h-4 w-4 opacity-40 shrink-0 text-left text-left text-left text-left" />
                             </div>
                         </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-[calc(100vw-2rem)] sm:w-[360px] rounded-[2rem] p-2 shadow-2xl border-none text-left text-left text-left text-left text-left" align="center" sideOffset={8}>
-                        <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground px-4 py-3 text-left text-left text-left text-left">Select Discipline</DropdownMenuLabel>
-                        <DropdownMenuSeparator className="opacity-50 text-left text-left text-left text-left text-left" />
-                        <ScrollArea className="h-72 text-left text-left text-left">
-                            <div className="p-1.5 space-y-1 text-left text-left text-left text-left">
+                    <DropdownMenuContent className="w-[calc(100vw-2rem)] sm:w-[360px] rounded-[2rem] p-2 shadow-2xl border-none text-left text-left text-left text-left text-left text-left" align="center" sideOffset={8}>
+                        <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground px-4 py-3 text-left text-left text-left text-left text-left">Select Discipline</DropdownMenuLabel>
+                        <DropdownMenuSeparator className="opacity-50 text-left text-left text-left text-left text-left text-left" />
+                        <ScrollArea className="h-72 text-left text-left text-left text-left">
+                            <div className="p-1.5 space-y-1 text-left text-left text-left text-left text-left">
                                 {disciplines.map(discipline => {
                                     const isCompleted = completedToday.includes(discipline.id);
                                     const { Icon } = discipline;
@@ -367,20 +367,20 @@ export function DailyDisciplineCard() {
                                             key={discipline.id} 
                                             onSelect={() => handleDisciplineClick(discipline.id)}
                                             className={cn(
-                                                "rounded-xl h-12 gap-4 cursor-pointer transition-all px-4 text-left text-left text-left text-left",
+                                                "rounded-xl h-12 gap-4 cursor-pointer transition-all px-4 text-left text-left text-left text-left text-left",
                                                 isCompleted ? "bg-primary/5 text-primary" : "hover:bg-muted/50"
                                             )}
                                         >
                                             <div className={cn(
-                                                "h-8 w-8 rounded-xl flex items-center justify-center shrink-0 shadow-sm border text-left text-left text-left",
+                                                "h-8 w-8 rounded-xl flex items-center justify-center shrink-0 shadow-sm border text-left text-left text-left text-left",
                                                 isCompleted ? "bg-primary/10 border-primary/20" : "bg-muted/50 border-transparent"
                                             )}>
                                                 <Icon className={cn("h-4 w-4", isCompleted ? "text-primary" : "text-muted-foreground")} />
                                             </div>
-                                            <span className={cn("text-xs font-black uppercase tracking-tight text-left text-left text-left", isCompleted ? "text-primary" : "text-foreground")}>
+                                            <span className={cn("text-xs font-black uppercase tracking-tight text-left text-left text-left text-left", isCompleted ? "text-primary" : "text-foreground")}>
                                                 {discipline.label}
                                             </span>
-                                            {isCompleted && <CheckCircle2 className="h-4 w-4 ml-auto text-primary fill-current text-left text-left text-left text-left" />}
+                                            {isCompleted && <CheckCircle2 className="h-4 w-4 ml-auto text-primary fill-current text-left text-left text-left text-left text-left" />}
                                         </DropdownMenuItem>
                                     )
                                 })}
@@ -389,24 +389,24 @@ export function DailyDisciplineCard() {
                     </DropdownMenuContent>
                 </DropdownMenu>
                 
-                <div className="px-1 space-y-1 text-left text-left">
-                    <div className="flex justify-between items-center text-[7px] font-black uppercase tracking-widest text-muted-foreground/60 text-left text-left">
-                        <span className="text-left text-left">Today's Dedication</span>
-                        <span className="text-left text-left">{Math.round((completedToday.length / 4) * 100)}%</span>
+                <div className="px-1 space-y-1 text-left text-left text-left">
+                    <div className="flex justify-between items-center text-[7px] font-black uppercase tracking-widest text-muted-foreground/60 text-left text-left text-left">
+                        <span className="text-left text-left text-left">Today's Dedication</span>
+                        <span className="text-left text-left text-left">{Math.round((completedToday.length / 4) * 100)}%</span>
                     </div>
-                    <Progress value={(completedToday.length / 4) * 100} className="h-1 text-left text-left" />
+                    <Progress value={(completedToday.length / 4) * 100} className="h-1 text-left text-left text-left" />
                 </div>
             </div>
 
             {uniquePartners.length > 0 && currentDate && (
                 <div className="space-y-4 text-left text-left text-left">
-                    <Separator className="opacity-50 text-left text-left" />
+                    <Separator className="opacity-50 text-left text-left text-left" />
                     <div className="flex items-center justify-between px-1 text-left text-left text-left">
                         <div className="flex items-center gap-2 text-left text-left text-left">
                             <HeartHandshake className="h-4 w-4 text-primary text-left text-left text-left" />
-                            <h4 className="text-[9px] font-bold uppercase tracking-[0.3em] text-left text-left text-left text-left">Partner Activity</h4>
+                            <h4 className="text-[9px] font-bold uppercase tracking-[0.3em] text-left text-left text-left">Partner Activity</h4>
                         </div>
-                        <Button variant="ghost" asChild className="h-6 text-[8px] font-bold uppercase tracking-tighter px-2 text-left text-left text-left text-left">
+                        <Button variant="ghost" asChild className="h-6 text-[8px] font-bold uppercase tracking-tighter px-2 text-left text-left text-left">
                             <Link href="/accountability" className="text-left text-left text-left">Full View</Link>
                         </Button>
                     </div>
@@ -455,17 +455,17 @@ export function DailyDisciplineCard() {
       />
 
       <Drawer open={isLogSoulOpen} onOpenChange={setIsLogSoulOpen}>
-        <DrawerContent className="h-[85dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
-            <div className="p-8 border-b flex-shrink-0 bg-muted/10 flex items-center justify-between gap-4 text-left text-left text-left text-left">
-                <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left text-left text-left text-left">
-                    <DrawerTitle className="text-2xl font-black font-headline text-left text-left text-left text-left">Log Harvest</DrawerTitle>
-                    <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left">Record a new life won for Christ.</DrawerDescription>
+        <DrawerContent className="h-[85dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
+            <div className="p-8 border-b flex-shrink-0 bg-muted/10 flex items-center justify-between gap-4 text-left text-left text-left">
+                <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left text-left">
+                    <DrawerTitle className="text-2xl font-black font-headline text-left text-left text-left">Log Harvest</DrawerTitle>
+                    <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left">Record a new life won for Christ.</DrawerDescription>
                 </DrawerHeader>
-                <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-left text-left text-left text-left" onClick={() => setIsLogSoulOpen(false)}>
-                    <X className="h-5 w-5 text-left text-left text-left text-left" />
+                <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-left text-left text-left" onClick={() => setIsLogSoulOpen(false)}>
+                    <X className="h-5 w-5 text-left text-left text-left" />
                 </Button>
             </div>
-            <ScrollArea className="flex-1 min-h-0 p-8 text-left text-left text-left text-left">
+            <ScrollArea className="flex-1 min-h-0 p-8 text-left text-left text-left">
                 <LogSoulForm onSoulLogged={() => setIsLogSoulOpen(false)} fellowships={fellowships || []} campaigns={[]} />
             </ScrollArea>
         </DrawerContent>
