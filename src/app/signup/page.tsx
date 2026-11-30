@@ -141,8 +141,8 @@ export default function SignUpPage() {
 
   return (
     <AuthLayout>
-      <div className="space-y-6 text-left text-left text-left text-left text-left text-left">
-        <div className="grid gap-2 text-left text-left text-left text-left text-left text-left">
+      <div className="space-y-6 text-left text-left text-left text-left text-left text-left text-left">
+        <div className="grid gap-2 text-left text-left text-left text-left text-left text-left text-left">
           <h1 className="text-2xl md:text-4xl font-black font-headline tracking-tight uppercase text-left text-left text-left text-left">Registration</h1>
           <p className="text-balance text-muted-foreground font-medium text-sm text-left text-left text-left text-left">
             Register as a <span className="text-primary font-bold text-left text-left text-left">Personal</span>, <span className="text-primary font-bold text-left text-left text-left">Church</span>, or <span className="text-primary font-bold text-left text-left text-left">Corporate</span> account to start mobilizing for the Kingdom.

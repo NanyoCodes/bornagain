@@ -248,16 +248,16 @@ function DialogBody({
               <h4 className="font-bold text-[10px] uppercase tracking-[0.2em] text-muted-foreground ml-1">
                 JOIN A PRAYER STREAM
               </h4>
-              <div className="space-y-3 text-left text-left">
+              <div className="space-y-3 text-left">
                 {userProfile.prayerLinks.map((link, index) => (
                   <Button
                     key={index}
                     variant="secondary"
-                    className="w-full justify-start h-12 rounded-2xl px-5 font-bold transition-transform active:scale-95 text-left text-left"
+                    className="w-full justify-start h-12 rounded-2xl px-5 font-bold transition-transform active:scale-95 text-left"
                     onClick={() => handleLinkClick(link.url)}
                   >
                     <PlayCircle className="mr-3 h-5 w-5 text-primary text-left" />
-                    <span className="truncate text-left text-left">{link.name}</span>
+                    <span className="truncate text-left">{link.name}</span>
                   </Button>
                 ))}
               </div>
@@ -332,19 +332,19 @@ export function PrayerDialog({
         >
           <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left">
             <DrawerHeader className="text-left p-0 text-left text-left">
-                <div className="flex items-center gap-3 mb-1 text-left text-left text-left">
+                <div className="flex items-center gap-3 mb-1 text-left text-left">
                     <div className="h-10 w-10 rounded-2xl bg-primary/10 flex items-center justify-center text-left text-left">
                         <Zap className="h-5 w-5 text-primary fill-current text-left text-left" />
                     </div>
                     <DrawerTitle className="text-2xl font-black font-headline text-left text-left">Secret Place</DrawerTitle>
                 </div>
-                <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left">
+                <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">
                   Communing with the Father in the secret place.
                 </DrawerDescription>
             </DrawerHeader>
           </div>
-          <ScrollArea className="flex-grow px-8 text-left text-left text-left text-left">
-            <div className="py-6 text-left text-left text-left">
+          <ScrollArea className="flex-grow px-8 text-left text-left">
+            <div className="py-6 text-left text-left">
               <DialogBody 
                 userProfile={userProfile}
                 checkedPrayers={checkedPrayers}
@@ -358,12 +358,12 @@ export function PrayerDialog({
               />
             </div>
           </ScrollArea>
-          <div className="p-8 border-t flex-shrink-0 bg-background/80 backdrop-blur-sm text-left text-left text-left text-left">
+          <div className="p-8 border-t flex-shrink-0 bg-background/80 backdrop-blur-sm text-left text-left">
             <Button
               onClick={handleComplete}
               disabled={checkedPrayers.length < prayerPoints.length}
               size="lg"
-              className="w-full h-14 text-xl font-black rounded-2xl shadow-xl shadow-primary/20 text-center text-center text-center text-center"
+              className="w-full h-14 text-xl font-black rounded-2xl shadow-xl shadow-primary/20 text-center"
             >
               MARK AS PRAYED
             </Button>
@@ -375,16 +375,16 @@ export function PrayerDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl flex flex-col h-[85vh] max-h-[85vh] p-0 overflow-hidden text-left text-left text-left">
-        <div className="p-6 border-b shrink-0 text-left text-left text-left text-left">
-            <DialogHeader className="text-left text-left text-left text-left text-left">
-                <DialogTitle className="text-left text-left text-left text-left">Secret Place</DialogTitle>
-                <DialogDescription className="text-left text-left text-left text-left">Communing with the Father in the secret place.</DialogDescription>
+      <DialogContent className="sm:max-w-xl flex flex-col h-[85vh] max-h-[85vh] p-0 overflow-hidden text-left text-left">
+        <div className="p-6 border-b shrink-0 text-left text-left">
+            <DialogHeader className="text-left text-left">
+                <DialogTitle className="text-left text-left">Secret Place</DialogTitle>
+                <DialogDescription className="text-left text-left text-left">Communing with the Father in the secret place.</DialogDescription>
             </DialogHeader>
         </div>
-        <div className="flex-1 min-h-0 text-left text-left text-left">
-          <ScrollArea className="h-full px-6 text-left text-left text-left text-left">
-              <div className="py-6 text-left text-left text-left">
+        <div className="flex-1 min-h-0 text-left text-left">
+          <ScrollArea className="h-full px-6 text-left text-left">
+              <div className="py-6 text-left text-left">
                 <DialogBody 
                   userProfile={userProfile}
                   checkedPrayers={checkedPrayers}
@@ -399,11 +399,11 @@ export function PrayerDialog({
               </div>
           </ScrollArea>
         </div>
-        <div className="flex-shrink-0 p-6 border-t text-left text-left text-left text-left">
+        <div className="flex-shrink-0 p-6 border-t text-left text-left">
           <Button
             onClick={handleComplete}
             disabled={checkedPrayers.length < prayerPoints.length}
-            className="w-full h-12 font-bold text-lg text-center text-center text-center text-center"
+            className="w-full h-12 font-bold text-lg text-center"
           >
             Mark as Prayed
           </Button>
