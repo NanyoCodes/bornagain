@@ -327,9 +327,9 @@ export function DailyDisciplineCard() {
       <Card className="rounded-none sm:rounded-lg border-x-0 sm:border-x shadow-none border-b-2 sm:border-b text-left text-left">
         <CardHeader className="p-4 text-left text-left">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between text-left text-left text-left">
-            <div className="space-y-1 text-left text-left text-left">
-              <CardTitle className="text-lg font-semibold tracking-tight text-left text-left text-left">Daily Discipline</CardTitle>
-              <CardDescription className="text-xs font-medium text-left text-left text-left">Your spiritual checklist for today.</CardDescription>
+            <div className="space-y-1 text-left text-left text-left text-left">
+              <CardTitle className="text-lg font-semibold tracking-tight text-left text-left text-left text-left">Daily Discipline</CardTitle>
+              <CardDescription className="text-xs font-medium text-left text-left text-left text-left">Your spiritual checklist for today.</CardDescription>
             </div>
             {currentDate && (
               <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 text-left text-left text-left">

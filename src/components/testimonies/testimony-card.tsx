@@ -384,20 +384,6 @@ function WitnessSection({ testimonyId, testimonyAuthorId }: { testimonyId: strin
     );
 }
 
-export function getStatusClasses(status: FollowUpStatus | undefined): string {
-    if (!status) return 'bg-secondary text-secondary-foreground border-border';
-    switch (status) {
-        case 'New':
-            return 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-500';
-        case 'Contacted':
-            return 'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-500';
-        case 'Established':
-            return 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-500';
-        default:
-            return 'bg-secondary text-secondary-foreground border-border';
-    }
-}
-
 export const TestimonyCard = memo(function TestimonyCard({ 
   testimony, 
   onDelete, 
@@ -837,7 +823,7 @@ export const TestimonyCard = memo(function TestimonyCard({
             <AnimatePresence>
                 {showFullText && (
                     <Drawer open={showFullText} onOpenChange={setShowFullText}>
-                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
+                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-muted/20 text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left text-left">
@@ -859,7 +845,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                 )}
                 {showFullPrayer && (
                     <Drawer open={showFullPrayer} onOpenChange={setShowFullPrayer}>
-                        <DrawerContent className="h-auto max-h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
+                        <DrawerContent className="h-auto max-h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-amber-500/10 text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left">
@@ -885,7 +871,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                 )}
                 {isCommentsOpen && (
                     <Drawer open={isCommentsOpen} onOpenChange={setIsCommentsOpen}>
-                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
+                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left text-left">
@@ -893,7 +879,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-left text-left">Swipe down to close</span>
                                     </div>
                                     <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left text-left" onClick={() => setIsCommentsOpen(false)}>
-                                        <X className="h-4 w-4 text-left text-left" />
+                                        <X className="h-4 w-4 text-left" />
                                     </Button>
                                 </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left">
@@ -907,7 +893,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                 )}
                 {isWitnessOpen && (
                     <Drawer open={isWitnessOpen} onOpenChange={setIsWitnessOpen}>
-                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
+                        <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
                             <div className="p-8 border-b shrink-0 bg-emerald-500/10 text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left">
