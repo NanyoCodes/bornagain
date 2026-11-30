@@ -245,7 +245,6 @@ function CartButton() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl flex flex-col max-h-[90dvh] text-left">
         <div className="p-8 border-b bg-muted/10 shrink-0">
             <div className="flex items-center gap-2 mb-1">
@@ -741,7 +740,7 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
           >
               <div className={cn(
               "mx-auto h-full text-left", 
-              isTakeoverPage ? "w-full flex flex-col" : "max-w-7xl p-3 md:p-6 pb-24 sm:pb-6" 
+              isTakeoverPage ? "w-full flex flex-col h-full" : "max-w-7xl p-3 md:p-6 pb-24 sm:pb-6" 
               )}>
                   <PageTransition>{children}</PageTransition>
               </div>

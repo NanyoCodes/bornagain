@@ -243,7 +243,7 @@ export default function ChatPageClient({ chatId }: { chatId: string }) {
                 ) : null}
             </div>
 
-            <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto min-h-0 bg-muted/5 relative overscroll-contain text-left">
+            <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto min-h-0 bg-muted/5 relative overscroll-contain text-left scrollbar-hide">
                 <div className="px-4 py-8 space-y-2">
                     {!loading && messages?.length === 0 && (
                         <div className="flex flex-col items-center justify-center py-20 text-center opacity-40 text-left">
