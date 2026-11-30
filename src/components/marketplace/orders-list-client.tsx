@@ -407,7 +407,7 @@ export default function OrdersListClient() {
                     </div>
                     <div className="flex flex-col items-end gap-3 shrink-0">
                          <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 border-t sm:border-t-0 pt-4 sm:pt-0 w-full sm:w-auto">
-                            <p className="text-[9px] font-black uppercase text-muted-foreground tracking-widest sm:hidden">KINGDOM VALUE</p>
+                            <p className="text-[9px] font-black uppercase text-muted-foreground tracking-widest sm:hidden">TOTAL</p>
                             <p className="text-2xl sm:text-3xl font-black text-primary tracking-tighter">{orderSymbol}{(order.price + (order.deliveryFee || 0)).toLocaleString()}</p>
                         </div>
                         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
