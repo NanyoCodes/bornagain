@@ -240,15 +240,15 @@ function CheckoutPageContent() {
                     const soulUserRef = doc(firestore, `users/${user.uid}/souls`, item.soulId);
                     const globalSoulRef = doc(firestore, 'souls', item.soulId);
                     
-                    // Using set with merge true is more robust as it handles documents that might not exist yet
-                    batch.set(soulUserRef, { 
+                    // Crucial: Must include userId to satisfy create rule if doc doesn't exist during merge
+                    const historyUpdate = { 
+                        userId: user.uid,
                         followUpLog: arrayUnion(logEntry), 
                         lastUpdatedAt: serverTimestamp() 
-                    }, { merge: true });
-                    batch.set(globalSoulRef, { 
-                        followUpLog: arrayUnion(logEntry), 
-                        lastUpdatedAt: serverTimestamp() 
-                    }, { merge: true });
+                    };
+
+                    batch.set(soulUserRef, historyUpdate, { merge: true });
+                    batch.set(globalSoulRef, historyUpdate, { merge: true });
                 }
 
                 const cartItemRef = doc(firestore, 'users', user.uid, 'cart', item.id);

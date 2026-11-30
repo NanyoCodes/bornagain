@@ -255,6 +255,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
     const actionId = searchParams?.get('actionId') || null;
     
     const { user, loading: userLoading } = useUser();
+    const { userProfile } = useUserProfile();
     const firestore = useFirestore();
     const { toast } = useToast();
     const router = useRouter();
@@ -700,7 +701,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             )}
 
             <Dialog open={isAddMealOpen} onOpenChange={setIsAddMealOpen}>
-                <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl flex flex-col max-h-[90vh] text-left">
+                <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl flex flex-col max-h-[90vh] text-left text-left text-left">
                     <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left">
                         <DialogHeader className="p-0 text-left">
                             <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">{addLabel}</DialogTitle>
@@ -711,8 +712,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             </Dialog>
 
             <Dialog open={!!itemToEdit} onOpenChange={(open) => !open && setItemToEdit(null)}>
-                <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl flex flex-col max-h-[90vh] text-left">
-                    <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left">
+                <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl flex flex-col max-h-[90vh] text-left text-left text-left">
+                    <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left">
                         <DialogHeader className="p-0 text-left">
                             <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">{itemLabel} Details</DialogTitle>
                         </DialogHeader>
@@ -732,7 +733,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             />
 
             <AlertDialog open={!!itemToDelete} onOpenChange={(open) => !open && setItemToDelete(null)}>
-                <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left">
+                <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left text-left">
                     <AlertDialogHeader className="text-left text-left text-left">
                         <AlertDialogTitle className="font-black font-headline uppercase tracking-tight text-xl text-left text-left">Remove Offering?</AlertDialogTitle>
                         <AlertDialogDescription className="text-sm font-medium text-left text-left">Delete "{itemToDelete?.name}" from your catalog?</AlertDialogDescription>
@@ -740,7 +741,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
                         <AlertDialogCancel className="rounded-xl h-11 font-bold text-left text-left">Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={handleDeleteItem} disabled={isDeletingItem} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center text-left text-left">
-                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
+                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                             Delete
                         </AlertDialogAction>
                     </AlertDialogFooter>
@@ -748,12 +749,12 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             </AlertDialog>
 
             {cartCountTotal > 0 && (
-                <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-6 animate-in slide-in-from-bottom-10 duration-500 text-left text-left">
-                    <Link href="/marketplace/checkout" className="block group text-left text-left">
+                <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-6 animate-in slide-in-from-bottom-10 duration-500 text-left text-left text-left">
+                    <Link href="/marketplace/checkout" className="block group text-left text-left text-left">
                         <div className="relative overflow-hidden rounded-full bg-[#1c1c21] border-4 border-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] flex items-center h-16 p-1 transition-all group-hover:scale-[1.02] group-active:scale-95 group-hover:border-primary/20 text-left text-left">
                             <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-left text-left" />
                             
-                            <div className="flex-1 flex items-center gap-4 pl-5 pr-2 relative z-10 text-left text-left">
+                            <div className="flex-1 flex items-center gap-4 pl-5 pr-2 relative z-10 text-left text-left text-left">
                                 <div className="relative text-left text-left">
                                     <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg border border-white/10 text-left text-left">
                                         <ShoppingBag className="h-5 w-5 text-white/80 text-left text-left" />
@@ -762,7 +763,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                         <span className="text-[10px] font-black text-white text-center text-center text-left text-left"> {cartCountTotal}</span>
                                     </div>
                                 </div>
-                                <div className="flex flex-col leading-none min-w-0 text-left text-left">
+                                <div className="flex flex-col leading-none min-w-0 text-left text-left text-left">
                                     <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary text-left text-left">In Package</span>
                                 </div>
                             </div>
