@@ -57,6 +57,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 const currencyOptions = [
     { value: 'NGN', symbol: '₦' },
@@ -243,12 +245,16 @@ export default function OrdersListClient() {
         createdAt: serverTimestamp(),
     });
 
-    try {
-        await batch.commit();
+    batch.commit().then(() => {
         toast({ title: 'Status Established', description: `Order is now marked as ${newStatus}.` });
-    } catch (e) {
-        toast({ variant: 'destructive', title: 'Update Failed' });
-    }
+    }).catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+            path: orderRef.path,
+            operation: 'update',
+            requestResourceData: { status: newStatus }
+        }, user);
+        errorEmitter.emit('permission-error', permissionError);
+    });
   };
 
   const handleCancelOrder = async () => {
@@ -278,15 +284,19 @@ export default function OrdersListClient() {
         createdAt: serverTimestamp(),
     });
 
-    try {
-        await batch.commit();
+    batch.commit().then(() => {
         toast({ title: 'Order Cancelled', description: 'Your offering has been cancelled.' });
         setOrderToCancel(null);
-    } catch (e) {
-        toast({ variant: 'destructive', title: 'Cancellation Failed' });
-    } finally {
+    }).catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+            path: orderRef.path,
+            operation: 'update',
+            requestResourceData: { status: 'cancelled' }
+        }, user);
+        errorEmitter.emit('permission-error', permissionError);
+    }).finally(() => {
         setIsCancelling(false);
-    }
+    });
   };
 
   const handleExportHistory = async (formatType: 'csv' | 'pdf') => {

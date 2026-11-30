@@ -507,7 +507,15 @@ export default function SoulsWonPage() {
         if (groupType === 'Association') { updateData.associationId = selectedGroup.id; updateData.associationName = selectedGroup.name; }
         else { updateData.fellowshipId = selectedGroup.id; updateData.fellowshipName = selectedGroup.name; }
     }
-    updateDoc(soulRef, updateData).then(() => { updateDoc(globalSoulRef, updateData); toast({ title: "Community Assignment Updated" }); setAssignSoulId(null); });
+    updateDoc(soulRef, updateData).then(() => { 
+        updateDoc(globalSoulRef, updateData).catch(async () => {
+          errorEmitter.emit('permission-error', new FirestorePermissionError({ path: globalSoulRef.path, operation: 'update', requestResourceData: updateData }, user));
+        });
+        toast({ title: "Community Assignment Updated" }); 
+        setAssignSoulId(null); 
+    }).catch(async () => {
+        errorEmitter.emit('permission-error', new FirestorePermissionError({ path: soulRef.path, operation: 'update', requestResourceData: updateData }, user));
+    });
   };
 
   const handleDeleteSoul = () => {
@@ -516,7 +524,14 @@ export default function SoulsWonPage() {
     const batch = writeBatch(firestore);
     batch.delete(doc(firestore, `users/${user.uid}/souls`, soulToDelete.id));
     batch.delete(doc(firestore, 'souls', soulToDelete.id));
-    batch.commit().then(() => { toast({ title: "Record Removed" }); setIsDeleting(false); setDeleteSoulId(null); }).catch(() => { toast({ variant: 'destructive', title: "Delete Failed" }); setIsDeleting(false); });
+    batch.commit().then(() => { 
+        toast({ title: "Record Removed" }); 
+        setIsDeleting(false); 
+        setDeleteSoulId(null); 
+    }).catch(async () => { 
+        errorEmitter.emit('permission-error', new FirestorePermissionError({ path: `souls/${soulToDelete.id}`, operation: 'delete' }, user));
+        setIsDeleting(false); 
+    });
   };
 
   const filteredSouls = useMemo(() => {
@@ -593,22 +608,22 @@ export default function SoulsWonPage() {
 
                 {soulsWithPhotos.length > 0 && (
                     <div className="px-4 sm:px-0 animate-in fade-in slide-in-from-top-4 duration-700 text-left text-left">
-                        <div className="flex items-center justify-between mb-4 px-1 text-left text-left">
-                            <div className="flex items-center gap-2 text-left text-left text-left">
+                        <div className="flex items-center justify-between mb-4 px-1 text-left text-left text-left">
+                            <div className="flex items-center gap-2 text-left text-left text-left text-left">
                                 <ImageIcon className="h-4 w-4 text-primary" />
                                 <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">GALLERY OF MY SOULS</h3>
                             </div>
                         </div>
-                        <div className="overflow-hidden relative w-full text-left text-left" onMouseEnter={() => setIsGalleryPaused(true)} onMouseLeave={() => setIsGalleryPaused(false)}>
-                            <motion.div className="flex gap-4 w-max text-left text-left text-left" animate={{ x: isGalleryPaused ? undefined : ["0%", "-33.3333333%"] }} transition={{ x: { duration: 30, repeat: Infinity, ease: "linear", repeatType: "loop" } }}>
+                        <div className="overflow-hidden relative w-full text-left text-left text-left" onMouseEnter={() => setIsGalleryPaused(true)} onMouseLeave={() => setIsGalleryPaused(false)}>
+                            <motion.div className="flex gap-4 w-max text-left text-left text-left text-left" animate={{ x: isGalleryPaused ? undefined : ["0%", "-33.3333333%"] }} transition={{ x: { duration: 30, repeat: Infinity, ease: "linear", repeatType: "loop" } }}>
                                 {duplicatedSouls.map((s, idx) => (
                                     <div key={`${s.id}-${idx}`} className="basis-[140px] sm:basis-[180px] shrink-0 text-left">
-                                        <div onClick={() => setSelectedId(s.id)} className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-background shadow-xl cursor-pointer group active:scale-[0.98] transition-all text-left text-left text-left">
-                                            <Image src={s.photoURL!} alt={s.firstName} fill className="object-cover transition-transform group-hover:scale-110 duration-500 text-left text-left text-left" unoptimized />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent text-left text-left" />
-                                            <div className="absolute bottom-3 left-3 right-3 text-white text-left text-left text-left text-left">
-                                                <p className="font-black text-[10px] sm:text-xs uppercase truncate tracking-tight text-left text-left text-left text-left"> {s.nickname || s.firstName} {s.age && <span className="opacity-60 font-bold ml-1">({s.age})</span>}</p>
-                                                <Badge className={cn("text-white h-3.5 px-1 text-[7px] font-black uppercase border-none mt-1 shadow-sm text-left text-left text-left", getStatusClasses(s.status))}>{s.status}</Badge>
+                                        <div onClick={() => setSelectedId(s.id)} className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-background shadow-xl cursor-pointer group active:scale-[0.98] transition-all text-left text-left text-left text-left">
+                                            <Image src={s.photoURL!} alt={s.firstName} fill className="object-cover transition-transform group-hover:scale-110 duration-500 text-left text-left text-left text-left" unoptimized />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent text-left text-left text-left" />
+                                            <div className="absolute bottom-3 left-3 right-3 text-white text-left text-left text-left text-left text-left">
+                                                <p className="font-black text-[10px] sm:text-xs uppercase truncate tracking-tight text-left text-left text-left text-left text-left"> {s.nickname || s.firstName} {s.age && <span className="opacity-60 font-bold ml-1">({s.age})</span>}</p>
+                                                <Badge className={cn("text-white h-3.5 px-1 text-[7px] font-black uppercase border-none mt-1 shadow-sm text-left text-left text-left text-left", getStatusClasses(s.status))}>{s.status}</Badge>
                                             </div>
                                         </div>
                                     </div>
@@ -624,7 +639,7 @@ export default function SoulsWonPage() {
                             <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shadow-inner border border-primary/20 text-left"><BarChart3 className="h-5 w-5 text-primary text-left" /></div>
                             <div className="min-w-0 text-left"><h2 className="text-xl font-black font-headline uppercase tracking-tight leading-tight text-left">DEMOGRAPHICS</h2><p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60 text-left">Age Analysis</p></div>
                         </div>
-                        <Card className="rounded-[2rem] bg-muted/20 border-none shadow-inner overflow-hidden text-left text-left">
+                        <Card className="rounded-[2rem] bg-muted/20 border-none shadow-inner overflow-hidden text-left text-left text-left">
                             <CardContent className="p-6 sm:p-8 space-y-6 text-left">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                                     {[
@@ -639,8 +654,8 @@ export default function SoulsWonPage() {
                                         const Icon = group.icon;
                                         return (
                                             <div key={group.label} className={cn("space-y-3 p-4 rounded-2xl bg-background shadow-sm border group transition-all cursor-pointer relative overflow-hidden text-left", "hover:border-primary/20")} onClick={() => setSelectedFilterGroup({ type: 'age', value: group.label })}>
-                                                <div className="flex items-center justify-between text-left"><div className="h-8 w-8 rounded-xl bg-muted/5 flex items-center justify-center transition-colors group-hover:bg-primary/10 text-left text-left text-left"><Icon className="h-4 w-4 text-muted-foreground group-hover:text-primary text-left" /></div><span className="font-black text-lg text-primary tracking-tighter text-left text-left"> {group.count}</span></div>
-                                                <div className="space-y-1 text-left"><div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-muted-foreground text-left text-left"><span className="text-left text-left">{group.label}</span><span className="text-left text-left">{Math.round(percent)}%</span></div><Progress value={percent} className="h-1.5 bg-muted text-left text-left" indicatorClassName={group.color} /></div>
+                                                <div className="flex items-center justify-between text-left"><div className="h-8 w-8 rounded-xl bg-muted/5 flex items-center justify-center transition-colors group-hover:bg-primary/10 text-left text-left text-left text-left"><Icon className="h-4 w-4 text-muted-foreground group-hover:text-primary text-left" /></div><span className="font-black text-lg text-primary tracking-tighter text-left text-left text-left"> {group.count}</span></div>
+                                                <div className="space-y-1 text-left"><div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-muted-foreground text-left text-left text-left"><span className="text-left text-left">{group.label}</span><span className="text-left text-left">{Math.round(percent)}%</span></div><Progress value={percent} className="h-1.5 bg-muted text-left text-left text-left" indicatorClassName={group.color} /></div>
                                             </div>
                                         );
                                     })}
@@ -651,11 +666,11 @@ export default function SoulsWonPage() {
 
                     <div className="space-y-4 text-left">
                         <div className="flex items-center gap-3 text-left">
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shadow-inner border border-primary/20 text-left"><Users className="h-5 w-5 text-primary text-left text-left text-left" /></div>
+                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shadow-inner border border-primary/20 text-left"><Users className="h-5 w-5 text-primary text-left text-left text-left text-left" /></div>
                             <div className="min-w-0 text-left"><h2 className="text-xl font-black font-headline uppercase tracking-tight leading-tight text-left">GENDER BALANCE</h2><p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60 text-left">Kingdom Workforce Diversity</p></div>
                         </div>
                         <Card className="rounded-[2rem] bg-muted/20 border-none shadow-inner overflow-hidden text-left">
-                            <CardContent className="p-6 sm:p-8 text-left text-left">
+                            <CardContent className="p-6 sm:p-8 text-left text-left text-left">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
                                     {[
                                         { label: 'Male', count: genderStats.male.count, color: 'bg-blue-600' },
@@ -664,9 +679,9 @@ export default function SoulsWonPage() {
                                     ].map(stat => {
                                         const percent = genderStats.total > 0 ? (stat.count / genderStats.total) * 100 : 0;
                                         return (
-                                            <div key={stat.label} className="space-y-3 p-6 rounded-2xl bg-background shadow-sm border text-left cursor-pointer hover:border-primary/20 transition-all active:scale-[0.98] text-left" onClick={() => setSelectedFilterGroup({ type: 'gender', value: stat.label })}>
-                                                <div className="flex justify-between items-baseline text-left"><p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground text-left">{stat.label}</p><span className="text-2xl font-black text-primary tracking-tighter text-left">{stat.count}</span></div>
-                                                <div className="space-y-1.5 text-left"><Progress value={percent} className="h-2 bg-muted text-left" indicatorClassName={stat.color} /><p className="text-right text-[9px] font-black text-muted-foreground/60 uppercase text-left">{Math.round(percent)}% OF HARVEST</p></div>
+                                            <div key={stat.label} className="space-y-3 p-6 rounded-2xl bg-background shadow-sm border text-left cursor-pointer hover:border-primary/20 transition-all active:scale-[0.98] text-left text-left" onClick={() => setSelectedFilterGroup({ type: 'gender', value: stat.label })}>
+                                                <div className="flex justify-between items-baseline text-left"><p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground text-left text-left">{stat.label}</p><span className="text-2xl font-black text-primary tracking-tighter text-left text-left">{stat.count}</span></div>
+                                                <div className="space-y-1.5 text-left"><Progress value={percent} className="h-2 bg-muted text-left text-left" indicatorClassName={stat.color} /><p className="text-right text-[9px] font-black text-muted-foreground/60 uppercase text-left text-left">{Math.round(percent)}% OF HARVEST</p></div>
                                             </div>
                                         );
                                     })}
@@ -677,18 +692,18 @@ export default function SoulsWonPage() {
 
                     <div className="space-y-4 text-left">
                         <div className="flex items-center gap-3 text-left">
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shadow-inner border border-primary/20 text-left"><Heart className="h-5 w-5 text-primary text-left text-left text-left text-left" /></div>
-                            <div className="min-w-0 text-left"><h2 className="text-xl font-black font-headline uppercase tracking-tight leading-tight text-left">MARITAL DEMOGRAPHICS</h2><p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60 text-left text-left">Family & Status Insights</p></div>
+                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shadow-inner border border-primary/20 text-left"><Heart className="h-5 w-5 text-primary text-left text-left text-left text-left text-left" /></div>
+                            <div className="min-w-0 text-left"><h2 className="text-xl font-black font-headline uppercase tracking-tight leading-tight text-left">MARITAL DEMOGRAPHICS</h2><p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60 text-left text-left text-left">Family & Status Insights</p></div>
                         </div>
                         <Card className="rounded-[2rem] bg-muted/20 border-none shadow-inner overflow-hidden text-left">
-                            <CardContent className="p-6 sm:p-8 text-left text-left">
+                            <CardContent className="p-6 sm:p-8 text-left text-left text-left text-left">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                                     {[ { label: 'Families', count: maritalStats.married.count, color: 'bg-emerald-500', icon: Target }, { label: 'Singles', count: maritalStats.single.count, color: 'bg-primary', icon: Sparkles }, { label: 'Divorced', count: maritalStats.divorced.count, color: 'bg-slate-500', icon: HelpCircle }, { label: 'Widowers', count: maritalStats.widowed.count, color: 'bg-indigo-600', icon: Award } ].map(stat => {
                                         const percent = totalSoulsCount > 0 ? (stat.count / totalSoulsCount) * 100 : 0;
                                         return (
-                                            <div key={stat.label} className="space-y-3 p-5 rounded-2xl bg-background shadow-sm border text-left cursor-pointer hover:border-primary/20 transition-all active:scale-[0.98] text-left" onClick={() => setSelectedFilterGroup({ type: 'marital', value: stat.label })}>
-                                                <div className="flex justify-between items-center text-left text-left"><p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground text-left">{stat.label}</p><span className="text-xl font-black text-primary tracking-tighter text-left"> {stat.count}</span></div>
-                                                <div className="space-y-1.5 text-left"><Progress value={percent} className="h-1.5 bg-muted text-left" indicatorClassName={stat.color} /><p className="text-[8px] font-black text-muted-foreground/40 uppercase text-left">{Math.round(percent)}%</p></div>
+                                            <div key={stat.label} className="space-y-3 p-5 rounded-2xl bg-background shadow-sm border text-left cursor-pointer hover:border-primary/20 transition-all active:scale-[0.98] text-left text-left text-left" onClick={() => setSelectedFilterGroup({ type: 'marital', value: stat.label })}>
+                                                <div className="flex justify-between items-center text-left text-left text-left text-left"><p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground text-left text-left text-left">{stat.label}</p><span className="text-xl font-black text-primary tracking-tighter text-left text-left text-left"> {stat.count}</span></div>
+                                                <div className="space-y-1.5 text-left"><Progress value={percent} className="h-1.5 bg-muted text-left text-left text-left" indicatorClassName={stat.color} /><p className="text-[8px] font-black text-muted-foreground/40 uppercase text-left text-left text-left text-left">{Math.round(percent)}%</p></div>
                                             </div>
                                         );
                                     })}
@@ -698,8 +713,8 @@ export default function SoulsWonPage() {
                     </div>
                 </div>
 
-                <div className="px-4 sm:px-0 text-left text-left"><RelationshipCircleTracker souls={souls || []} campaigns={campaigns || []} fellowships={fellowships || []} className="rounded-3xl" /></div>
-                <div className="px-4 sm:px-0 text-left"><SoulsImportTemplateCard /></div>
+                <div className="px-4 sm:px-0 text-left text-left text-left text-left"><RelationshipCircleTracker souls={souls || []} campaigns={campaigns || []} fellowships={fellowships || []} className="rounded-3xl" /></div>
+                <div className="px-4 sm:px-0 text-left text-left text-left text-left"><SoulsImportTemplateCard /></div>
 
                 <div className="-mx-4 sm:mx-0 text-left">
                     <SoulsWonTableLazy 
@@ -732,11 +747,11 @@ export default function SoulsWonPage() {
                                 <div className="min-w-0 text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left">
                                         <BarChart3 className="h-4 w-4 text-primary text-left" />
-                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left">Demographic</span>
+                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left text-left">Demographic</span>
                                     </div>
-                                    <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left">
-                                        <DrawerTitle className="text-2xl font-black font-headline uppercase leading-tight text-left">{selectedFilterGroup?.value} Directory</DrawerTitle>
-                                        <DrawerDescription className="text-sm font-medium mt-1 text-left">Converts within the {selectedFilterGroup?.value?.toLowerCase()} demographic.</DrawerDescription>
+                                    <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left text-left">
+                                        <DrawerTitle className="text-2xl font-black font-headline uppercase leading-tight text-left text-left text-left">{selectedFilterGroup?.value} Directory</DrawerTitle>
+                                        <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left">Converts within the {selectedFilterGroup?.value?.toLowerCase()} demographic.</DrawerDescription>
                                     </DrawerHeader>
                                 </div>
                                 <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground text-left" onClick={() => setSelectedFilterGroup(null)}>
@@ -763,15 +778,15 @@ export default function SoulsWonPage() {
                 <Dialog open={!!selectedFilterGroup} onOpenChange={(open) => !open && setSelectedFilterGroup(null)}>
                     <DialogContent className="sm:max-w-xl p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left">
                         <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
-                            <div className="flex items-center justify-between gap-4 text-left">
-                                <div className="min-w-0 text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left">
-                                        <BarChart3 className="h-4 w-4 text-primary text-left" />
-                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left">Demographic View</span>
+                            <div className="flex items-center justify-between gap-4 text-left text-left">
+                                <div className="min-w-0 text-left text-left">
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left">
+                                        <BarChart3 className="h-4 w-4 text-primary text-left text-left text-left text-left" />
+                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left text-left text-left">Demographic View</span>
                                     </div>
-                                    <DialogHeader className="text-left p-0 text-left">
-                                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left"> {selectedFilterGroup?.value} Directory</DialogTitle>
-                                        <DialogDescription className="text-sm font-medium mt-1 text-left">Viewing all souls within this demographic group.</DialogDescription>
+                                    <DialogHeader className="text-left p-0 text-left text-left">
+                                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left"> {selectedFilterGroup?.value} Directory</DialogTitle>
+                                        <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left">Viewing all souls within this demographic group.</DialogDescription>
                                     </DialogHeader>
                                 </div>
                                 <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background shadow-sm text-muted-foreground/60 hover:text-foreground text-left" onClick={() => setSelectedFilterGroup(null)}>
@@ -824,27 +839,25 @@ export default function SoulsWonPage() {
         />
 
         <AlertDialog open={!!deleteSoulId} onOpenChange={(open) => !open && setDeleteSoulId(null)}>
-            <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left">
-                <AlertDialogHeader className="text-left text-left">
-                    <AlertDialogTitle className="font-black text-2xl font-headline leading-tight text-left">Delete Record?</AlertDialogTitle>
-                    <AlertDialogDescription className="text-sm font-medium text-left">This will permanently remove the record from your Kingdom journal. This action cannot be undone.</AlertDialogDescription>
+            <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left">
+                <AlertDialogHeader className="text-left text-left text-left">
+                    <AlertDialogTitle className="font-black text-2xl font-headline leading-tight text-left text-left text-left text-left">Delete Record?</AlertDialogTitle>
+                    <AlertDialogDescription className="text-sm font-medium text-left text-left text-left text-left">This will permanently remove the record from your Kingdom journal. This action cannot be undone.</AlertDialogDescription>
                 </AlertDialogHeader>
-                <AlertDialogFooter className="gap-3 mt-6 text-left">
-                    <AlertDialogCancel className="rounded-2xl h-12 font-bold text-left">Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleDeleteSoul} disabled={isDeleting} className="bg-destructive hover:bg-destructive/90 rounded-2xl h-12 font-bold text-center text-left">
-                        {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}Confirm Removal
-                    </AlertDialogAction>
+                <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
+                    <AlertDialogCancel disabled={isDeleting} className="rounded-2xl h-12 font-bold text-left">Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleDeleteSoul} disabled={isDeleting} className="bg-destructive hover:bg-destructive/90 rounded-2xl h-12 font-bold text-center text-left">{isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}Confirm Removal</AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
         
         <Drawer open={!!selectedId} onOpenChange={(open) => !open && setSelectedId(null)}>
-            <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
-                <div className="p-8 border-b shrink-0 bg-muted/10 text-left">
-                    <div className="flex items-center justify-between gap-4 text-left">
-                        <div className="min-w-0 text-left">
-                            <DrawerHeader className="text-left flex-shrink-0 p-0 text-left">
-                                <div className="flex items-center gap-3 mb-2 text-left">
+            <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left">
+                <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left">
+                    <div className="flex items-center justify-between gap-4 text-left text-left">
+                        <div className="min-w-0 text-left text-left">
+                            <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left text-left">
+                                <div className="flex items-center gap-3 mb-2 text-left text-left text-left text-left">
                                     <div className="flex items-center gap-2">
                                         <Sparkles className="h-4 w-4 text-primary" />
                                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Identity Hub</span>
@@ -855,19 +868,19 @@ export default function SoulsWonPage() {
                                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Assessment</span>
                                     </div>
                                 </div>
-                                <DrawerTitle className="text-xl sm:text-2xl font-black font-headline uppercase tracking-tight text-left text-left">
+                                <DrawerTitle className="text-xl sm:text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left">
                                     {souls?.find(s => s.id === selectedId)?.firstName} {souls?.find(s => s.id === selectedId)?.lastName}
                                 </DrawerTitle>
-                                <DrawerDescription className="text-sm font-medium mt-1 text-left">Full spiritual snapshot for the harvest workforce.</DrawerDescription>
+                                <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left">Full spiritual snapshot for the harvest workforce.</DrawerDescription>
                             </DrawerHeader>
                         </div>
-                        <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground" onClick={() => setSelectedId(null)}>
-                            <X className="h-5 w-5 text-left" />
+                        <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground text-left text-left" onClick={() => setSelectedId(null)}>
+                            <X className="h-5 w-5 text-left text-left" />
                         </Button>
                     </div>
                 </div>
-                <div className="flex-1 overflow-y-auto no-scrollbar text-left">
-                    <div className="p-6 pb-24 text-left">
+                <div className="flex-1 overflow-y-auto no-scrollbar text-left text-left">
+                    <div className="p-6 pb-24 text-left text-left">
                         {selectedId && souls?.find(s => s.id === selectedId) && (
                             <SoulProfileContent 
                                 soul={souls.find(s => s.id === selectedId)!} 
@@ -887,4 +900,3 @@ export default function SoulsWonPage() {
     </div>
   );
 }
-
