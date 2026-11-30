@@ -28,7 +28,8 @@ import {
     X,
     XCircle,
     Globe,
-    CreditCard
+    CreditCard,
+    Quote
 } from 'lucide-react';
 import { format, isToday } from 'date-fns';
 import { cn, safeToDate } from '@/lib/utils';
@@ -164,7 +165,7 @@ function LiveRecipientInfo({ soulId, fallbackName }: { soulId?: string | null, f
 }
 
 export default function OrdersListClient() {
-  const { user } = useUser();
+  const { user, loading: userLoading } = useUser();
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
@@ -493,7 +494,7 @@ export default function OrdersListClient() {
                 {(activeType === 'sent' ? filteredSentOrders : filteredReceivedOrders).length > 0 ? (
                     (activeType === 'sent' ? filteredSentOrders : filteredReceivedOrders).map(order => renderOrderCard(order, activeType))
                 ) : (
-                    <div className="py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center"><div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6"><Inbox className="h-8 w-8 text-muted-foreground opacity-10" /></div><h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40">No {activeCategory === 'meal' ? 'Meals' : 'Gifts'} Found</h3><p className="mt-2 text-xs text-muted-foreground italic font-medium max-w-sm mx-auto text-balance">History for the selected category will appear here.</p></div>
+                    <div className="py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center"><div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6"><Inbox className="h-8 w-8 text-muted-foreground opacity-10" /></div><h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40">No {activeCategory === 'meal' ? 'Meals' : 'Gifts'} Found</h3><p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance">History for the selected category will appear here.</p></div>
                 )}
             </div>
         </ScrollArea>
