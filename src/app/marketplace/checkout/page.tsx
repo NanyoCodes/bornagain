@@ -94,6 +94,11 @@ function CheckoutPageContent() {
         return options.sort((a, b) => a.name.localeCompare(b.name));
     }, [userProfile?.accountabilityPartners, souls]);
 
+    // Validation: All items must have a recipient
+    const isMissingRecipients = React.useMemo(() => {
+        return cartItems?.some(item => !item.soulId);
+    }, [cartItems]);
+
     const totalsByCurrency = React.useMemo(() => {
         const stats: { 
             [key: string]: { 
@@ -183,6 +188,11 @@ function CheckoutPageContent() {
 
         try {
             for (const item of cartItems) {
+                // Ensure required data is present
+                if (!item.vendorOwnerId) {
+                  throw new Error(`Vendor data missing for ${item.name}. Please remove and add again.`);
+                }
+
                 const orderData: any = {
                     senderId: user.uid,
                     senderName: `${userProfile.firstName} ${userProfile.lastName}`,
@@ -230,8 +240,15 @@ function CheckoutPageContent() {
                     const soulUserRef = doc(firestore, `users/${user.uid}/souls`, item.soulId);
                     const globalSoulRef = doc(firestore, 'souls', item.soulId);
                     
-                    batch.update(soulUserRef, { followUpLog: arrayUnion(logEntry), lastUpdatedAt: serverTimestamp() });
-                    batch.update(globalSoulRef, { followUpLog: arrayUnion(logEntry), lastUpdatedAt: serverTimestamp() });
+                    // Using set with merge true is more robust as it handles documents that might not exist yet
+                    batch.set(soulUserRef, { 
+                        followUpLog: arrayUnion(logEntry), 
+                        lastUpdatedAt: serverTimestamp() 
+                    }, { merge: true });
+                    batch.set(globalSoulRef, { 
+                        followUpLog: arrayUnion(logEntry), 
+                        lastUpdatedAt: serverTimestamp() 
+                    }, { merge: true });
                 }
 
                 const cartItemRef = doc(firestore, 'users', user.uid, 'cart', item.id);
@@ -241,13 +258,13 @@ function CheckoutPageContent() {
             await batch.commit();
             toast({ title: 'Offering Initiated!', description: 'Your provision package has been sent to the providers.' });
             router.push('/dashboard/marketplace/orders');
-        } catch (error) {
+        } catch (error: any) {
             console.error("Finalize Error:", error);
             errorEmitter.emit('permission-error', new FirestorePermissionError({ 
                 path: 'BATCH_WRITE:CHECKOUT_FINALIZE', 
                 operation: 'write' 
             }, user));
-            toast({ variant: 'destructive', title: 'Action Failed', description: 'Could not process the offering.' });
+            toast({ variant: 'destructive', title: 'Action Failed', description: error.message || 'Could not process the offering.' });
         } finally {
             setIsSubmitting(false);
         }
@@ -437,12 +454,20 @@ function CheckoutPageContent() {
                         <CardFooter className="p-8 pt-0 text-left">
                             <Button 
                                 onClick={handleFinalizeOffering} 
-                                disabled={isSubmitting} 
+                                disabled={isSubmitting || isMissingRecipients} 
                                 size="lg" 
                                 className="w-full h-14 bg-white text-primary hover:bg-white/90 font-black rounded-2xl shadow-2xl tracking-[0.1em] uppercase text-sm text-center text-left"
                             >
-                                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}
-                                FINALIZE OFFERING
+                                {isSubmitting ? (
+                                    <div className="flex items-center justify-center gap-2">
+                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                        <span>PROCESSING...</span>
+                                    </div>
+                                ) : isMissingRecipients ? (
+                                    <span>SELECT RECIPIENTS</span>
+                                ) : (
+                                    <span>FINALIZE OFFERING</span>
+                                )}
                             </Button>
                         </CardFooter>
                     </Card>

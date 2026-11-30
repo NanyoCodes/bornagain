@@ -196,7 +196,7 @@ function ProductDetailsDialog({
             {cartItem ? (
                 <div className="flex items-center gap-4 bg-primary/10 rounded-2xl p-2 border-2 border-primary/20">
                     <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl text-primary" onClick={() => onUpdateQuantity(item.id, cartItem.quantity, -1)}>
-                        <突破 Minus className="h-5 w-5" />
+                        <Minus className="h-5 w-5" />
                     </Button>
                     <div className="flex-1 text-center">
                         <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">In Package</p>
@@ -360,7 +360,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             updatedAt: serverTimestamp(), 
             soulId, 
             soulName,
-            recipientType: soulId ? 'soul' : 'soul' 
+            recipientType: soulId ? 'soul' : null 
         };
         setDoc(itemRef, data, { merge: true }).catch(() => {
           errorEmitter.emit('permission-error', new FirestorePermissionError({ path: itemRef.path, operation: 'write', requestResourceData: data }, user));
@@ -549,7 +549,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                 </div>
 
                 <div className="space-y-2 text-left">
-                    <Label htmlFor="location" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">Store Location</Label>
+                    <Label htmlFor="location" className="text-[10px) font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">Store Location</Label>
                     <Input id="location" name="location" defaultValue={vendor.location || ''} placeholder="City, State, Country" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" />
                 </div>
 
@@ -605,7 +605,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
         <div className="w-full text-left">
             <div className="space-y-8 pb-32 max-w-4xl mx-auto text-left">
                 <div className="px-4 sm:px-0 flex flex-col gap-6 pt-4 text-left">
-                    <div className="flex items-center justify-between gap-4 text-left text-left text-left text-left"><div className="flex items-center gap-4 min-w-0 flex-1 text-left text-left text-left text-left"><Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left text-left text-left text-left"><ArrowLeft className="h-6 w-6 text-left" /></Button><Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/20 shadow-xl shrink-0 text-left text-left" ><AvatarImage src={vendor.photoURL || undefined} className="object-cover text-left text-left" /><AvatarFallback className="font-black bg-primary/10 text-primary uppercase text-left text-left text-left"> {vendor.businessName?.charAt(0)}</AvatarFallback></Avatar><div className="min-w-0 flex-1 text-left text-left"><div className="flex items-center gap-2 mb-1 text-left text-left">{isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary text-left text-left" /> : <Utensils className="h-3.5 w-3.5 text-primary text-left text-left" />}<span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left">{centerLabel}</span></div><h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight text-left text-left">{vendor.businessName}</h1>{isOwner && (<Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background mt-2 text-left text-left"><Edit className="h-4 w-4 text-left text-left" /><span className="sr-only text-left text-left text-left">Manage Store</span></Button>)}</div></div>
+                    <div className="flex items-center justify-between gap-4 text-left text-left text-left text-left"><div className="flex items-center gap-4 min-w-0 flex-1 text-left text-left text-left text-left"><Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left text-left text-left text-left"><ArrowLeft className="h-6 w-6 text-left" /></Button><Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/20 shadow-xl shrink-0 text-left text-left" ><AvatarImage src={vendor.photoURL || undefined} className="object-cover text-left text-left" /><AvatarFallback className="font-black bg-primary/10 text-primary uppercase text-left text-left text-left"> {vendor.businessName?.charAt(0)}</AvatarFallback></Avatar><div className="min-w-0 flex-1 text-left text-left"><div className="flex items-center gap-2 mb-1 text-left text-left">{isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary text-left text-left" /> : <Utensils className="h-3.5 w-3.5 text-primary text-left text-left" />}<span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left">{centerLabel}</span></div><h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight text-left text-left">{vendor.businessName}</h1>{isOwner && (<Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background mt-2 text-left text-left"><Edit className="h-4 w-4 text-left" /><span className="sr-only text-left text-left text-left">Manage Store</span></Button>)}</div></div>
                         <div className="flex items-center gap-2 shrink-0 text-left">
                             <Button variant="outline" size="icon" className="h-10 w-10 rounded-full shadow-lg border-primary/20 text-primary/60 hover:text-primary text-left" onClick={handleShare}>
                                 <Share2 className="h-4 w-4 shrink-0 text-left" />
@@ -740,7 +740,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
                         <AlertDialogCancel className="rounded-xl h-11 font-bold text-left text-left">Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={handleDeleteItem} disabled={isDeletingItem} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center text-left text-left">
-                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left text-left" />}
+                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                             Delete
                         </AlertDialogAction>
                     </AlertDialogFooter>
