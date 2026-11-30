@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useUser, useAuth, useCollection, useDoc, useFirestore } from '@/firebase';
-import { collection, query, where, doc, updateDoc, serverTimestamp, writeBatch, getDocs, addDoc, getDoc } from 'firebase/firestore';
+import { collection, query, where, doc, updateDoc, serverTimestamp, writeBatch, getDocs, addDoc, getDoc, deleteDoc } from 'firebase/firestore';
 import type { MealGift, VendorProfile, UserProfile, MealGiftStatus, Soul } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -377,53 +377,53 @@ export default function OrdersListClient() {
       const orderSymbol = getCurrencySymbol(order.currency);
 
       return (
-        <Card key={order.id} className="rounded-none sm:rounded-2xl overflow-hidden border-x-0 sm:border shadow-none sm:shadow-md bg-card/50 backdrop-blur-sm group hover:shadow-lg transition-all border-b-4 border-b-primary/5 text-left">
-            <CardHeader className="p-3.5 sm:p-5 pb-1.5 flex flex-row items-center justify-between border-b bg-muted/5 text-left">
-                <div className="flex items-center gap-1.5">
-                    <div className={cn("h-7 w-7 rounded-lg flex items-center justify-center shadow-inner", isGift ? "bg-primary/10 text-primary" : "bg-blue-500/10 text-blue-500")}>
-                        <CenterIcon className="h-3.5 w-3.5" />
+        <Card key={order.id} className="rounded-[2rem] overflow-hidden border shadow-sm hover:shadow-xl transition-all bg-card/80 backdrop-blur-md text-left">
+            <CardHeader className="p-4 sm:p-6 pb-2 flex flex-row items-center justify-between border-b bg-muted/5">
+                <div className="flex items-center gap-2">
+                    <div className={cn("h-8 w-8 rounded-xl flex items-center justify-center shadow-inner", isGift ? "bg-primary/10 text-primary" : "bg-blue-500/10 text-blue-500")}>
+                        <CenterIcon className="h-4 w-4" />
                     </div>
-                    <span className="text-[9px] font-black uppercase tracking-widest opacity-60">{isGift ? 'Kindness Offering' : 'Meal Provision'}</span>
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">{isGift ? 'Kindness Offering' : 'Meal Provision'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                     {order.status === 'ordered' && type === 'received' && <div className="h-2 w-2 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.5)]" />}
-                    {createdAt && <span className="text-[8px] text-muted-foreground font-black uppercase tracking-tighter">{format(createdAt, 'MMM d, p')}</span>}
+                    {createdAt && <span className="text-[9px] text-muted-foreground font-black uppercase tracking-tighter">{format(createdAt, 'MMM d, p')}</span>}
                 </div>
             </CardHeader>
-            <CardContent className="p-4 sm:p-6 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                    <div className="flex items-start gap-4 min-w-0 flex-1">
-                        <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
-                            {order.status === 'delivered' ? <CheckCircle2 className="h-5 w-5 text-green-500" /> : <Package className="h-5 w-5 text-primary" />}
+            <CardContent className="p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div className="flex items-start gap-5 min-w-0 flex-1">
+                        <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+                            {order.status === 'delivered' ? <CheckCircle2 className="h-6 w-6 text-green-500" /> : <Package className="h-6 w-6 text-primary" />}
                         </div>
                         <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 mb-0.5">
-                                <Badge variant="outline" className={cn("h-4 px-1.5 uppercase font-black text-[8px] tracking-widest border shadow-sm", order.status === 'delivered' ? "bg-green-500/10 text-green-600 border-green-500/20" : order.status === 'cancelled' ? "bg-destructive/5 text-destructive border-destructive/20" : "bg-primary/5 text-primary border-primary/20")}>{getStatusLabel(order.status)}</Badge>
+                            <div className="flex items-center gap-2 mb-1">
+                                <Badge variant="outline" className={cn("h-5 px-2 uppercase font-black text-[9px] tracking-widest border shadow-sm", order.status === 'delivered' ? "bg-green-500/10 text-green-600 border-green-500/20" : order.status === 'cancelled' ? "bg-destructive/5 text-destructive border-destructive/20" : "bg-primary/5 text-primary border-primary/20")}>{getStatusLabel(order.status)}</Badge>
                             </div>
-                            <h3 className="font-black text-sm sm:text-base uppercase tracking-tight truncate leading-tight mb-0.5">{order.mealName}</h3>
-                            <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-[0.1em] opacity-80">{type === 'sent' ? 'RECIPIENT' : 'SENDER'}: <span className="text-foreground">{type === 'sent' ? order.recipientName : order.senderName}</span></p>
+                            <h3 className="font-black text-base sm:text-lg uppercase tracking-tight truncate leading-tight mb-1">{order.mealName}</h3>
+                            <p className="text-[10px] sm:text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em] opacity-80">{type === 'sent' ? 'RECIPIENT' : 'SENDER'}: <span className="text-foreground">{type === 'sent' ? order.recipientName : order.senderName}</span></p>
                         </div>
                     </div>
-                    <div className="flex flex-col items-end gap-2 shrink-0">
-                         <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 border-t sm:border-t-0 pt-3 sm:pt-0 w-full sm:w-auto">
-                            <p className="text-[8px] font-black uppercase text-muted-foreground tracking-widest sm:hidden">VALUE</p>
-                            <p className="text-lg sm:text-xl font-black text-primary tracking-tighter">{orderSymbol}{(order.price + (order.deliveryFee || 0)).toLocaleString()}</p>
+                    <div className="flex flex-col items-end gap-3 shrink-0">
+                         <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 border-t sm:border-t-0 pt-4 sm:pt-0 w-full sm:w-auto">
+                            <p className="text-[9px] font-black uppercase text-muted-foreground tracking-widest sm:hidden">KINGDOM VALUE</p>
+                            <p className="text-2xl sm:text-3xl font-black text-primary tracking-tighter">{orderSymbol}{(order.price + (order.deliveryFee || 0)).toLocaleString()}</p>
                         </div>
-                        <div className="flex items-center gap-1.5 w-full sm:w-auto justify-end">
-                            <Button variant="outline" size="sm" className="rounded-full h-8 px-3 text-[9px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/5" onClick={() => handleInitiateChat(order, type)} disabled={isChatLoading === order.id}>{isChatLoading === order.id ? <Loader2 className="mr-1 h-2.5 w-2.5 animate-spin" /> : <MessagesSquare className="mr-1.5 h-3 w-3" />}CHAT</Button>
-                            {type === 'sent' && order.status === 'ordered' && <Button variant="ghost" size="sm" className="rounded-full h-8 px-3 text-[9px] font-black uppercase tracking-widest text-destructive hover:bg-destructive/10" onClick={() => setOrderToCancel(order)}>CANCEL</Button>}
+                        <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            <Button variant="outline" size="sm" className="rounded-full h-9 px-4 text-[10px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/5" onClick={() => handleInitiateChat(order, type)} disabled={isChatLoading === order.id}>{isChatLoading === order.id ? <Loader2 className="mr-1.5 h-3 w-3 animate-spin" /> : <MessagesSquare className="mr-2 h-3.5 w-3.5" />}MESSAGE</Button>
+                            {type === 'sent' && order.status === 'ordered' && <Button variant="ghost" size="sm" className="rounded-full h-9 px-4 text-[10px] font-black uppercase tracking-widest text-destructive hover:bg-destructive/10" onClick={() => setOrderToCancel(order)}>CANCEL</Button>}
                         </div>
                     </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-dashed">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-dashed">
                     {type === 'sent' ? <LiveVendorInfo vendorId={order.vendorId} fallbackName={order.vendorName} orderPhotoURL={order.vendorPhotoURL} /> : <LiveRecipientInfo soulId={order.recipientSoulId} fallbackName={order.recipientName} />}
-                    {order.instructions && (<div className="p-3 rounded-xl bg-muted/20 border-2 border-dashed border-primary/10 text-[10px] text-muted-foreground italic font-medium leading-relaxed relative overflow-hidden shadow-inner"><p className="relative z-10">&ldquo;{order.instructions}&rdquo;</p></div>)}
+                    {order.instructions && (<div className="p-4 rounded-2xl bg-muted/20 border-2 border-dashed border-primary/10 text-xs text-muted-foreground italic font-medium leading-relaxed relative overflow-hidden shadow-inner"><Quote className="absolute top-1 right-2 h-8 w-8 opacity-[0.03] rotate-12" /><p className="relative z-10">&ldquo;{order.instructions}&rdquo;</p></div>)}
                 </div>
             </CardContent>
             {type === 'received' && order.status !== 'cancelled' && (
-                <CardFooter className="p-1.5 bg-muted/20 border-t flex flex-wrap gap-1">
+                <CardFooter className="p-2 bg-muted/20 border-t flex flex-wrap gap-2">
                     {['preparing', 'delivering', 'delivered'].map((st) => (
-                        <Button key={st} variant="ghost" size="sm" disabled={order.status === st} className={cn("flex-1 h-8 text-[8px] font-black uppercase tracking-widest rounded-lg transition-all", order.status === st ? "bg-background text-primary shadow-sm scale-105" : "hover:bg-background/50")} onClick={() => updateOrderStatus(order.id, st as MealGiftStatus, order.senderId, order.mealName)}>{st === 'preparing' ? 'PREPARE' : st === 'delivering' ? (isGift ? 'SHIP' : 'DELIVER') : 'DONE'}</Button>
+                        <Button key={st} variant="ghost" size="sm" disabled={order.status === st} className={cn("flex-1 h-10 text-[9px] font-black uppercase tracking-widest rounded-xl transition-all", order.status === st ? "bg-background text-primary shadow-sm scale-[1.02]" : "hover:bg-background/50")} onClick={() => updateOrderStatus(order.id, st as MealGiftStatus, order.senderId, order.mealName)}>{st === 'preparing' ? 'PREPARE' : st === 'delivering' ? (isGift ? 'SHIP' : 'DELIVER') : 'ESTABLISH DELIVERY'}</Button>
                     ))}
                 </CardFooter>
             )}
@@ -489,7 +489,7 @@ export default function OrdersListClient() {
         </header>
 
         <ScrollArea className="flex-1 w-full px-4 sm:px-6 md:px-8 mt-4">
-            <div className="space-y-4 sm:y-6 pb-20">
+            <div className="space-y-6 sm:space-y-10 pb-32">
                 {(activeType === 'sent' ? filteredSentOrders : filteredReceivedOrders).length > 0 ? (
                     (activeType === 'sent' ? filteredSentOrders : filteredReceivedOrders).map(order => renderOrderCard(order, activeType))
                 ) : (
