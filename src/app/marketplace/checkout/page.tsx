@@ -144,14 +144,24 @@ function CheckoutPageContent() {
         }
     };
 
-    const updateRecipient = async (itemId: string, soulId: string, soulName: string) => {
+    const updateRecipient = async (itemId: string, soulId: string, soulName: string, type: 'soul' | 'partner') => {
         if (!user?.uid || !firestore) return;
         const itemRef = doc(firestore, 'users', user.uid, 'cart', itemId);
-        const data = { soulId, soulName, updatedAt: serverTimestamp() };
+        const data = { 
+            soulId, 
+            soulName, 
+            recipientType: type,
+            updatedAt: serverTimestamp() 
+        };
         updateDoc(itemRef, data).then(() => {
             toast({ title: 'Recipient Updated' });
-        }).catch(async () => {
-            errorEmitter.emit('permission-error', new FirestorePermissionError({ path: itemRef.path, operation: 'update', requestResourceData: data }, user));
+        }).catch(async (serverError) => {
+            const permissionError = new FirestorePermissionError({ 
+                path: itemRef.path, 
+                operation: 'update', 
+                requestResourceData: data 
+            }, user);
+            errorEmitter.emit('permission-error', permissionError);
         });
     };
 
@@ -178,6 +188,7 @@ function CheckoutPageContent() {
                     senderName: `${userProfile.firstName} ${userProfile.lastName}`,
                     recipientSoulId: item.soulId || null,
                     recipientName: item.soulName || 'Kingdom Member',
+                    recipientType: item.recipientType || 'soul',
                     vendorId: item.vendorId,
                     vendorName: item.vendorName,
                     vendorOwnerId: item.vendorOwnerId,
@@ -207,7 +218,8 @@ function CheckoutPageContent() {
                     createdAt: serverTimestamp(),
                 });
 
-                if (item.soulId) {
+                // Only update spiritual history for Souls, not Partners
+                if (item.soulId && (item.recipientType === 'soul' || !item.recipientType)) {
                     const logEntry = {
                         date: new Date(),
                         note: `PROVISION ORDERED: ${item.name} via ${item.vendorName}. Status: ORDERED.`,
@@ -228,10 +240,13 @@ function CheckoutPageContent() {
 
             await batch.commit();
             toast({ title: 'Offering Initiated!', description: 'Your provision package has been sent to the providers.' });
-            router.push('/marketplace/orders');
+            router.push('/dashboard/marketplace/orders');
         } catch (error) {
             console.error("Finalize Error:", error);
-            errorEmitter.emit('permission-error', new FirestorePermissionError({ path: 'BATCH_WRITE:CHECKOUT_FINALIZE', operation: 'write' }, user));
+            errorEmitter.emit('permission-error', new FirestorePermissionError({ 
+                path: 'BATCH_WRITE:CHECKOUT_FINALIZE', 
+                operation: 'write' 
+            }, user));
             toast({ variant: 'destructive', title: 'Action Failed', description: 'Could not process the offering.' });
         } finally {
             setIsSubmitting(false);
@@ -257,10 +272,10 @@ function CheckoutPageContent() {
                 <p className="mt-2 text-sm text-muted-foreground max-w-xs mx-auto text-center text-balance text-left">Visit the Provision Hub or Kindness Center to add offerings.</p>
                 <div className="flex gap-4 mt-8 justify-center text-left">
                     <Button asChild variant="outline" className="rounded-xl h-11 font-bold text-left">
-                        <Link href="/marketplace">Meals Hub</Link>
+                        <Link href="/marketplace" className="text-left">Meals Hub</Link>
                     </Button>
                     <Button asChild variant="outline" className="rounded-xl h-11 font-bold text-left">
-                        <Link href="/marketplace/gifts">Kindness Hub</Link>
+                        <Link href="/marketplace/gifts" className="text-left">Kindness Hub</Link>
                     </Button>
                 </div>
             </div>
@@ -323,7 +338,7 @@ function CheckoutPageContent() {
                                                     value={item.soulId || ''} 
                                                     onValueChange={(val) => {
                                                         const selected = recipientOptions.find(o => o.id === val);
-                                                        if (selected) updateRecipient(item.id, selected.id, selected.name);
+                                                        if (selected) updateRecipient(item.id, selected.id, selected.name, selected.type);
                                                     }}
                                                 >
                                                     <SelectTrigger className="h-10 rounded-xl bg-muted/20 border-none shadow-inner font-bold text-xs text-left">
