@@ -199,61 +199,61 @@ export default function ChatPageClient({ chatId }: { chatId: string }) {
         return groups;
     }, [messages]);
 
-    if (loading) return <div className="flex h-full w-full items-center justify-center py-20 text-left text-left"><Loader2 className="animate-spin text-primary text-left text-left" /></div>;
-    if (!chat) return <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-left text-left"><p className="text-left text-left">Chat not found.</p><Button asChild variant="outline" className="mt-4 text-left text-left"><Link href="/chats" className="text-left text-left">Back to Conversations</Link></Button></div>;
+    if (loading) return <div className="flex h-full w-full items-center justify-center py-20"><Loader2 className="animate-spin text-primary" /></div>;
+    if (!chat) return <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center"><p>Chat not found.</p><Button asChild variant="outline" className="mt-4"><Link href="/chats">Back to Conversations</Link></Button></div>;
 
     const otherParticipantId = !chat.isGroupChat ? chat.participantIds.find(id => id !== user?.uid) : null;
     const otherParticipantInfo = otherParticipantId ? chat.participantInfo[otherParticipantId] : null;
 
     return (
-        <div className="flex flex-col w-full h-full min-h-0 bg-background overflow-hidden relative text-left text-left">
-            <div className="flex items-center gap-4 p-4 shrink-0 border-b bg-background/80 backdrop-blur-md z-20 text-left text-left">
-                <Button variant="outline" size="icon" onClick={handleBack} className="rounded-full text-left text-left"><ArrowLeft className="h-4 w-4 text-left text-left" /></Button>
+        <div className="flex flex-col w-full h-full min-h-0 bg-background overflow-hidden relative">
+            <div className="flex items-center gap-4 p-4 shrink-0 border-b bg-background/80 backdrop-blur-md z-20">
+                <Button variant="outline" size="icon" onClick={handleBack} className="rounded-full"><ArrowLeft className="h-4 w-4" /></Button>
                 {chat.isGroupChat ? (
-                    <div className="flex items-center gap-3 text-left">
-                        <Avatar className="border-2 border-primary/20 shadow-sm text-left"><AvatarFallback className="font-black bg-primary/10 text-primary text-left text-left">{chat.participantIds.length}</AvatarFallback></Avatar>
-                        <div className="min-w-0 text-left">
-                            <h2 className="font-black text-sm sm:text-base leading-tight uppercase tracking-tight text-left text-left"> {chat.campaignTitle}</h2>
+                    <div className="flex items-center gap-3">
+                        <Avatar className="border-2 border-primary/20 shadow-sm"><AvatarFallback className="font-black bg-primary/10 text-primary">{chat.participantIds.length}</AvatarFallback></Avatar>
+                        <div className="min-w-0">
+                            <h2 className="font-black text-sm sm:text-base leading-tight uppercase tracking-tight"> {chat.campaignTitle}</h2>
                             <ChatParticipantsDialog chat={chat}>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors cursor-pointer text-left text-left">{chat.participantIds.length} members</p>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors cursor-pointer">{chat.participantIds.length} members</p>
                             </ChatParticipantsDialog>
                         </div>
                     </div>
                 ) : otherParticipantInfo && otherParticipantId ? (
-                   <div className="flex items-center gap-3 flex-grow text-left">
-                        <LiveChatAvatar userId={otherParticipantId} fallbackUrl={otherParticipantInfo.photoURL} fallbackInitials={otherParticipantInfo.firstName?.charAt(0) || 'U'} className="h-11 w-11 sm:h-12 sm:w-12 border shadow-sm text-left" />
-                        <div className="flex-grow min-w-0 text-left">
-                            <h2 className="font-black text-sm sm:text-base uppercase tracking-tight text-left leading-tight"> {otherParticipantInfo.firstName} {otherParticipantInfo.lastName}</h2>
-                            <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest truncate text-left text-left">{chat.campaignTitle ? `RE: "${chat.campaignTitle}"` : "Accountability Partner"}</p>
+                   <div className="flex items-center gap-3 flex-grow">
+                        <LiveChatAvatar userId={otherParticipantId} fallbackUrl={otherParticipantInfo.photoURL} fallbackInitials={otherParticipantInfo.firstName?.charAt(0) || 'U'} className="h-11 w-11 sm:h-12 sm:w-12 border shadow-sm" />
+                        <div className="flex-grow min-w-0">
+                            <h2 className="font-black text-sm sm:text-base uppercase tracking-tight leading-tight"> {otherParticipantInfo.firstName} {otherParticipantInfo.lastName}</h2>
+                            <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest truncate">{chat.campaignTitle ? `RE: "${chat.campaignTitle}"` : "Accountability Partner"}</p>
                         </div>
                     </div>
                 ) : null}
             </div>
 
-            <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto min-h-0 bg-muted/5 relative overscroll-contain text-left text-left">
-                <div className="px-4 py-6 space-y-2 text-left text-left">
+            <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto min-h-0 bg-muted/5 relative overscroll-contain">
+                <div className="px-4 py-6 space-y-2">
                     <TooltipProvider>
                         {messageGroups.map((group) => (
-                        <div key={group.date.toISOString()} className="relative text-left">
-                            <div className="sticky top-0 z-10 flex justify-center my-4 text-left text-left"><div className="px-3 py-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground bg-muted/80 backdrop-blur-sm rounded-full border shadow-sm text-left text-left">{format(group.date, 'PPP')}</div></div>
-                            <div className="space-y-4 text-left text-left">
+                        <div key={group.date.toISOString()} className="relative">
+                            <div className="sticky top-0 z-10 flex justify-center my-4"><div className="px-3 py-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground bg-muted/80 backdrop-blur-sm rounded-full border shadow-sm">{format(group.date, 'PPP')}</div></div>
+                            <div className="space-y-4">
                                 {group.messages.map(msg => {
                                     const senderInfo = chat.participantInfo[msg.senderId];
                                     const isOwnMessage = msg.senderId === user?.uid;
                                     return (
-                                    <div key={msg.id} id={`message-${msg.id}`} className={cn("group flex w-full items-end gap-2 text-left", isOwnMessage ? "justify-end" : "justify-start")}>
-                                        {!isOwnMessage && senderInfo && (<LiveChatAvatar userId={msg.senderId} fallbackUrl={senderInfo.photoURL} fallbackInitials={senderInfo.firstName?.charAt(0) || 'U'} className="h-7 w-7 border shadow-sm text-left" />)}
-                                        <div className="relative flex items-center gap-1 group/bubble text-left">
-                                            <div className={cn("relative z-10 rounded-2xl px-4 py-2.5 max-w-[280px] sm:max-w-md break-words flex flex-col shadow-sm whitespace-pre-wrap text-left", isOwnMessage ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-background border rounded-bl-sm")}>
-                                                    {msg.replyTo && (<div className="mb-2 rounded-xl border-l-4 border-primary/50 bg-black/5 p-2 text-xs text-left"><p className="font-black text-[9px] uppercase tracking-wider mb-0.5 text-left">{msg.replyTo.senderFirstName}</p><p className="line-clamp-2 opacity-80 leading-snug text-left">{msg.replyTo.text}</p></div>)}
-                                                    {chat.isGroupChat && !isOwnMessage && senderInfo && (<div className="text-[10px] font-black uppercase tracking-widest text-primary mb-1 text-left">{senderInfo.firstName} {senderInfo.lastName}</div>)}
-                                                    <p className="text-sm leading-relaxed text-left">{msg.text}</p>
-                                                    <div className="text-[9px] font-bold opacity-60 self-end mt-1 text-left">{format(safeToDate(msg.createdAt)!, 'p')}</div>
+                                    <div key={msg.id} id={`message-${msg.id}`} className={cn("group flex w-full items-end gap-2", isOwnMessage ? "justify-end" : "justify-start")}>
+                                        {!isOwnMessage && senderInfo && (<LiveChatAvatar userId={msg.senderId} fallbackUrl={senderInfo.photoURL} fallbackInitials={senderInfo.firstName?.charAt(0) || 'U'} className="h-7 w-7 border shadow-sm" />)}
+                                        <div className="relative flex items-center gap-1 group/bubble">
+                                            <div className={cn("relative z-10 rounded-2xl px-4 py-2.5 max-w-[280px] sm:max-w-md break-words flex flex-col shadow-sm whitespace-pre-wrap", isOwnMessage ? "bg-primary text-primary-foreground rounded-br-sm" : "bg-background border rounded-bl-sm")}>
+                                                    {msg.replyTo && (<div className="mb-2 rounded-xl border-l-4 border-primary/50 bg-black/5 p-2 text-xs"><p className="font-black text-[9px] uppercase tracking-wider mb-0.5">{msg.replyTo.senderFirstName}</p><p className="line-clamp-2 opacity-80 leading-snug">{msg.replyTo.text}</p></div>)}
+                                                    {chat.isGroupChat && !isOwnMessage && senderInfo && (<div className="text-[10px] font-black uppercase tracking-widest text-primary mb-1">{senderInfo.firstName} {senderInfo.lastName}</div>)}
+                                                    <p className="text-sm leading-relaxed">{msg.text}</p>
+                                                    <div className="text-[9px] font-bold opacity-60 self-end mt-1">{format(safeToDate(msg.createdAt)!, 'p')}</div>
                                             </div>
                                             {isOwnMessage && (
                                                 <DropdownMenu>
                                                     <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7 rounded-full text-muted-foreground opacity-0 group-hover/bubble:opacity-100 transition-opacity"><MoreHorizontal className="h-3.5 w-3.5" /></Button></DropdownMenuTrigger>
-                                                    <DropdownMenuContent className="text-left"><DropdownMenuItem onSelect={() => handleDeleteMessage(msg.id)} className="text-destructive text-left"><Trash2 className="mr-2 h-4 w-4" /> Delete</DropdownMenuItem></DropdownMenuContent>
+                                                    <DropdownMenuContent><DropdownMenuItem onSelect={() => handleDeleteMessage(msg.id)} className="text-destructive"><Trash2 className="mr-2 h-4 w-4" /> Delete</DropdownMenuItem></DropdownMenuContent>
                                                 </DropdownMenu>
                                             )}
                                         </div>
@@ -262,23 +262,23 @@ export default function ChatPageClient({ chatId }: { chatId: string }) {
                             </div>
                         </div>
                         ))}
-                        <div ref={messagesEndRef} className="text-left text-left" />
+                        <div ref={messagesEndRef} />
                     </TooltipProvider>
                 </div>
             </div>
 
-            <div className="shrink-0 border-t p-4 bg-background md:pb-[calc(env(safe-area-inset-bottom)+1rem)] pb-[calc(env(safe-area-inset-bottom)+5rem)] relative z-30 text-left text-left">
-                <form onSubmit={handleFormSubmit} className="flex gap-3 w-full items-center text-left text-left">
+            <div className="shrink-0 border-t p-4 bg-background md:pb-[calc(env(safe-area-inset-bottom)+1rem)] pb-[calc(env(safe-area-inset-bottom)+4.5rem)] relative z-30">
+                <form onSubmit={handleFormSubmit} className="flex gap-3 w-full items-center">
                     <Textarea
                         ref={textareaRef}
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         placeholder="Type a message..."
                         disabled={isSending || isUpdatingMessage}
-                        className="min-h-[3rem] max-h-32 py-3 px-4 rounded-2xl shadow-inner border-muted-foreground/20 text-base resize-none overflow-y-auto text-left"
+                        className="min-h-[3rem] max-h-32 py-3 px-4 rounded-2xl shadow-inner border-muted-foreground/20 text-base resize-none overflow-y-auto"
                     />
-                    <Button type="submit" size="icon" className="h-12 w-12 shrink-0 rounded-2xl shadow-xl transition-all active:scale-90 bg-primary text-left" disabled={!newMessage.trim() || isSending || isUpdatingMessage}>
-                        {isSending || isUpdatingMessage ? <Loader2 className="h-5 w-5 animate-spin text-left text-left" /> : <Send className="h-5 w-5 fill-current text-left text-left" />}
+                    <Button type="submit" size="icon" className="h-12 w-12 shrink-0 rounded-2xl shadow-xl transition-all active:scale-90 bg-primary" disabled={!newMessage.trim() || isSending || isUpdatingMessage}>
+                        {isSending || isUpdatingMessage ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5 fill-current" />}
                     </Button>
                 </form>
             </div>
