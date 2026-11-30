@@ -133,7 +133,13 @@ export const MediaPreview = ({ url, type, isFull = false }: { url: string, type:
                           <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center border-4 border-primary/20 shadow-[0_0_50px_rgba(249,116,22,0.15)] mx-auto">
                               <Mic className="h-16 w-16 text-primary" />
                           </div>
-                          <Sparkles className="absolute -top-2 -right-2 h-8 w-8 text-primary animate-pulse" />
+                          <motion.div 
+                            className="absolute -top-2 -right-2"
+                            animate={{ opacity: [0.4, 1, 0.4] }}
+                            transition={{ repeat: Infinity, duration: 2 }}
+                          >
+                            <Sparkles className="h-8 w-8 text-primary animate-pulse" />
+                          </motion.div>
                       </div>
                       <div className="space-y-2 text-center">
                           <h4 className="text-xl font-black font-headline uppercase tracking-tight text-white">Voice Proclamation</h4>
@@ -378,6 +384,20 @@ function WitnessSection({ testimonyId, testimonyAuthorId }: { testimonyId: strin
     );
 }
 
+export function getStatusClasses(status: FollowUpStatus | undefined): string {
+    if (!status) return 'bg-secondary text-secondary-foreground border-border';
+    switch (status) {
+        case 'New':
+            return 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-500';
+        case 'Contacted':
+            return 'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-500';
+        case 'Established':
+            return 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-500';
+        default:
+            return 'bg-secondary text-secondary-foreground border-border';
+    }
+}
+
 export const TestimonyCard = memo(function TestimonyCard({ 
   testimony, 
   onDelete, 
@@ -552,7 +572,7 @@ export const TestimonyCard = memo(function TestimonyCard({
 
   const fullTextContent = (
     <ScrollArea className={cn("pr-4", isMobile ? "h-full" : "max-h-[60vh]")}>
-      <div className="space-y-8 pb-8 px-2 text-left text-left">
+      <div className="space-y-8 pb-8 px-2 text-left">
         <div className={cn("grid gap-4", (testimony.mediaUrl && testimony.mediaUrl2) ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1")}>
             {testimony.mediaUrl && (
               <MediaPreview url={testimony.mediaUrl} type={testimony.mediaType as any} isFull />
@@ -596,7 +616,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                         </Link>
                         
                         <div className="flex items-center gap-1.5 shrink-0">
-                            <Badge variant="outline" className="h-5 px-2 text-[9px] uppercase font-black tracking-widest flex items-center gap-1.5 shrink-0 bg-primary/5 text-primary border-primary/20 shadow-sm">
+                            <Badge variant="outline" className="h-auto min-h-5 py-1 px-2 text-[9px] uppercase font-black tracking-widest flex items-center gap-1.5 shrink-0 bg-primary/5 text-primary border-primary/20 shadow-sm whitespace-normal text-center leading-tight">
                                 <Sparkles className="h-3 w-3" />
                                 {testimony.category}
                             </Badge>
@@ -818,8 +838,8 @@ export const TestimonyCard = memo(function TestimonyCard({
                 {showFullText && (
                     <Drawer open={showFullText} onOpenChange={setShowFullText}>
                         <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-                            <div className="p-8 border-b shrink-0 bg-muted/20 text-left text-left">
-                                <div className="flex items-center justify-between mb-4 text-left">
+                            <div className="p-8 border-b shrink-0 bg-muted/20 text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left text-left">
                                         <ChevronDown className="h-4 w-4 animate-bounce text-left text-left" />
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-left text-left">Swipe to close</span>
@@ -840,18 +860,18 @@ export const TestimonyCard = memo(function TestimonyCard({
                 {showFullPrayer && (
                     <Drawer open={showFullPrayer} onOpenChange={setShowFullPrayer}>
                         <DrawerContent className="h-auto max-h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-                            <div className="p-8 border-b shrink-0 bg-amber-500/10 text-left text-left">
-                                <div className="flex items-center justify-between mb-4 text-left">
+                            <div className="p-8 border-b shrink-0 bg-amber-500/10 text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left">
                                         <ChevronDown className="h-4 w-4 animate-bounce text-left text-left" />
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-amber-700/60 text-left">Swipe to close</span>
                                     </div>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left" onClick={() => setShowFullPrayer(false)}>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left text-left" onClick={() => setShowFullPrayer(false)}>
                                         <X className="h-4 w-4 text-left" />
                                     </Button>
                                 </div>
-                                <DrawerHeader className="text-left p-0 text-left">
-                                    <DrawerTitle className="text-2xl font-black font-headline uppercase text-amber-600 text-left"><Target className="h-5 w-5 mr-2 inline text-left" />Answered Prayer</DrawerTitle>
+                                <DrawerHeader className="text-left p-0 text-left text-left">
+                                    <DrawerTitle className="text-2xl font-black font-headline uppercase text-amber-600 text-left text-left"><Target className="h-5 w-5 mr-2 inline text-left" />Answered Prayer</DrawerTitle>
                                     <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">The specific request that God has fulfilled.</DrawerDescription>
                                 </DrawerHeader>
                             </div>
@@ -866,7 +886,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                 {isCommentsOpen && (
                     <Drawer open={isCommentsOpen} onOpenChange={setIsCommentsOpen}>
                         <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-                            <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left">
+                            <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left text-left text-left">
                                 <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left text-left">
                                         <ChevronDown className="h-4 w-4 animate-bounce text-left text-left" />
@@ -878,7 +898,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                                 </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left">
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase text-left text-left">Responses</DrawerTitle>
-                                    <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left">GATHERED JOY FOR {authorName}</DrawerDescription>
+                                    <DrawerDescription className="text-sm font-bold uppercase tracking-widest text-left text-left text-left">GATHERED JOY FOR {authorName}</DrawerDescription>
                                 </DrawerHeader>
                             </div>
                             <div className="flex-grow min-h-0 text-left">{isCommentsOpen && <CommentSection path={`testimonies/${testimony.id}/comments`} />}</div>
@@ -888,18 +908,18 @@ export const TestimonyCard = memo(function TestimonyCard({
                 {isWitnessOpen && (
                     <Drawer open={isWitnessOpen} onOpenChange={setIsWitnessOpen}>
                         <DrawerContent className="h-[85dvh] sm:max-w-lg sm:mx-auto flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-                            <div className="p-8 border-b shrink-0 bg-emerald-500/10 text-left text-left">
-                                <div className="flex items-center justify-between mb-4 text-left">
+                            <div className="p-8 border-b shrink-0 bg-emerald-500/10 text-left text-left text-left text-left">
+                                <div className="flex items-center justify-between mb-4 text-left text-left">
                                     <div className="flex items-center gap-2 opacity-40 text-left">
                                         <ChevronDown className="h-4 w-4 animate-bounce text-left text-left" />
                                         <span className="text-[8px] font-bold uppercase tracking-widest text-emerald-700/60 text-left">Swipe to close</span>
                                     </div>
-                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left" onClick={() => setIsWitnessOpen(false)}>
+                                    <Button variant="outline" size="icon" className="h-8 w-8 rounded-full border bg-background text-left text-left" onClick={() => setIsWitnessOpen(false)}>
                                         <X className="h-4 w-4 text-left" />
                                     </Button>
                                 </div>
                                 <DrawerHeader className="text-left p-0 text-left text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left">
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left">
                                         <ShieldCheck className="h-4 w-4 text-emerald-600 text-left" />
                                         <span className="text-[10px] font-black uppercase text-emerald-600 tracking-[0.3em] text-left text-left">Miracle Verification</span>
                                     </div>
@@ -907,7 +927,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                                     <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">The testimony of two men is true.</DrawerDescription>
                                 </DrawerHeader>
                             </div>
-                            <ScrollArea className="flex-grow min-h-0 text-left text-left">
+                            <ScrollArea className="flex-grow min-h-0 text-left text-left text-left">
                                 <div className="p-8 pb-32 text-left text-left">
                                     <WitnessSection testimonyId={testimony.id} testimonyAuthorId={testimony.authorId} />
                                 </div>
