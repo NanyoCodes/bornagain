@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from "react";
@@ -505,11 +506,13 @@ export const TestimonyCard = memo(function TestimonyCard({
     if (e) { e.preventDefault(); e.stopPropagation(); }
     const shareUrl = `${window.location.origin}/testimonies#${testimony.id}`;
     
-    const textContent = `🔥 NEW KINGDOM PROCLAMATION\n\nWitness: ${authorName}\nCategory: ${testimony.category}\n\n"${testimony.content.substring(0, 250)}${testimony.content.length > 250 ? '...' : ''}"\n\nRead the full account on BornAgain Global:`;
+    const textContent = `🔥 NEW KINGDOM PROCLAMATION\n\nWitness: ${authorName}\nCategory: ${testimony.category}\n\n"${testimony.content.substring(0, 400)}${testimony.content.length > 400 ? '...' : ''}"\n\nRead the full account and join the movement at BornAgain Global:`;
+    
+    const inviteText = `\n\nDo you have a miracle to share? Join BornAgain Global to testify and mobilize the harvest!`;
     
     const shareData: any = { 
       title: `${testimony.category} Victory | BornAgain Global`, 
-      text: textContent, 
+      text: textContent + inviteText, 
       url: shareUrl 
     };
 
@@ -522,7 +525,7 @@ export const TestimonyCard = memo(function TestimonyCard({
     } catch (err: any) {
         if (err.name === 'AbortError') return;
         try {
-          await navigator.clipboard.writeText(`${textContent}\n\n${shareUrl}`);
+          await navigator.clipboard.writeText(`${textContent}${inviteText}\n\n${shareUrl}`);
           toast({ title: "Proclamation Copied!" });
         } catch (clipErr) {
             await navigator.clipboard.writeText(shareUrl);
@@ -606,7 +609,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                         <AvatarFallback className="bg-primary/10 text-primary font-bold text-left"><Users className="h-5 w-5" /></AvatarFallback>
                     </Avatar>
                 ) : (
-                    <LiveAuthorAvatar userId={String(testimony.authorId)} fallbackInitials={initials} className="h-10 w-10 sm:h-11 sm:w-11" />
+                    <LiveAuthorAvatar userId={String(testimony.authorId)} fallbackInitials={initials} className="h-11 w-11 sm:h-14 sm:w-14" />
                 )}
                 <div className="min-w-0 flex-1 text-left">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 text-left">
@@ -631,7 +634,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                                                 {isRequestingPartner ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : hasPendingRequest ? <Hourglass className="h-3.5 w-3.5" /> : <UserPlus className="h-3.5 w-3.5" />}
                                             </button>
                                         </TooltipTrigger>
-                                        <TooltipContent className="rounded-xl border-primary/20 shadow-xl text-left"><p className={cn("text-[10px] font-black uppercase tracking-widest")}>{hasPendingRequest ? "Request Pending" : "Add Accountability Partner"}</p></TooltipContent>
+                                        <TooltipContent className="rounded-xl border-primary/20 shadow-xl text-left"><p className="text-[10px] font-black uppercase text-left">{hasPendingRequest ? "Request Pending" : "Add Accountability Partner"}</p></TooltipContent>
                                     </Tooltip>
                                 </TooltipProvider>
                             )}
@@ -778,7 +781,7 @@ export const TestimonyCard = memo(function TestimonyCard({
                 Hallelujah
             </Button>
             <Button onClick={(e) => { e.stopPropagation(); handleReaction('connect'); }} disabled={isProcessingReaction !== null || !user} variant="ghost" size="sm" className={cn("flex flex-col items-center justify-center h-auto sm:h-10 py-2 sm:py-0 gap-0.5 sm:gap-2 text-[9px] sm:text-xs font-bold uppercase sm:capitalize tracking-tight text-muted-foreground hover:bg-muted/50 rounded-xl transition-all", hasCelebrated && "text-blue-500 hover:text-blue-500 bg-blue-500/5")}>
-                {isProcessingReaction === 'connect' ? <Loader2 className="h-3.5 w-3.5 animate-spin text-left text-left" /> : <PartyPopper className={cn("h-3.5 w-3.5", hasCelebrated && "fill-current")} />}
+                {isProcessingReaction === 'connect' ? <Loader2 className="h-3.5 w-3.5 animate-spin text-left" /> : <PartyPopper className={cn("h-3.5 w-3.5", hasCelebrated && "fill-current")} />}
                 Celebrate
             </Button>
             <Button variant="ghost" size="sm" className={cn("flex flex-col items-center justify-center h-auto sm:h-10 py-2 sm:py-0 gap-0.5 sm:gap-2 text-[9px] sm:text-xs font-bold uppercase sm:capitalize tracking-tight text-muted-foreground hover:bg-muted/50 rounded-xl transition-all", isCommentsOpen && "text-primary hover:text-primary bg-primary/5")} onClick={(e) => { e.stopPropagation(); setIsCommentsOpen(true); }}>
