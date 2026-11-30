@@ -267,7 +267,7 @@ export default function ChatPageClient({ chatId }: { chatId: string }) {
                 </div>
             </div>
 
-            <div className="shrink-0 border-t p-4 bg-background md:pb-[calc(env(safe-area-inset-bottom)+1rem)] pb-[calc(env(safe-area-inset-bottom)+4.5rem)] relative z-30">
+            <div className="shrink-0 border-t p-4 bg-background md:pb-[calc(env(safe-area-inset-bottom)+1rem)] pb-[calc(env(safe-area-inset-bottom)+4.25rem)] relative z-30">
                 <form onSubmit={handleFormSubmit} className="flex gap-3 w-full items-center">
                     <Textarea
                         ref={textareaRef}
