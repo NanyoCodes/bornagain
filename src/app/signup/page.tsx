@@ -91,14 +91,22 @@ export default function SignUpPage() {
         errorEmitter.emit('permission-error', permissionError);
       });
 
-      await signOut(auth);
-
-      toast({
-        title: "Account Created!",
-        description: "Activation link sent! Check your inbox to activate your identity before signing in.",
-      });
-      
-      router.push("/login");
+      // If user came from a social provider, we might still want them to verify if required by policy
+      // but usually Google verified emails are trusted by Firebase
+      if (loggedUser.emailVerified) {
+        toast({
+          title: "Account Created!",
+          description: "Welcome to the global movement of the redeemed.",
+        });
+        router.push("/testimonies");
+      } else {
+        await signOut(auth);
+        toast({
+          title: "Account Created!",
+          description: "Activation link sent! Check your inbox to activate your identity before signing in.",
+        });
+        router.push("/login");
+      }
 
     } catch (error) {
       const authError = error as AuthError;
@@ -133,8 +141,8 @@ export default function SignUpPage() {
 
   return (
     <AuthLayout>
-      <div className="space-y-6 text-left">
-        <div className="grid gap-2 text-left">
+      <div className="space-y-6 text-left text-left">
+        <div className="grid gap-2 text-left text-left">
           <h1 className="text-2xl md:text-4xl font-black font-headline tracking-tight uppercase text-left">Registration</h1>
           <p className="text-balance text-muted-foreground font-medium text-sm text-left">
             Register as a <span className="text-primary font-bold text-left">Personal</span>, <span className="text-primary font-bold text-left">Church</span>, or <span className="text-primary font-bold text-left">Corporate</span> account to start mobilizing for the Kingdom.
@@ -152,7 +160,7 @@ export default function SignUpPage() {
 
         <div className="relative text-left">
               <div className="absolute inset-0 flex items-center text-left">
-                  <span className="w-full border-t text-left" />
+                  <span className="w-full border-t text-left text-left" />
               </div>
               <div className="relative flex justify-center text-[10px] uppercase text-left">
                   <span className="bg-background px-3 font-black text-muted-foreground tracking-widest text-left">
@@ -164,9 +172,9 @@ export default function SignUpPage() {
           <div className="grid grid-cols-1 gap-2 text-left">
               <Button variant="outline" onClick={() => handleSocialLogin('google')} disabled={isGoogleLoading} className="h-12 rounded-xl text-left font-bold text-left">
                   {isGoogleLoading ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-primary text-left" />
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-primary text-left text-left" />
                   ) : (
-                    <Icons.google className="mr-2 h-4 w-4 text-left" />
+                    <Icons.google className="mr-2 h-4 w-4 text-left text-left" />
                   )}
                   Google
               </Button>
