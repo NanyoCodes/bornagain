@@ -14,6 +14,7 @@ import {
   Users, 
   Flame, 
   ArrowLeft,
+  ArrowRight,
   Zap,
   ShieldCheck,
   Heart,
@@ -28,7 +29,7 @@ import {
   Globe,
   Quote,
   Store,
-  Gift
+  Package
 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
@@ -150,7 +151,7 @@ const journeyPhases = [
       },
       {
         title: "Mission Campaigns",
-        content: "Organize mass outreach events. Recruit members, set goals, and use group chats for real-time field coordination."
+        content: "Organize mass outreach events using the Campaigns tool. Recruit participants, set goals, and use group chats for real-time field coordination."
       }
     ]
   },
@@ -209,7 +210,7 @@ export default function GuidePage() {
                 ACTIVE WORKFORCE
               </Badge>
             </div>
-            <h1 className="text-4xl sm:text-6xl font-black font-headline tracking-tighter uppercase leading-none text-balance">
+            <h1 className="text-4xl sm:text-6xl font-black font-headline tracking-tighter uppercase leading-none text-balance text-left">
               The Kingdom <br/>
               <span className="text-primary">Mobilization Guide</span>
             </h1>
@@ -272,7 +273,7 @@ export default function GuidePage() {
       <section className="space-y-16">
         <div className="text-center space-y-3">
             <h2 className="text-3xl sm:text-5xl font-black font-headline uppercase tracking-tight">The Growth Spectrum</h2>
-            <p className="text-muted-foreground font-medium max-w-2xl mx-auto italic text-balance">
+            <p className="text-muted-foreground font-medium max-w-2xl mx-auto italic text-balance text-center">
                 Strategic phases designed to transform the new creation into an effective laborer in the Lord's harvest.
             </p>
         </div>
@@ -302,7 +303,7 @@ export default function GuidePage() {
                                         </div>
                                     </CardHeader>
                                     <CardContent className="px-8 pb-10">
-                                        <p className="text-sm sm:text-base leading-relaxed text-muted-foreground font-medium">
+                                        <p className="text-sm sm:text-base leading-relaxed text-muted-foreground font-medium text-left">
                                             {item.content}
                                         </p>
                                     </CardContent>
@@ -336,13 +337,13 @@ export default function GuidePage() {
                             <Utensils className="h-6 w-6 text-blue-500" />
                         </div>
                         <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight">Meals Center</CardTitle>
-                        <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed">
+                        <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed text-left">
                             Coordinate physical provision for converts and brethren through verified Kingdom vendors.
                         </CardDescription>
                     </CardHeader>
                     <CardFooter className="p-0 border-t border-white/5 relative z-10">
-                        <Button asChild variant="ghost" className="w-full h-16 rounded-none text-blue-400 hover:text-blue-300 hover:bg-white/5 font-black uppercase tracking-widest text-[11px]">
-                            <Link href="/marketplace" className="flex items-center gap-2">
+                        <Button asChild variant="ghost" className="w-full h-16 rounded-none text-blue-400 hover:text-blue-300 hover:bg-white/5 font-black uppercase tracking-widest text-[11px] text-center">
+                            <Link href="/marketplace" className="flex items-center justify-center gap-2">
                                 ENTER PROVISION HUB <ChevronRight className="h-4 w-4" />
                             </Link>
                         </Button>
@@ -356,12 +357,12 @@ export default function GuidePage() {
                             <Gift className="h-6 w-6 text-indigo-500" />
                         </div>
                         <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight">Kindness Center</CardTitle>
-                        <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed">
+                        <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed text-left">
                             Send Bibles, spiritual care packages, and tokens of love to nurture those in the new birth journey.
                         </CardDescription>
                     </CardHeader>
                     <CardFooter className="p-0 border-t border-white/5 relative z-10">
-                        <Button asChild variant="ghost" className="w-full h-16 rounded-none text-indigo-400 hover:text-indigo-300 hover:bg-white/5 font-black uppercase tracking-widest text-[11px]">
+                        <Button asChild variant="ghost" className="w-full h-16 rounded-none text-indigo-400 hover:text-indigo-300 hover:bg-white/5 font-black uppercase tracking-widest text-[11px] text-center">
                             <Link href="/marketplace/gifts" className="flex items-center gap-2">
                                 ENTER KINDNESS HUB <ChevronRight className="h-4 w-4" />
                             </Link>
@@ -372,7 +373,7 @@ export default function GuidePage() {
       </section>
 
       {/* Technical FAQ Section */}
-      <section className="space-y-8 bg-muted/20 p-8 sm:p-12 rounded-[3rem] border-2 border-dashed border-muted-foreground/10">
+      <section className="space-y-8 bg-muted/20 p-8 sm:p-12 rounded-[3rem] border-2 border-dashed border-muted-foreground/10 text-left">
         <div className="flex items-center gap-3">
             <ShieldAlert className="h-6 w-6 text-primary" />
             <h2 className="text-2xl font-black font-headline uppercase tracking-tight">Technical Guardrails</h2>
@@ -382,7 +383,7 @@ export default function GuidePage() {
                 <AccordionTrigger className="hover:no-underline font-bold text-sm sm:text-base text-left py-6">
                     Why do I see a "Google hasn't verified this app" warning?
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground leading-relaxed font-medium pb-6">
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed font-medium pb-6 text-left">
                     <p className="mb-4">
                         This is a standard security precaution for new platforms during their expansion phase. It occurs when accessing services like Contact Sync. You can safely proceed by clicking <strong>"Advanced"</strong> and then <strong>"Go to bornagainglobal.com (unsafe)"</strong>.
                     </p>
@@ -395,7 +396,7 @@ export default function GuidePage() {
                 <AccordionTrigger className="hover:no-underline font-bold text-sm sm:text-base text-left py-6">
                     How is my identity and data protected?
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground leading-relaxed font-medium pb-6">
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed font-medium pb-6 text-left">
                     BornAgain Global employs high-fidelity security rules and encryption. Private details (like phone numbers) are only shared with your explicit consent or within the context of an established Accountability Alliance.
                 </AccordionContent>
             </AccordionItem>
@@ -403,7 +404,7 @@ export default function GuidePage() {
                 <AccordionTrigger className="hover:no-underline font-bold text-sm sm:text-base text-left py-6">
                     How do real-time alerts work?
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground leading-relaxed font-medium pb-6">
+                <AccordionContent className="text-sm text-muted-foreground leading-relaxed font-medium pb-6 text-left">
                     We use Firebase Cloud Messaging to send mission-critical alerts. Ensure you have accepted notification permissions to stay updated on new orders, crusade calls, and partner nudges.
                 </AccordionContent>
             </AccordionItem>
@@ -427,7 +428,7 @@ export default function GuidePage() {
                 <cite className="text-sm sm:text-base font-black text-primary uppercase tracking-[0.3em] not-italic">— Matthew 9:37-38</cite>
             </footer>
         </blockquote>
-        <div className="mt-16 flex justify-center">
+        <div className="mt-16 flex justify-center text-center">
             <Button asChild size="lg" className="h-14 px-12 rounded-full font-black uppercase tracking-widest text-[11px] shadow-2xl shadow-primary/30">
                 <Link href="/testimonies">ENTER THE FEED</Link>
             </Button>
