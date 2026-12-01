@@ -22,7 +22,8 @@ import {
   Video,
   Mic,
   Square,
-  Sparkles
+  Sparkles,
+  LogOut
 } from "lucide-react";
 import type { Event, UserProfile, EventParticipant, Chat, EventGalleryItem } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
@@ -77,7 +78,8 @@ import {
   arrayUnion, 
   updateDoc, 
   addDoc,
-  orderBy
+  orderBy,
+  arrayRemove
 } from "firebase/firestore";
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { useState, useRef, useEffect, useMemo } from "react";
@@ -141,7 +143,9 @@ function LiveParticipantAvatar({ userId, fallbackUrl, fallbackInitials, classNam
 function ParticipantsDialog({ campaign, children }: { campaign: Event; children: React.ReactNode; }) {
   const firestore = useFirestore();
   const { user } = useUser();
+  const { toast } = useToast();
   const [isOpen, setIsOpen] = React.useState(false);
+  const [isLeaving, setIsLeaving] = React.useState(false);
   const isMobile = useIsMobile();
   const [mounted, setMounted] = React.useState(false);
 
@@ -156,6 +160,39 @@ function ParticipantsDialog({ campaign, children }: { campaign: Event; children:
   
   const organizer = React.useMemo(() => participants?.find(p => p.userId === campaign.organizerId), [participants, campaign.organizerId]);
   const otherParticipants = React.useMemo(() => participants?.filter(p => p.userId !== campaign.organizerId), [participants, campaign.organizerId]);
+
+  const handleLeave = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!user || !firestore || campaign.organizerId === user.uid) return;
+    setIsLeaving(true);
+
+    const eventRef = doc(firestore, 'events', campaign.id);
+    const joinedRef = doc(firestore, `users/${user.uid}/joinedEvents/${campaign.id}`);
+    const participantRef = doc(firestore, `events/${campaign.id}/participants/${user.uid}`);
+
+    runTransaction(firestore, async (transaction) => {
+        const snap = await transaction.get(eventRef);
+        if (!snap.exists()) throw new Error("Event missing");
+        
+        transaction.update(eventRef, { 
+            participantCount: Math.max(0, (snap.data().participantCount || 0) - 1),
+            participantIds: arrayRemove(user.uid)
+        });
+        transaction.delete(joinedRef);
+        transaction.delete(participantRef);
+    }).then(() => {
+      toast({ title: 'Left Gathering' });
+      setIsOpen(false);
+    }).catch(async (serverError) => {
+      const permissionError = new FirestorePermissionError({
+        path: `TRANSACTION:LEAVE_EVENT:${campaign.id}`,
+        operation: 'write',
+      }, user);
+      errorEmitter.emit('permission-error', permissionError);
+    }).finally(() => {
+      setIsLeaving(false);
+    });
+  };
 
   const content = (
     <ScrollArea className={cn("pr-4", isMobile ? "h-full" : "max-h-[60vh]")}>
@@ -182,7 +219,21 @@ function ParticipantsDialog({ campaign, children }: { campaign: Event; children:
                       <div className="flex items-center gap-3 group relative text-left">
                         <LiveParticipantAvatar userId={p.userId} fallbackUrl={p.photoURL} fallbackInitials={p.firstName?.charAt(0)} className="h-9 w-9 text-xs border group-hover:scale-105 transition-transform" />
                         <Link href={`/profile/${p.userId}`} className='font-bold text-sm hover:underline uppercase tracking-tight' onClick={e => e.stopPropagation()}>{p.firstName} {p.lastName}</Link>
-                        {p.userId === user?.uid && <span className="text-[10px] text-muted-foreground ml-auto opacity-60">You</span>}
+                        {p.userId === user?.uid && (
+                            <div className="ml-auto flex items-center gap-2">
+                                <span className="text-[10px] text-muted-foreground opacity-60">You</span>
+                                <Button 
+                                    variant="ghost" 
+                                    size="sm" 
+                                    className="h-7 px-2 text-[9px] font-black text-destructive hover:text-destructive hover:bg-destructive/10 rounded-lg"
+                                    onClick={handleLeave}
+                                    disabled={isLeaving}
+                                >
+                                    {isLeaving ? <Loader2 className="h-3 w-3 animate-spin" /> : <LogOut className="h-3 w-3 mr-1" />}
+                                    LEAVE
+                                </Button>
+                            </div>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -257,11 +308,16 @@ function EventEvidenceDialog({ event, isOpen, onOpenChange }: { event: Event, is
             setStream(mediaStream);
             setIsRecorderOpen(true);
             if (mode === 'video') setTimeout(() => { if (videoPreviewRef.current) videoPreviewRef.current.srcObject = mediaStream; }, 100);
-        } catch (err) { toast({ variant: 'destructive', title: 'Access Denied' }); }
+        } catch (err) { toast({ variant: 'destructive', title: 'check error' }); }
     };
 
-    const stopRecording = () => {
-        if (mediaRecorderRef.current && isRecording) { mediaRecorderRef.current.stop(); setIsRecording(false); if (timerRef.current) clearInterval(timerRef.current); }
+    const closeRecorder = () => {
+        if (stream) { stream.getTracks().forEach(track => track.stop()); }
+        setStream(null);
+        setIsRecording(false);
+        setRecordingTime(0);
+        setIsRecorderOpen(false);
+        if (timerRef.current) clearInterval(timerRef.current);
     };
 
     const handleUploadProcessedFile = async (file: File | Blob, type: 'video' | 'audio' | 'image') => {
@@ -276,7 +332,7 @@ function EventEvidenceDialog({ event, isOpen, onOpenChange }: { event: Event, is
             const uploadTask = uploadBytesResumable(fileRef, file, metadata);
             uploadTask.on('state_changed', 
                 (snapshot) => setUploadProgress((snapshot.bytesTransferred / snapshot.totalBytes) * 100),
-                (error) => { toast({ variant: 'destructive', title: 'Upload Failed' }); setIsUploading(false); },
+                (error) => { toast({ variant: 'destructive', title: 'check error' }); setIsUploading(false); },
                 async () => { const url = await getDownloadURL(uploadTask.snapshot.ref); setPreview({ url, localUrl, type: type as any }); setIsUploading(false); }
             );
         } catch (err) { setIsUploading(false); }
@@ -305,8 +361,18 @@ function EventEvidenceDialog({ event, isOpen, onOpenChange }: { event: Event, is
         if (!user || !userProfile || !preview || !firestore) return;
         setIsUploading(true);
         const itemData = { url: preview.url, mediaType: preview.type, authorId: user.uid, authorName: `${userProfile.firstName} ${userProfile.lastName}`, createdAt: serverTimestamp() };
-        try { await addDoc(collection(firestore, 'events', event.id, 'gallery'), itemData); setPreview(null); toast({ title: 'Evidence Saved' }); onOpenChange(false); } catch (e) { toast({ variant: 'destructive', title: 'Save Failed' }); }
-        finally { setIsUploading(false); }
+        addDoc(collection(firestore, 'events', event.id, 'gallery'), itemData).then(() => {
+            setPreview(null);
+            toast({ title: 'Evidence Saved' });
+            onOpenChange(false);
+        }).catch(async (serverError) => {
+          const permissionError = new FirestorePermissionError({
+              path: `events/${event.id}/gallery`,
+              operation: 'create',
+              requestResourceData: itemData
+          }, user);
+          errorEmitter.emit('permission-error', permissionError);
+        }).finally(() => setIsUploading(false));
     };
 
     const header = (
@@ -395,7 +461,7 @@ export function EventCard({ event, isJoined, userProfile, onEdit, onDelete }: Ev
     return `${format(startDate, "MMM d")} - ${format(endDate, "MMM d, yyyy")}`;
   }, [startDate, endDate]);
 
-  const handleJoin = async () => {
+  const handleJoin = () => {
     if (!user || !firestore || !userProfile) return;
     setIsJoining(true);
 
@@ -403,8 +469,7 @@ export function EventCard({ event, isJoined, userProfile, onEdit, onDelete }: Ev
     const joinedRef = doc(firestore, `users/${user.uid}/joinedEvents/${event.id}`);
     const participantRef = doc(firestore, `events/${event.id}/participants/${user.uid}`);
 
-    try {
-      await runTransaction(firestore, async (transaction) => {
+    runTransaction(firestore, async (transaction) => {
         const snap = await transaction.get(eventRef);
         if (!snap.exists()) throw new Error("Event missing");
         
@@ -436,13 +501,17 @@ export function EventCard({ event, isJoined, userProfile, onEdit, onDelete }: Ev
                 }
             });
         }
-      });
+    }).then(() => {
       toast({ title: 'Joined Event', description: 'See you there!' });
-    } catch (e: any) {
-      toast({ variant: 'destructive', title: 'Action Failed', description: e.message });
-    } finally {
+    }).catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+          path: `TRANSACTION:JOIN_EVENT:${event.id}`,
+          operation: 'write',
+        }, user);
+        errorEmitter.emit('permission-error', permissionError);
+    }).finally(() => {
       setIsJoining(false);
-    }
+    });
   };
 
   const handleOpenGroupChat = async (e: React.MouseEvent) => {

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
@@ -77,9 +78,9 @@ function FullDevotionalDialog({
     const commentsRef = useRef<HTMLDivElement>(null);
     useEffect(() => setMounted(true), []);
 
-    const hasAmened = user ? supporters.includes(user.uid) : false;
-    const hasInspired = user ? inspiredBy.includes(user.uid) : false;
-    const hasCelebrated = user ? connectedBy.includes(user.uid) : false;
+    const hasAmened = user ? (supporters || []).includes(user.uid) : false;
+    const hasInspired = user ? (inspiredBy || []).includes(user.uid) : false;
+    const hasCelebrated = user ? (connectedBy || []).includes(user.uid) : false;
 
     const commentPath = `fellowships/${fellowshipId}/devotionals/${devotional.scheduledDate}/comments`;
 
@@ -110,20 +111,20 @@ function FullDevotionalDialog({
                         </div>
                         <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">PRAYER FOR TODAY</span>
                     </div>
-                    <p className="text-lg sm:text-xl font-medium leading-relaxed italic text-muted-foreground text-balance break-words">
+                    <p className="text-lg sm:text-xl font-medium leading-relaxed italic text-muted-foreground text-balance break-words text-left">
                         &ldquo;{devotional.prayer}&rdquo;
                     </p>
                 </div>
             )}
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-dashed pt-8">
-                <div className="flex items-center justify-center gap-3 bg-muted/30 px-4 py-2 rounded-full border border-dashed w-fit">
-                    <Sparkles className="h-4 w-4 text-primary fill-current" />
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-dashed pt-8 text-left">
+                <div className="flex items-center justify-center gap-3 bg-muted/30 px-4 py-2 rounded-full border border-dashed w-fit text-left">
+                    <Sparkles className="h-4 w-4 text-primary fill-current text-left" />
                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Messenger: {devotional.authorName}</span>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap justify-center w-full sm:w-auto">
-                    <div className="flex items-center gap-1.5 flex-wrap justify-center">
+                <div className="flex items-center gap-2 flex-wrap justify-center w-full sm:w-auto text-left">
+                    <div className="flex items-center gap-1.5 flex-wrap justify-center text-left">
                         <Button 
                             onClick={(e) => onReaction('amen', e)} 
                             disabled={isProcessingReaction !== null || !user} 
@@ -131,7 +132,7 @@ function FullDevotionalDialog({
                             size="sm" 
                             className={cn("h-9 rounded-xl gap-2 font-bold uppercase text-[10px] tracking-widest bg-background", hasAmened && "bg-primary/10 border-primary/30 text-primary")}
                         >
-                            {isProcessingReaction === 'amen' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <HandHeart className={cn("h-3.5 w-3.5", hasAmened && "fill-current")} />}
+                            {isProcessingReaction === 'amen' ? <Loader2 className="h-3.5 w-3.5 animate-spin text-left" /> : <HandHeart className={cn("h-3.5 w-3.5 text-left", hasAmened && "fill-current")} />}
                             <span>Amen</span>
                         </Button>
                         <Button 
@@ -141,7 +142,7 @@ function FullDevotionalDialog({
                             size="sm" 
                             className={cn("h-9 rounded-xl gap-2 font-bold uppercase text-[10px] tracking-widest bg-background", hasInspired && "bg-chart-3/10 border-chart-3/30 text-chart-3")}
                         >
-                            {isProcessingReaction === 'inspired' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className={cn("h-3.5 w-3.5", hasInspired && "fill-current")} />}
+                            {isProcessingReaction === 'inspired' ? <Loader2 className="h-3.5 w-3.5 animate-spin text-left" /> : <Sparkles className={cn("h-3.5 w-3.5 text-left", hasInspired && "fill-current")} />}
                             <span>Hallelujah</span>
                         </Button>
                         <Button 
@@ -151,7 +152,7 @@ function FullDevotionalDialog({
                             size="sm" 
                             className={cn("h-9 rounded-xl gap-2 font-bold uppercase text-[10px] tracking-widest bg-background", hasCelebrated && "bg-blue-500/10 border-blue-500/30 text-blue-500")}
                         >
-                            {isProcessingReaction === 'celebrate' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <PartyPopper className={cn("h-3.5 w-3.5", hasCelebrated && "fill-current")} />}
+                            {isProcessingReaction === 'celebrate' ? <Loader2 className="h-3.5 w-3.5 animate-spin text-left" /> : <PartyPopper className={cn("h-3.5 w-3.5 text-left", hasCelebrated && "fill-current")} />}
                             <span>Celebrate</span>
                         </Button>
                     </div>
@@ -159,21 +160,21 @@ function FullDevotionalDialog({
                     <Button 
                         variant="outline" 
                         size="sm" 
-                        className="h-9 rounded-xl gap-2 font-black uppercase text-[10px] tracking-widest bg-muted/20 border-primary/20 hover:bg-muted/30 transition-all active:scale-95 px-6 shadow-sm"
+                        className="h-9 rounded-xl gap-2 font-black uppercase text-[10px] tracking-widest bg-muted/20 border-primary/20 hover:bg-muted/30 transition-all active:scale-95 px-6 shadow-sm text-left"
                         onClick={scrollToComments}
                     >
-                        <MessageSquare className="h-4 w-4 text-primary" />
+                        <MessageSquare className="h-4 w-4 text-primary text-left" />
                         <span>{commentCount} Response{commentCount !== 1 ? 's' : ''}</span>
                     </Button>
                 </div>
             </div>
 
-            <div ref={commentsRef} className="border-t border-dashed pt-8">
-                <div className="flex items-center gap-3 mb-6 px-1">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-                        <MessageSquare className="h-4 w-4 text-primary" />
+            <div ref={commentsRef} className="border-t border-dashed pt-8 text-left">
+                <div className="flex items-center gap-3 mb-6 px-1 text-left">
+                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-left">
+                        <MessageSquare className="h-4 w-4 text-primary text-left" />
                     </div>
-                    <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">GATHERED RESPONSES</span>
+                    <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-muted-foreground text-left">GATHERED RESPONSES</span>
                 </div>
                 <CommentSection path={commentPath} inline />
             </div>
@@ -186,16 +187,16 @@ function FullDevotionalDialog({
                 <SheetTrigger asChild onClick={stopPropagation}>{children}</SheetTrigger>
                 <SheetContent side="bottom" className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
                     <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left">
-                        <SheetHeader className="text-left flex-shrink-0 p-0">
-                            <SheetTitle className="text-2xl font-black font-headline uppercase leading-tight break-words flex items-center gap-3 text-balance">
-                                <MessageSquare className="h-6 w-6 text-primary shrink-0" />
+                        <SheetHeader className="text-left flex-shrink-0 p-0 text-left">
+                            <SheetTitle className="text-2xl font-black font-headline uppercase leading-tight break-words flex items-center gap-3 text-balance text-left">
+                                <MessageSquare className="h-6 w-6 text-primary shrink-0 text-left" />
                                 {devotional.title}
                             </SheetTitle>
-                            <SheetDescription className="text-sm font-medium mt-1">Word for {format(parseISO(devotional.scheduledDate), 'PPPP')}</SheetDescription>
+                            <SheetDescription className="text-sm font-medium mt-1 text-left">Word for {format(parseISO(devotional.scheduledDate), 'PPPP')}</SheetDescription>
                         </SheetHeader>
                     </div>
-                    <ScrollArea className="flex-grow">
-                        <div className="p-8 pb-32">
+                    <ScrollArea className="flex-grow text-left">
+                        <div className="p-8 pb-32 text-left">
                             {content}
                         </div>
                     </ScrollArea>
@@ -210,25 +211,25 @@ function FullDevotionalDialog({
                 {children}
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl text-left flex flex-col max-h-[90dvh]">
-                <div className="p-8 border-b bg-muted/10 shrink-0">
-                    <div className="flex items-center gap-3 mb-2">
-                        <Target className="h-5 w-5 text-primary" />
-                        <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">Mission Overview</span>
+                <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
+                    <div className="flex items-center gap-3 mb-2 text-left">
+                        <Target className="h-5 w-5 text-primary text-left" />
+                        <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left">Mission Overview</span>
                     </div>
-                    <DialogHeader>
-                        <DialogTitle className="text-xl sm:text-2xl font-black font-headline uppercase tracking-tight break-words flex items-center gap-3 text-balance">{devotional.title}</DialogTitle>
-                        <DialogDescription className="text-sm font-medium mt-1">Daily Word • {format(parseISO(devotional.scheduledDate), 'PPPP')}</DialogDescription>
+                    <DialogHeader className="text-left">
+                        <DialogTitle className="text-xl sm:text-2xl font-black font-headline uppercase tracking-tight break-words flex items-center gap-3 text-balance text-left">{devotional.title}</DialogTitle>
+                        <DialogDescription className="text-sm font-medium mt-1 text-left">Daily Word • {format(parseISO(devotional.scheduledDate), 'PPPP')}</DialogDescription>
                     </DialogHeader>
                 </div>
-                <div className="flex-1 min-h-0">
-                  <ScrollArea className="h-full">
-                      <div className="p-8">
+                <div className="flex-1 min-h-0 text-left">
+                  <ScrollArea className="h-full text-left">
+                      <div className="p-8 text-left">
                           {content}
                       </div>
                   </ScrollArea>
                 </div>
-                <div className="p-6 border-t bg-muted/5 flex justify-end gap-3 shrink-0">
-                    <Button variant="outline" onClick={() => setIsOpen(false)} className="rounded-full px-8 font-bold">Close Word</Button>
+                <div className="p-6 border-t bg-muted/5 flex justify-end gap-3 shrink-0 text-left">
+                    <Button variant="outline" onClick={() => setIsOpen(false)} className="rounded-full px-8 font-bold text-left">Close Word</Button>
                 </div>
             </DialogContent>
         </Dialog>
@@ -307,7 +308,7 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
         const updatePayload = { [field]: hasReacted ? arrayRemove(user.uid) : arrayUnion(user.uid) };
         
         updateDoc(devoRef, updatePayload)
-            .catch(() => {
+            .catch(async (serverError) => {
                 const permissionError = new FirestorePermissionError({ path: devoRef.path, operation: 'update', requestResourceData: updatePayload }, user);
                 errorEmitter.emit('permission-error', permissionError);
             })
@@ -352,7 +353,7 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
         }
     };
 
-    const handleJoin = async (e: React.MouseEvent) => {
+    const handleJoin = (e: React.MouseEvent) => {
         e.stopPropagation();
         if (!user || !userProfile || !firestore || isMember || isOrganizer) return;
         setIsJoining(true);
@@ -361,54 +362,49 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
         const userFellowshipRef = doc(firestore, 'users', user.uid, 'joinedFellowships', fellowship.id);
         const fellowshipMemberRef = doc(firestore, 'fellowships', fellowship.id, 'members', user.uid);
         
-        try {
-            await runTransaction(firestore, async (transaction) => {
-                const fellowshipDoc = await transaction.get(fellowshipRef);
-                if (!fellowshipDoc.exists()) throw new Error("Group no longer exists.");
+        runTransaction(firestore, async (transaction) => {
+            const fellowshipDoc = await transaction.get(fellowshipRef);
+            if (!fellowshipDoc.exists()) throw new Error("Group no longer exists.");
 
-                const fData = fellowshipDoc.data() as Fellowship;
+            const fData = fellowshipDoc.data() as Fellowship;
 
-                transaction.update(fellowshipRef, {
-                    memberIds: arrayUnion(user.uid),
-                    memberCount: increment(1)
-                });
-                transaction.set(userFellowshipRef, { fellowshipId: fellowship.id, joinedAt: serverTimestamp() });
-                transaction.set(fellowshipMemberRef, {
-                    userId: user.uid,
-                    firstName: userProfile.firstName,
-                    lastName: userProfile.lastName,
-                    photoURL: userProfile.photoURL || '',
-                    joinedAt: serverTimestamp()
-                });
-
-                // Proactive chat sync
-                if (fData.hasGroupChat) {
-                    const chatRef = doc(firestore, 'chats', fellowship.id);
-                    transaction.update(chatRef, {
-                        participantIds: arrayUnion(user.uid),
-                        [`participantInfo.${user.uid}`]: {
-                            firstName: userProfile.firstName,
-                            lastName: userProfile.lastName,
-                            photoURL: userProfile.photoURL || '',
-                            email: userProfile.email || ''
-                        }
-                    });
-                }
+            transaction.update(fellowshipRef, {
+                memberIds: arrayUnion(user.uid),
+                memberCount: increment(1)
             });
-            toast({ title: "Successfully Joined!", description: `You are now a member of ${fellowship.name}.`});
-        } catch (e: any) {
-            if (e.code === 'permission-denied') {
-                const permissionError = new FirestorePermissionError({ path: `fellowships/${fellowship.id}`, operation: 'update' }, user);
-                errorEmitter.emit('permission-error', permissionError);
-            } else {
-                toast({ variant: 'destructive', title: 'Join Failed', description: e.message || 'An unexpected error occurred.' });
+            transaction.set(userFellowshipRef, { fellowshipId: fellowship.id, joinedAt: serverTimestamp() });
+            transaction.set(fellowshipMemberRef, {
+                userId: user.uid,
+                firstName: userProfile.firstName,
+                lastName: userProfile.lastName,
+                photoURL: userProfile.photoURL || '',
+                joinedAt: serverTimestamp()
+            });
+
+            // Proactive chat sync
+            if (fData.hasGroupChat) {
+                const chatRef = doc(firestore, 'chats', fellowship.id);
+                transaction.update(chatRef, {
+                    participantIds: arrayUnion(user.uid),
+                    [`participantInfo.${user.uid}`]: {
+                        firstName: userProfile.firstName,
+                        lastName: userProfile.lastName,
+                        photoURL: userProfile.photoURL || '',
+                        email: userProfile.email || ''
+                    }
+                });
             }
-        } finally {
+        }).then(() => {
+            toast({ title: "Successfully Joined!", description: `You are now a member of ${fellowship.name}.`});
+        }).catch(async (e: any) => {
+            const permissionError = new FirestorePermissionError({ path: `fellowships/${fellowship.id}`, operation: 'update' }, user);
+            errorEmitter.emit('permission-error', permissionError);
+        }).finally(() => {
             setIsJoining(false);
-        }
+        });
     };
 
-    const handleLeave = async (e: any) => {
+    const handleLeave = (e: any) => {
         if (!user || !firestore || isOrganizer || !isMember) return;
         setIsLeaving(true);
 
@@ -416,32 +412,32 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
         const userFellowshipRef = doc(firestore, 'users', user.uid, 'joinedFellowships', fellowship.id);
         const fellowshipMemberRef = doc(firestore, 'fellowships', fellowship.id, 'members', user.uid);
 
-        try {
-            await runTransaction(firestore, async (transaction) => {
-                const fellowshipDoc = await transaction.get(fellowshipRef);
-                const fData = fellowshipDoc?.data() as Fellowship;
+        runTransaction(firestore, async (transaction) => {
+            const fellowshipDoc = await transaction.get(fellowshipRef);
+            const fData = fellowshipDoc?.data() as Fellowship;
 
-                transaction.update(fellowshipRef, {
-                    memberIds: arrayRemove(user.uid),
-                    memberCount: increment(-1)
-                });
-                transaction.delete(userFellowshipRef);
-                transaction.delete(fellowshipMemberRef);
-
-                // Proactive chat removal
-                if (fData?.hasGroupChat) {
-                    const chatRef = doc(firestore, 'chats', fellowship.id);
-                    transaction.update(chatRef, {
-                        participantIds: arrayRemove(user.uid)
-                    });
-                }
+            transaction.update(fellowshipRef, {
+                memberIds: arrayRemove(user.uid),
+                memberCount: increment(-1)
             });
+            transaction.delete(userFellowshipRef);
+            transaction.delete(fellowshipMemberRef);
+
+            // Proactive chat removal
+            if (fData?.hasGroupChat) {
+                const chatRef = doc(firestore, 'chats', fellowship.id);
+                transaction.update(chatRef, {
+                    participantIds: arrayRemove(user.uid)
+                });
+            }
+        }).then(() => {
             toast({ title: "Left Group", description: `You have left ${fellowship.name}.` });
-        } catch (e) {
-            toast({ variant: 'destructive', title: 'Action Failed', description: 'Could not leave group.' });
-        } finally {
+        }).catch(async (serverError) => {
+          const permissionError = new FirestorePermissionError({ path: `fellowships/${fellowship.id}`, operation: 'update' }, user);
+          errorEmitter.emit('permission-error', permissionError);
+        }).finally(() => {
             setIsLeaving(false);
-        }
+        });
     };
     
     const stopPropagation = (e: React.MouseEvent) => {
@@ -453,90 +449,90 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
 
     return (
         <Card onClick={onClick} className="cursor-pointer rounded-2xl border transition-all duration-300 shadow-md sm:shadow-lg border-t-2 border-t-primary/10 border-b-8 border-b-primary/10 sm:border-b-8 bg-card/50 backdrop-blur-sm text-left">
-            <CardHeader className="p-4 sm:p-6 pb-2">
-                <div className="flex justify-between items-start gap-4">
-                    <div className="min-w-0 flex-1">
-                        <CardTitle className="text-lg sm:text-xl font-black leading-tight mb-2 uppercase tracking-tight break-words [overflow-wrap:anywhere]">
+            <CardHeader className="p-4 sm:p-6 pb-2 text-left">
+                <div className="flex justify-between items-start gap-4 text-left">
+                    <div className="min-w-0 flex-1 text-left">
+                        <CardTitle className="text-lg sm:text-xl font-black leading-tight mb-2 uppercase tracking-tight break-words [overflow-wrap:anywhere] text-left">
                           {fellowship.name}
                         </CardTitle>
-                        <div className="space-y-2">
-                          <CardDescription className="flex items-center gap-2 text-[11px] sm:text-xs font-medium">
-                              <LiveAvatar userId={fellowship.organizerId} fallbackUrl={fellowship.organizerPhotoURL} fallbackInitials={fellowship.organizerName?.charAt(0)} className="h-5 w-5 border shadow-sm" />
-                              <span className="leading-tight">
+                        <div className="space-y-2 text-left">
+                          <CardDescription className="flex items-center gap-2 text-[11px] sm:text-xs font-medium text-left">
+                              <LiveAvatar userId={fellowship.organizerId} fallbackUrl={fellowship.organizerPhotoURL} fallbackInitials={fellowship.organizerName?.charAt(0)} className="h-5 w-5 border shadow-sm text-left" />
+                              <span className="leading-tight text-left">
                                 Organized by{" "}
                                 <Link 
                                     href={isOrganizer ? '/profile' : `/profile/${fellowship.organizerId}`}
                                     onClick={stopPropagation}
-                                    className="font-bold text-primary hover:underline"
+                                    className="font-bold text-primary hover:underline text-left"
                                 >
                                     {fellowship.organizerName}
                                 </Link>
                               </span>
                           </CardDescription>
-                          <div className="flex gap-1.5 items-center flex-wrap">
-                            <Badge variant="default" className="text-[9px] sm:text-[10px] h-5 px-2 w-fit uppercase tracking-widest font-black leading-none">
+                          <div className="flex gap-1.5 items-center flex-wrap text-left">
+                            <Badge variant="default" className="text-[9px] sm:text-[10px] h-5 px-2 w-fit uppercase tracking-widest font-black leading-none text-left">
                                 {fellowship.groupType || 'Fellowship'}
                             </Badge>
                             {fellowship.locationType && (
-                                <Badge variant="secondary" className="text-[9px] sm:text-[10px] h-5 px-2 w-fit uppercase tracking-widest font-black leading-none">
+                                <Badge variant="secondary" className="text-[9px] sm:text-[10px] h-5 px-2 w-fit uppercase tracking-widest font-black leading-none text-left">
                                     {fellowship.locationType}
                                 </Badge>
                             )}
                           </div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0" onClick={stopPropagation}>
+                    <div className="flex items-center gap-2 shrink-0 text-left" onClick={stopPropagation}>
                         <TooltipProvider>
                             <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <Button variant="outline" size="icon" className="h-9 w-9 sm:h-10 sm:w-10 rounded-full shadow-sm bg-background border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/5" onClick={handleShare}>
-                                        <Share2 className="h-4 w-4" />
+                                <TooltipTrigger asChild className="text-left">
+                                    <Button variant="outline" size="icon" className="h-9 w-9 sm:h-10 sm:w-10 rounded-full shadow-sm bg-background border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/5 text-left" onClick={handleShare}>
+                                        <Share2 className="h-4 w-4 text-left" />
                                     </Button>
                                 </TooltipTrigger>
-                                <TooltipContent><p className="text-[10px] font-bold uppercase">Share Group</p></TooltipContent>
+                                <TooltipContent className="text-left"><p className="text-[10px] font-bold uppercase text-left">Share Group</p></TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
                         <TooltipProvider>
                             <Tooltip>
-                                <TooltipTrigger asChild>
+                                <TooltipTrigger asChild className="text-left">
                                     <Button 
                                         variant="outline" 
                                         size="icon" 
-                                        className="h-9 w-9 sm:h-10 sm:w-10 border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/10 rounded-full shadow-md bg-background" 
+                                        className="h-9 w-9 sm:h-10 sm:w-10 border-primary/20 text-primary/60 hover:text-primary hover:bg-primary/10 rounded-full shadow-md bg-background text-left" 
                                         onClick={() => triggerAction(() => router.push(`/fellowship/${fellowship.id}`))}
                                     >
-                                        <BarChart3 className="h-4 w-4 sm:h-5 w-5" />
-                                        <span className="sr-only">View Details</span>
+                                        <BarChart3 className="h-4 w-4 sm:h-5 w-5 text-left" />
+                                        <span className="sr-only text-left">View Details</span>
                                     </Button>
                                 </TooltipTrigger>
-                                <TooltipContent>
-                                    <p>Kingdom Insights</p>
+                                <TooltipContent className="text-left">
+                                    <p className="text-left">Kingdom Insights</p>
                                 </TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
                         {(isOrganizer || isMember) && (
                             <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-9 w-9 -mr-2 rounded-full">
-                                        <MoreVertical className="h-4 w-4" />
+                                <DropdownMenuTrigger asChild onClick={stopPropagation} className="text-left">
+                                    <Button variant="ghost" size="icon" className="h-9 w-9 -mr-2 rounded-full text-left">
+                                        <MoreVertical className="h-4 w-4 text-left" />
                                     </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="rounded-xl">
+                                <DropdownMenuContent align="end" className="rounded-xl text-left">
                                     {isOrganizer ? (
-                                        <>
-                                            <DropdownMenuItem onSelect={() => triggerAction(onManage)} className="rounded-lg">
-                                                <Edit className="mr-2 h-4 w-4 text-primary" />
+                                        <React.Fragment>
+                                            <DropdownMenuItem onSelect={() => triggerAction(onManage)} className="rounded-lg text-left">
+                                                <Edit className="mr-2 h-4 w-4 text-primary text-left" />
                                                 Manage
                                             </DropdownMenuItem>
-                                            <DropdownMenuSeparator />
-                                            <DropdownMenuItem onSelect={() => triggerAction(onDelete)} className="text-destructive focus:text-destructive focus:bg-destructive/10 rounded-lg">
-                                                <Trash2 className="mr-2 h-4 w-4" />
+                                            <DropdownMenuSeparator className="text-left" />
+                                            <DropdownMenuItem onSelect={() => triggerAction(onDelete)} className="text-destructive focus:text-destructive focus:bg-destructive/10 rounded-lg text-left">
+                                                <Trash2 className="mr-2 h-4 w-4 text-left" />
                                                 Delete Group
                                             </DropdownMenuItem>
-                                        </>
+                                        </React.Fragment>
                                     ) : (
-                                        <DropdownMenuItem onSelect={handleLeave} className="text-destructive focus:text-destructive focus:bg-destructive/5 rounded-lg">
-                                            {isLeaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LogOut className="mr-2 h-4 w-4" />}
+                                        <DropdownMenuItem onSelect={handleLeave} className="text-destructive focus:text-destructive focus:bg-destructive/5 rounded-lg text-left">
+                                            {isLeaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <LogOut className="mr-2 h-4 w-4 text-left" />}
                                             Leave Fellowship
                                         </DropdownMenuItem>
                                     )}
@@ -547,58 +543,58 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
                 </div>
             </CardHeader>
             
-            <CardContent className="px-4 sm:px-6 pb-4 space-y-4 pt-4">
-                <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed font-medium break-words [overflow-wrap:anywhere]">{fellowship.description}</p>
+            <CardContent className="px-4 sm:px-6 pb-4 space-y-4 pt-4 text-left">
+                <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed font-medium break-words [overflow-wrap:anywhere] text-left">{fellowship.description}</p>
                 
                 {todayDevotional && (
-                    <div className="bg-primary/5 rounded-2xl p-4 border border-primary/10 relative group/devo overflow-hidden shadow-inner">
-                        <div className="absolute top-0 right-0 p-3 opacity-[0.03] pointer-events-none group-hover/devo:opacity-[0.06] transition-opacity">
-                            <BookOpen className="h-12 w-12 text-primary rotate-12" />
+                    <div className="bg-primary/5 rounded-2xl p-4 border border-primary/10 relative group/devo overflow-hidden shadow-inner text-left">
+                        <div className="absolute top-0 right-0 p-3 opacity-[0.03] pointer-events-none group-hover/devo:opacity-[0.06] transition-opacity text-left">
+                            <BookOpen className="h-12 w-12 text-primary rotate-12 text-left" />
                         </div>
-                        <div className="flex items-center gap-2 mb-2">
-                            <div className="h-4 w-4 bg-primary/20 rounded-full flex items-center justify-center">
-                                <Sparkles className="h-2.5 w-2.5 text-primary" />
+                        <div className="flex items-center gap-2 mb-2 text-left">
+                            <div className="h-4 w-4 bg-primary/20 rounded-full flex items-center justify-center text-left">
+                                <Sparkles className="h-2.5 w-2.5 text-primary text-left" />
                             </div>
-                            <span className="text-[8px] font-black uppercase tracking-[0.2em] text-primary">DEVOTIONAL FOR TODAY</span>
+                            <span className="text-[8px] font-black uppercase tracking-[0.2em] text-primary text-left">DEVOTIONAL FOR TODAY</span>
                         </div>
-                        <p className="font-bold text-xs sm:text-sm mb-1 truncate text-foreground break-words [overflow-wrap:anywhere]">{todayDevotional.title}</p>
-                        <div className="space-y-1">
+                        <p className="font-bold text-xs sm:text-sm mb-1 truncate text-foreground break-words [overflow-wrap:anywhere] text-left">{todayDevotional.title}</p>
+                        <div className="space-y-1 text-left">
                             <p 
                                 ref={devotionalTextRef}
-                                className="text-[10px] sm:text-xs text-muted-foreground italic line-clamp-2 font-medium leading-relaxed break-words [overflow-wrap:anywhere]"
+                                className="text-[10px] sm:text-xs text-muted-foreground italic line-clamp-2 font-medium leading-relaxed break-words [overflow-wrap:anywhere] text-left"
                             >
                                 &ldquo;{todayDevotional.text}&rdquo;
                             </p>
                             {todayDevotional.prayer && (
-                                <div className="mt-2 pl-3 border-l-2 border-primary/20">
-                                    <p className="text-[9px] font-black uppercase text-primary/60 mb-0.5">Prayer focus</p>
-                                    <p className="text-[10px] text-muted-foreground italic line-clamp-1 leading-tight break-words [overflow-wrap:anywhere]">
+                                <div className="mt-2 pl-3 border-l-2 border-primary/20 text-left">
+                                    <p className="text-[9px] font-black uppercase text-primary/60 mb-0.5 text-left">Prayer focus</p>
+                                    <p className="text-[10px] text-muted-foreground italic line-clamp-1 leading-tight break-words [overflow-wrap:anywhere] text-left">
                                         &ldquo;{todayDevotional.prayer}&rdquo;
                                     </p>
                                 </div>
                             )}
                             
-                            <div className="flex items-center justify-between mt-4">
+                            <div className="flex items-center justify-between mt-4 text-left">
                                 {totalReactions > 0 || commentCount > 0 ? (
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-3 text-left">
                                         {totalReactions > 0 && (
-                                            <div className="flex items-center gap-1 bg-background/50 px-1.5 py-0.5 rounded-full border border-primary/10 shadow-sm">
-                                                <div className="flex items-center -space-x-1">
-                                                    {supporters.length > 0 && <HandHeart className="h-3 w-3 text-primary fill-current" />}
-                                                    {inspiredBy.length > 0 && <Sparkles className="h-3 w-3 text-chart-3 fill-current" />}
-                                                    {connectedBy.length > 0 && <PartyPopper className="h-3 w-3 text-blue-500" />}
+                                            <div className="flex items-center gap-1 bg-background/50 px-1.5 py-0.5 rounded-full border border-primary/10 shadow-sm text-left">
+                                                <div className="flex items-center -space-x-1 text-left">
+                                                    {supporters.length > 0 && <HandHeart className="h-3 w-3 text-primary fill-current text-left" />}
+                                                    {inspiredBy.length > 0 && <Sparkles className="h-3 w-3 text-chart-3 fill-current text-left" />}
+                                                    {connectedBy.length > 0 && <PartyPopper className="h-3 w-3 text-blue-500 text-left" />}
                                                 </div>
-                                                <span className="text-[8px] font-black text-muted-foreground">{totalReactions}</span>
+                                                <span className="text-[8px] font-black text-muted-foreground text-left">{totalReactions}</span>
                                             </div>
                                         )}
                                         {commentCount > 0 && (
-                                            <div className="flex items-center gap-1 text-muted-foreground">
-                                                <MessageSquare className="h-2.5 w-2.5" />
-                                                <span className="text-[8px] font-black">{commentCount}</span>
+                                            <div className="flex items-center gap-1 text-muted-foreground text-left">
+                                                <MessageSquare className="h-2.5 w-2.5 text-left" />
+                                                <span className="text-[8px] font-black text-left">{commentCount}</span>
                                             </div>
                                         )}
                                     </div>
-                                ) : <div />}
+                                ) : <div className="text-left" />}
                                 
                                 {isDevotionalTruncated && (
                                     <FullDevotionalDialog 
@@ -611,54 +607,54 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
                                         onReaction={handleReaction}
                                         isProcessingReaction={isProcessingReaction}
                                     >
-                                        <button className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline h-auto p-0">
+                                        <button className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline h-auto p-0 text-left">
                                             Read More
                                         </button>
                                     </FullDevotionalDialog>
                                 )}
                             </div>
                         </div>
-                        <p className="text-[8px] font-black uppercase text-primary/60 text-right mt-2 tracking-widest break-words [overflow-wrap:anywhere]">— {todayDevotional.scripture}</p>
+                        <p className="text-[8px] font-black uppercase text-primary/60 text-right mt-2 tracking-widest break-words [overflow-wrap:anywhere] text-right">— {todayDevotional.scripture}</p>
                     </div>
                 )}
 
-                <div className="text-[11px] sm:text-xs space-y-2 p-4 bg-muted/30 rounded-2xl border border-dashed">
-                    <div className="flex items-start gap-2.5">
-                        <span className="font-black text-[9px] sm:text-[10px] text-muted-foreground shrink-0 uppercase tracking-widest pt-0.5">Schedule</span>
-                        <span className="text-foreground font-bold leading-tight break-words [overflow-wrap:anywhere]">{fellowship.schedule}</span>
+                <div className="text-[11px] sm:text-xs space-y-2 p-4 bg-muted/30 rounded-2xl border border-dashed text-left">
+                    <div className="flex items-start gap-2.5 text-left">
+                        <span className="font-black text-[9px] sm:text-[10px] text-muted-foreground shrink-0 uppercase tracking-widest pt-0.5 text-left">Schedule</span>
+                        <span className="text-foreground font-bold leading-tight break-words [overflow-wrap:anywhere] text-left">{fellowship.schedule}</span>
                     </div>
                     {fellowship.location && (
-                        <div className="flex items-start gap-2.5 pt-1 border-t border-muted-foreground/10 mt-1">
-                            <span className="font-black text-[9px] sm:text-[10px] text-muted-foreground shrink-0 uppercase tracking-widest pt-0.5">Area</span>
-                            <span className="text-foreground font-bold line-clamp-1 leading-tight flex items-center gap-1.5 break-words [overflow-wrap:anywhere]"><MapPin className="h-3 text-primary" /> {fellowship.location}</span>
+                        <div className="flex items-start gap-2.5 pt-1 border-t border-muted-foreground/10 mt-1 text-left">
+                            <span className="font-black text-[9px] sm:text-[10px] text-muted-foreground shrink-0 uppercase tracking-widest pt-0.5 text-left">Area</span>
+                            <span className="text-foreground font-bold line-clamp-1 leading-tight flex items-center gap-1.5 break-words [overflow-wrap:anywhere] text-left"><MapPin className="h-3 text-primary text-left" /> {fellowship.location}</span>
                         </div>
                     )}
                 </div>
             </CardContent>
             
-            <CardFooter className="px-4 sm:px-6 py-4 flex justify-between items-center border-t bg-black/5">
-                <div className="flex items-center text-[10px] sm:text-xs text-muted-foreground font-black uppercase tracking-widest">
-                    <Users className="mr-2 h-4 w-4 text-primary" /> {fellowship.memberCount} {fellowship.memberCount === 1 ? 'MEMBER' : 'MEMBERS'}
+            <CardFooter className="px-4 sm:px-6 py-4 flex justify-between items-center border-t bg-black/5 text-left">
+                <div className="flex items-center text-[10px] sm:text-xs text-muted-foreground font-black uppercase tracking-widest text-left">
+                    <Users className="mr-2 h-4 w-4 text-primary text-left" /> {fellowship.memberCount} {fellowship.memberCount === 1 ? 'MEMBER' : 'MEMBERS'}
                 </div>
-                <div className="flex items-center gap-2" onClick={stopPropagation}>
+                <div className="flex items-center gap-2 text-left" onClick={stopPropagation}>
                     {(isMember || isOrganizer) && fellowship.streamUrl && (
                         <TooltipProvider>
                             <Tooltip>
-                                <TooltipTrigger asChild>
-                                    <Button asChild variant="outline" size="icon" className="h-9 w-9 rounded-full shadow-sm bg-background">
-                                        <Link href={fellowship.streamUrl} target="_blank" rel="noopener noreferrer">
-                                            <PlayCircle className="h-4 w-4 text-primary" />
-                                            <span className="sr-only">Join Stream</span>
+                                <TooltipTrigger asChild className="text-left">
+                                    <Button asChild variant="outline" size="icon" className="h-9 w-9 rounded-full shadow-sm bg-background text-left">
+                                        <Link href={fellowship.streamUrl} target="_blank" rel="noopener noreferrer" className="text-left">
+                                            <PlayCircle className="h-4 w-4 text-primary text-left" />
+                                            <span className="sr-only text-left">Join Stream</span>
                                         </Link>
                                     </Button>
                                 </TooltipTrigger>
-                                <TooltipContent><p className="text-[10px] font-bold uppercase">Enter Online Meeting</p></TooltipContent>
+                                <TooltipContent className="text-left"><p className="text-[10px] font-bold uppercase text-left">Enter Online Meeting</p></TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
                     )}
                     {!isOrganizer && (
-                        <Button onClick={handleJoin} disabled={isMember || isJoining} size="sm" className="h-9 px-6 text-xs font-black uppercase tracking-widest rounded-xl shadow-lg">
-                            {isJoining ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                        <Button onClick={handleJoin} disabled={isMember || isJoining} size="sm" className="h-9 px-6 text-xs font-black uppercase tracking-widest rounded-xl shadow-lg text-center">
+                            {isJoining ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : null}
                             {isMember ? 'JOINED' : joinText}
                         </Button>
                     )}
@@ -669,3 +665,4 @@ const FellowshipCardComponent = ({ fellowship, userProfile, onManage, onDelete, 
 }
 
 export const FellowshipCard = React.memo(FellowshipCardComponent);
+
