@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { useUser, useAuth, useCollection, useDoc, useFirestore } from '@/firebase';
-import { collection, query, where, doc, updateDoc, serverTimestamp, writeBatch, getDocs, addDoc, getDoc, deleteDoc } from 'firebase/firestore';
+import { useUser, useCollection, useDoc, useFirestore, useUserProfile } from '@/firebase';
+import { collection, query, where, doc, updateDoc, serverTimestamp, writeBatch, getDocs, addDoc, getDoc, deleteDoc, orderBy } from 'firebase/firestore';
 import type { MealGift, VendorProfile, UserProfile, MealGiftStatus, Soul } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -44,9 +44,9 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuTrigger,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
@@ -62,12 +62,12 @@ import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 
 const currencyOptions = [
-    { value: 'NGN', symbol: '₦' },
-    { value: 'USD', symbol: '$' },
-    { value: 'EUR', symbol: '€' },
-    { value: 'GBP', symbol: '£' },
-    { value: 'GHS', symbol: '₵' },
-    { value: 'KES', symbol: 'KSh' },
+    { value: 'NGN', label: 'Naira (₦)', symbol: '₦' },
+    { value: 'USD', label: 'US Dollar ($)', symbol: '$' },
+    { value: 'EUR', label: 'Euro (€)', symbol: '€' },
+    { value: 'GBP', label: 'British Pound (£)', symbol: '£' },
+    { value: 'GHS', label: 'Ghanaian Cedi (₵)', symbol: '₵' },
+    { value: 'KES', label: 'Kenyan Shilling (KSh)', symbol: 'KSh' },
 ];
 
 const getCurrencySymbol = (code?: string) => {
@@ -166,6 +166,7 @@ function LiveRecipientInfo({ soulId, fallbackName }: { soulId?: string | null, f
 
 export default function OrdersListClient() {
   const { user, loading: userLoading } = useUser();
+  const { userProfile } = useUserProfile();
   const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
@@ -197,7 +198,7 @@ export default function OrdersListClient() {
       return myVendors?.some(v => v.vendorType === activeCategory) || false;
   }, [myVendors, activeCategory]);
 
-  // Received Orders Query (Fetch all for notifications)
+  // Received Orders Query
   const receivedOrdersQuery = React.useMemo(() => {
     if (!user?.uid || !firestore) return null;
     return query(
@@ -206,6 +207,63 @@ export default function OrdersListClient() {
     );
   }, [user?.uid, firestore]);
   const { data: rawReceivedOrders, loading: loadingReceived } = useCollection<MealGift>(receivedOrdersQuery);
+
+  // Mark notifications as read when visiting the orders page
+  React.useEffect(() => {
+    if (!user?.uid || !firestore) return;
+
+    const markAsRead = async () => {
+        const notificationsRef = collection(firestore, `users/${user.uid}/notifications`);
+        const q = query(
+            notificationsRef,
+            where('isRead', '==', false),
+            where('type', 'in', ['new_order', 'order_update', 'pending_provision'])
+        );
+
+        try {
+            const snap = await getDocs(q);
+            if (snap.empty) return;
+            
+            const batch = writeBatch(firestore);
+            snap.docs.forEach(d => batch.update(d.ref, { isRead: true }));
+            await batch.commit();
+        } catch (e) {
+            console.warn("Failed to clear order notifications", e);
+        }
+    };
+
+    markAsRead();
+  }, [user?.uid, firestore, activeType, activeCategory]);
+
+  // Sync local storage for pending provisions
+  React.useEffect(() => {
+    if (!user?.uid || !rawSentOrders) return;
+    const key = `testify_pending_provisions_${user.uid}`;
+    if (typeof window === 'undefined') return;
+
+    const stored = localStorage.getItem(key);
+    if (stored) {
+        try {
+            let provisions = JSON.parse(stored);
+            if (Array.isArray(provisions)) {
+                const filtered = provisions.filter(p => {
+                    const matchingOrder = rawSentOrders.find(o => 
+                        o.recipientSoulId === p.soulId && 
+                        (o.vendorType === 'gift' ? p.actionId === 'gave_gift' : p.actionId === 'shared_meal') &&
+                        o.status !== 'cancelled'
+                    );
+                    return !matchingOrder;
+                });
+
+                if (filtered.length !== provisions.length) {
+                    if (filtered.length === 0) localStorage.removeItem(key);
+                    else localStorage.setItem(key, JSON.stringify(filtered));
+                    window.dispatchEvent(new Event('testify_pending_action_update'));
+                }
+            }
+        } catch (e) { localStorage.removeItem(key); }
+    }
+  }, [user?.uid, rawSentOrders]);
 
   // Compute Unread/New Counts
   const newReceivedMealsCount = React.useMemo(() => {
@@ -418,7 +476,12 @@ export default function OrdersListClient() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-dashed">
                     {type === 'sent' ? <LiveVendorInfo vendorId={order.vendorId} fallbackName={order.vendorName} orderPhotoURL={order.vendorPhotoURL} /> : <LiveRecipientInfo soulId={order.recipientSoulId} fallbackName={order.recipientName} />}
-                    {order.instructions && (<div className="p-4 rounded-2xl bg-muted/20 border-2 border-dashed border-primary/10 text-xs text-muted-foreground italic font-medium leading-relaxed relative overflow-hidden shadow-inner"><Quote className="absolute top-1 right-2 h-8 w-8 opacity-[0.03] rotate-12" /><p className="relative z-10">&ldquo;{order.instructions}&rdquo;</p></div>)}
+                    {order.instructions && (
+                        <div className="p-4 rounded-2xl bg-muted/20 border-2 border-dashed border-primary/10 text-xs text-muted-foreground italic font-medium leading-relaxed relative overflow-hidden shadow-inner">
+                            <Quote className="absolute top-1 right-2 h-8 w-8 opacity-[0.03] rotate-12" />
+                            <p className="relative z-10">&ldquo;{order.instructions}&rdquo;</p>
+                        </div>
+                    )}
                 </div>
             </CardContent>
             {type === 'received' && order.status !== 'cancelled' && (
@@ -494,7 +557,13 @@ export default function OrdersListClient() {
                 {(activeType === 'sent' ? filteredSentOrders : filteredReceivedOrders).length > 0 ? (
                     (activeType === 'sent' ? filteredSentOrders : filteredReceivedOrders).map(order => renderOrderCard(order, activeType))
                 ) : (
-                    <div className="py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center"><div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6"><Inbox className="h-8 w-8 text-muted-foreground opacity-10" /></div><h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40">No {activeCategory === 'meal' ? 'Meals' : 'Gifts'} Found</h3><p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance">History for the selected category will appear here.</p></div>
+                    <div className="py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center">
+                        <div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6">
+                            <Inbox className="h-8 w-8 text-muted-foreground opacity-10" />
+                        </div>
+                        <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40">No {activeCategory === 'meal' ? 'Meals' : 'Gifts'} Found</h3>
+                        <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance">History for the selected category will appear here.</p>
+                    </div>
                 )}
             </div>
         </ScrollArea>
