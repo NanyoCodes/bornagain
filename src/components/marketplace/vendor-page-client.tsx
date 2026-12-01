@@ -92,6 +92,15 @@ const currencyOptions = [
     { value: 'KES', label: 'Kenyan Shilling (KSh)', symbol: 'KSh' },
 ];
 
+const vendorCategories = [
+    'Local Delivery',
+    'Bakery',
+    'Restaurant',
+    'Healthy Options',
+    'Catering',
+    'Miscellaneous'
+];
+
 const giftStoreCategories = [
     'Bibles & Literature',
     'Books & Manuals',
@@ -101,16 +110,6 @@ const giftStoreCategories = [
     'Media & Content',
     'Care Packages',
     'Miscellaneous'
-];
-
-const mealItemCategories = [
-    'Main Course',
-    'Sides',
-    'Drinks',
-    'Desserts',
-    'Breakfast',
-    'Snacks',
-    'Other'
 ];
 
 const getCurrencySymbol = (code?: string) => {
@@ -534,7 +533,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <Input id="businessName" name="businessName" defaultValue={vendor.businessName} className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" required />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left text-left">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
                     <div className="space-y-2 text-left">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Category</Label>
                         <Select name="category" defaultValue={vendor.category || 'Miscellaneous'}>
@@ -542,7 +541,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 <SelectValue placeholder="Select Category" className="text-left" />
                             </SelectTrigger>
                             <SelectContent className="rounded-2xl border-none shadow-2xl text-left">
-                                {(isGiftVendor ? giftStoreCategories : ['Local Delivery', 'Bakery', 'Restaurant', 'Healthy Options', 'Catering']).map(c => (
+                                {(isGiftVendor ? giftStoreCategories : vendorCategories).map(c => (
                                     <SelectItem key={c} value={c} className="rounded-xl font-bold text-left">{c}</SelectItem>
                                 ))}
                             </SelectContent>
@@ -563,17 +562,17 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     </div>
                 </div>
 
-                <div className="space-y-2 text-left text-left">
+                <div className="space-y-2 text-left">
                     <Label htmlFor="location" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Store Location</Label>
                     <Input id="location" name="location" defaultValue={vendor.location || ''} placeholder="City, State, Country" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" />
                 </div>
 
-                <div className="space-y-2 text-left text-left">
+                <div className="space-y-2 text-left">
                     <Label htmlFor="description" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">About Your Service</Label>
                     <Textarea id="description" name="description" defaultValue={vendor.description || ''} className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-base text-left" />
                 </div>
 
-                <div className="space-y-2 text-left text-left">
+                <div className="space-y-2 text-left">
                     <Label htmlFor="paymentDetails" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 flex items-center gap-2 text-left">
                         <CreditCard className="h-3 w-3 text-left" /> Payment & Coordinate Info
                     </Label>
@@ -598,7 +597,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <ImageUpload initialImageUrl={itemPhotoURL} onUploadComplete={setItemPhotoURL} storagePath="marketplace-items" cropAspect={4/3} />
                     </div>
                     <div className="space-y-2 text-left">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left"> {itemLabel} Name</Label>
+                        <Label className="text-[10px) font-black uppercase tracking-widest text-muted-foreground ml-1 text-left"> {itemLabel} Name</Label>
                         <Input name="name" defaultValue={item?.name || ''} placeholder={`e.g. ${isGiftVendor ? 'Study Bible' : 'Full Platter'}`} className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" required />
                     </div>
                     <div className="grid grid-cols-2 gap-4 text-left">
@@ -613,12 +612,12 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     </div>
                     <div className="space-y-2 text-left">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Category</Label>
-                        <Select name="category" defaultValue={item?.category || (isGiftVendor ? 'Miscellaneous' : 'Main Course')}>
+                        <Select name="category" defaultValue={item?.category || (isGiftVendor ? 'Miscellaneous' : 'Restaurant')}>
                             <SelectTrigger className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left">
                                 <SelectValue placeholder="Select Category" />
                             </SelectTrigger>
                             <SelectContent className="rounded-2xl border-none shadow-2xl text-left">
-                                {(isGiftVendor ? giftStoreCategories : mealItemCategories).map(cat => (
+                                {(isGiftVendor ? giftStoreCategories : vendorCategories).map(cat => (
                                     <SelectItem key={cat} value={cat} className="rounded-xl font-bold text-left">{cat}</SelectItem>
                                 ))}
                             </SelectContent>
@@ -759,7 +758,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     </Drawer>
 
                     <Drawer open={!!itemToEdit} onOpenChange={(open) => !open && setItemToEdit(null)}>
-                        <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left">
+                        <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
                             <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left">
                                 <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left text-left">
