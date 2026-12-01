@@ -29,7 +29,9 @@ import {
   Globe,
   Quote,
   Store,
-  Package
+  Package,
+  Utensils,
+  Gift
 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
@@ -168,7 +170,7 @@ const journeyPhases = [
       },
       {
         title: "AI Strategy Agent",
-        content: "Use AI-powered analysis to get personalized follow-up suggestions and message templates for every soul you log."
+        content: "Use AI-powered analysis to get personalized follow-up suggestions and encouraging message templates for every soul you log."
       }
     ]
   },
@@ -354,7 +356,7 @@ export default function GuidePage() {
                     <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     <CardHeader className="p-10 relative z-10">
                         <div className="h-12 w-12 rounded-2xl bg-indigo-500/20 flex items-center justify-center mb-6 border border-indigo-500/20">
-                            <Gift className="h-6 w-6 text-indigo-500" />
+                            <Gift className="h-6 w-6 text-indigo-600" />
                         </div>
                         <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight">Kindness Center</CardTitle>
                         <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed text-left">
