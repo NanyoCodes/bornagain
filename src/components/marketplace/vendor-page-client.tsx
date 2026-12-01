@@ -290,6 +290,9 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
 
     const [isAddMealOpen, setIsAddMealOpen] = useState(false);
     const [isEditVendorOpen, setIsEditVendorOpen] = useState(false);
+    const [isDeleteVendorAlertOpen, setIsDeleteVendorAlertOpen] = useState(false);
+    const [isDeletingVendor, setIsDeletingVendor] = useState(false);
+
     const [itemToDelete, setItemToDelete] = useState<Meal | null>(null);
     const [itemToEdit, setItemToEdit] = useState<Meal | null>(null);
     const [viewingItem, setViewingItem] = useState<Meal | null>(null);
@@ -457,6 +460,21 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             .finally(() => setIsUpdatingVendor(false));
     };
 
+    const handleDeleteVendor = async () => {
+        if (!user || !firestore || !vendor) return;
+        setIsDeletingVendor(true);
+        try {
+            await deleteDoc(doc(firestore, 'vendors', vendor.id));
+            toast({ title: 'Storefront Removed' });
+            router.push(isGiftVendor ? '/marketplace/gifts' : '/marketplace');
+        } catch (e) {
+            toast({ variant: 'destructive', title: 'Action Failed' });
+        } finally {
+            setIsDeletingVendor(false);
+            setIsDeleteVendorAlertOpen(false);
+        }
+    };
+
     const handleAddMeal = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!firestore || !vendor || !user) return;
@@ -597,7 +615,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <ImageUpload initialImageUrl={itemPhotoURL} onUploadComplete={setItemPhotoURL} storagePath="marketplace-items" cropAspect={4/3} />
                     </div>
                     <div className="space-y-2 text-left">
-                        <Label className="text-[10px) font-black uppercase tracking-widest text-muted-foreground ml-1 text-left"> {itemLabel} Name</Label>
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left"> {itemLabel} Name</Label>
                         <Input name="name" defaultValue={item?.name || ''} placeholder={`e.g. ${isGiftVendor ? 'Study Bible' : 'Full Platter'}`} className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" required />
                     </div>
                     <div className="grid grid-cols-2 gap-4 text-left">
@@ -645,7 +663,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
         <div className="w-full text-left">
             <div className="space-y-8 pb-32 max-w-4xl mx-auto text-left">
                 <div className="px-4 sm:px-0 flex flex-col gap-6 pt-4 text-left">
-                    <div className="flex items-center justify-between gap-4 text-left text-left"><div className="flex items-center gap-4 min-w-0 flex-1 text-left text-left"><Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left text-left"><ArrowLeft className="h-6 w-6 text-left text-left" /></Button><Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/20 shadow-xl shrink-0 text-left text-left" ><AvatarImage src={vendor.photoURL || undefined} className="object-cover text-left text-left" /><AvatarFallback className="font-black bg-primary/10 text-primary uppercase text-left text-left"> {vendor.businessName?.charAt(0)}</AvatarFallback></Avatar><div className="min-w-0 flex-1 text-left text-left text-left"><div className="flex items-center gap-2 mb-1 text-left text-left text-left">{isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary text-left text-left" /> : <Utensils className="h-3.5 w-3.5 text-primary text-left text-left" />}<span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left">{centerLabel}</span></div><h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight text-left text-left">{vendor.businessName}</h1>{isOwner && (<Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background mt-2 text-left text-left"><Edit className="h-4 w-4 text-left text-left" /><span className="sr-only text-left text-left">Manage Store</span></Button>)}</div></div>
+                    <div className="flex items-center justify-between gap-4 text-left text-left"><div className="flex items-center gap-4 min-w-0 flex-1 text-left text-left"><Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left text-left"><ArrowLeft className="h-6 w-6 text-left text-left" /></Button><Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/20 shadow-xl shrink-0 text-left text-left" ><AvatarImage src={vendor.photoURL || undefined} className="object-cover text-left text-left" /><AvatarFallback className="font-black bg-primary/10 text-primary uppercase text-left text-left"> {vendor.businessName?.charAt(0)}</AvatarFallback></Avatar><div className="min-w-0 flex-1 text-left text-left text-left"><div className="flex items-center gap-2 mb-1 text-left text-left text-left">{isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary text-left text-left" /> : <Utensils className="h-3.5 w-3.5 text-primary text-left text-left" />}<span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left">{centerLabel}</span></div><h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight text-left text-left">{vendor.businessName}</h1>{isOwner && (<div className="flex items-center gap-2 mt-2"><Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background text-left text-left"><Edit className="h-4 w-4 text-left text-left" /><span className="sr-only text-left text-left">Manage Store</span></Button><Button variant="outline" size="icon" onClick={() => setIsDeleteVendorAlertOpen(true)} className="h-8 w-8 rounded-full border-destructive/20 text-destructive hover:bg-destructive/5 shadow-md bg-background text-left text-left"><Trash2 className="h-4 w-4 text-left text-left" /><span className="sr-only text-left text-left">Delete Store</span></Button></div>)}</div></div>
                         <div className="flex items-center gap-2 shrink-0 text-left text-left">
                             <Button variant="outline" size="icon" className="h-10 w-10 rounded-full shadow-lg border-primary/20 text-primary/60 hover:text-primary text-left text-left" onClick={handleShare}>
                                 <Share2 className="h-4 w-4 shrink-0 text-left text-left" />
@@ -746,8 +764,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left">
                                 <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left">
-                                        <PlusCircle className="h-4 w-4 text-primary text-left" />
-                                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Catalog Management</span>
+                                        <PlusCircle className="h-4 w-4 text-primary" />
+                                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em]">Catalog Management</span>
                                     </div>
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">{addLabel}</DrawerTitle>
                                     <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">Add a new item to your Kingdom catalog.</DrawerDescription>
@@ -818,12 +836,32 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
                         <AlertDialogCancel className="rounded-xl h-11 font-bold text-left text-left">Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={handleDeleteItem} disabled={isDeletingItem} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center text-left text-left">
-                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left text-left" />}
+                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                             Delete
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+
+            {isOwner && (
+                <AlertDialog open={isDeleteVendorAlertOpen} onOpenChange={setIsDeleteVendorAlertOpen}>
+                    <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left">
+                        <AlertDialogHeader>
+                            <AlertDialogTitle className="font-black font-headline uppercase tracking-tight text-xl">Remove Storefront?</AlertDialogTitle>
+                            <AlertDialogDescription className="text-sm font-medium leading-relaxed">
+                                Are you sure you want to permanently delete your storefront and its entire catalog? This action cannot be undone.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter className="gap-3 mt-6">
+                            <AlertDialogCancel disabled={isDeletingVendor} className="rounded-xl h-12 font-bold">Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={handleDeleteVendor} disabled={isDeletingVendor} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center">
+                                {isDeletingVendor ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="mr-2 h-4 w-4" />}
+                                Confirm Deletion
+                            </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+            )}
 
             {cartCountTotal > 0 && (
                 <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-6 animate-in slide-in-from-bottom-10 duration-500 text-left text-left">
