@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
@@ -34,7 +35,9 @@ import {
   BookMarked,
   ShieldAlert,
   Sun,
-  Compass
+  Compass,
+  Smartphone,
+  TrendingUp
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -278,7 +281,7 @@ export default function LandingPage() {
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16 space-y-4">
               <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-widest text-[10px] px-3 py-1">Mission Logic</Badge>
-              <h2 className="text-4xl sm:text-6xl font-black font-headline uppercase tracking-tighter">The Path to <span className="text-primary">Impact</span></h2>
+              <h2 className="text-4xl sm:text-6xl font-black font-headline uppercase tracking-tighter text-center">The Path to <span className="text-primary">Impact</span></h2>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -305,6 +308,89 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Redeem the Scroll Section */}
+        <section className="py-32 bg-[#09090b] text-white relative overflow-hidden text-left">
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+                <Smartphone className="h-[40rem] w-[40rem] text-primary" />
+            </div>
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row items-center gap-16">
+                    <div className="flex-1 space-y-10 text-center lg:text-left">
+                        <motion.div
+                            initial={{ opacity: 0, x: -20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            className="space-y-6"
+                        >
+                            <Badge className="bg-red-600 text-white font-black px-6 py-2 rounded-full uppercase tracking-[0.3em] text-[10px] shadow-2xl border-none">
+                                REDEEM THE SCROLL
+                            </Badge>
+                            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black font-headline uppercase leading-[0.9] tracking-tighter text-balance">
+                                Stop Mindless Scrolling. <br/>
+                                <span className="text-primary underline decoration-white/10 underline-offset-8">Start Mobilizing.</span>
+                            </h2>
+                            <p className="text-zinc-400 text-lg sm:text-xl leading-relaxed font-medium italic border-l-4 border-primary/20 pl-8">
+                                Why waste hours on addictive social loops that leave your spirit empty? BornAgain transforms your digital habit into a high-fidelity spiritual exercise.
+                            </p>
+                        </motion.div>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="p-6 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md flex items-start gap-4">
+                                <TrendingUp className="h-6 w-6 text-primary shrink-0" />
+                                <div className="text-left">
+                                    <h4 className="font-black text-sm uppercase mb-1">Addictive Victory</h4>
+                                    <p className="text-xs text-zinc-500 font-medium">Trade the news for a never-ending feed of manifest miracles and breakthroughs.</p>
+                                </div>
+                            </div>
+                            <div className="p-6 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md flex items-start gap-4">
+                                <Zap className="h-6 w-6 text-primary shrink-0" />
+                                <div className="text-left">
+                                    <h4 className="font-black text-sm uppercase mb-1">Spiritual Fuel</h4>
+                                    <p className="text-xs text-zinc-500 font-medium">Every scroll feeds your faith. Every swipe is a witness to the greatness of God.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex justify-center lg:justify-start">
+                            <Button asChild size="lg" className="h-16 px-12 rounded-[1.5rem] font-black uppercase tracking-[0.3em] shadow-2xl shadow-primary/20 bg-primary hover:bg-primary/90">
+                                <Link href="/testimonies">ENTER THE GLORY FEED <ArrowRight className="ml-3 h-6 w-6" /></Link>
+                            </Button>
+                        </div>
+                    </div>
+
+                    <div className="flex-1 w-full relative">
+                        <div className="relative z-10 rounded-[3rem] border-8 border-zinc-800 bg-zinc-900 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] overflow-hidden aspect-[9/19] max-w-[320px] mx-auto group">
+                            <div className="absolute inset-0 bg-[#09090b] flex flex-col">
+                                <div className="h-12 border-b border-white/5 flex items-center justify-center">
+                                    <div className="h-4 w-16 rounded-full bg-zinc-800" />
+                                </div>
+                                <div className="flex-1 p-4 space-y-4 overflow-hidden">
+                                    {[...Array(5)].map((_, i) => (
+                                        <div key={i} className="space-y-3 p-4 rounded-2xl bg-white/5 border border-white/5 animate-pulse">
+                                            <div className="flex items-center gap-3">
+                                                <div className="h-8 w-8 rounded-full bg-zinc-800" />
+                                                <div className="h-3 w-24 bg-zinc-800 rounded" />
+                                            </div>
+                                            <div className="space-y-1.5">
+                                                <div className="h-2 w-full bg-zinc-800 rounded" />
+                                                <div className="h-2 w-2/3 bg-zinc-800 rounded" />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent pointer-events-none" />
+                            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/60 backdrop-blur-sm">
+                                <Sparkles className="h-12 w-12 text-primary animate-bounce" />
+                            </div>
+                        </div>
+                        {/* Decorative background glow */}
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/20 rounded-full blur-[100px] -z-10" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {/* Empowered by God Article Section */}
         <section className="py-32 bg-background relative overflow-hidden text-left">
             <div className="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center overflow-hidden">
@@ -325,7 +411,7 @@ export default function LandingPage() {
                             The Strategy of <br/>
                             <span className="text-primary">Victory.</span>
                         </h2>
-                        <p className="text-lg sm:text-2xl text-muted-foreground font-medium leading-relaxed italic border-l-4 border-primary/20 pl-8">
+                        <p className="text-lg sm:text-2xl text-muted-foreground font-medium leading-relaxed italic border-l-4 border-primary/20 pl-8 text-left">
                             We don't just mobilize; we empower the Body with strategic tools anchored in the Word of Truth.
                         </p>
                         <div className="pt-4 flex justify-center lg:justify-start">
@@ -621,4 +707,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
