@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useState, useMemo, useEffect } from 'react';
-import { useUser, useFirestore, useCollection, useUserProfile } from '@/firebase';
+import { useUser, useDoc, useCollection, useUserProfile, useFirestore } from '@/firebase';
 import { collection, query, where, doc, serverTimestamp, writeBatch, limit, addDoc } from 'firebase/firestore';
 import type { VendorProfile, UserProfile } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -23,7 +23,7 @@ import {
     ChevronDown,
     Sparkles,
     CreditCard,
-    Filter,
+    SlidersHorizontal,
     X
 } from 'lucide-react';
 import { 
@@ -277,7 +277,7 @@ export default function MealsMarketplaceClient() {
                                 <SelectTrigger className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left">
                                     <SelectValue placeholder="Select Currency" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-2xl border-none shadow-2xl">
+                                <SelectContent className="rounded-2xl border-none shadow-2xl text-left">
                                     {currencyOptions.map(opt => (
                                         <SelectItem key={opt.value} value={opt.value} className="rounded-xl font-bold">{opt.label}</SelectItem>
                                     ))}
@@ -296,7 +296,7 @@ export default function MealsMarketplaceClient() {
                             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Country</Label>
                             <Select onValueChange={(val) => { setRegCountry(val); setRegState(''); }} value={regCountry}>
                                 <SelectTrigger className="h-12 rounded-2xl bg-muted/20 border-none font-bold text-left text-left">
-                                    <SelectValue placeholder="Select Country" />
+                                    <SelectValue placeholder="Select Country" className="text-left text-left" />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px]">
                                     {countriesList.map(c => <SelectItem key={c.isoCode} value={c.name}>{c.name}</SelectItem>)}
@@ -317,17 +317,17 @@ export default function MealsMarketplaceClient() {
                                 </Select>
                             </div>
                             <div className="space-y-2 text-left">
-                                <Label htmlFor="city" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">City</Label>
+                                <Label htmlFor="city" className="text-[10px) font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">City</Label>
                                 <Input id="city" name="city" placeholder="Enter City" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold" required />
                             </div>
                         </div>
                     </div>
 
                     <div className="space-y-2 text-left">
-                        <Label htmlFor="description" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">About Your Service</Label>
-                        <Textarea id="description" name="description" placeholder="Describe your food service..." className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-base text-left text-left" />
+                        <Label htmlFor="description" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left text-left">About Your Service</Label>
+                        <Textarea id="description" name="description" placeholder="Describe your food service..." className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-base text-left text-left text-left" />
                     </div>
-                    <div className="space-y-2 text-left">
+                    <div className="space-y-2 text-left text-left">
                         <Label htmlFor="paymentDetails" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 flex items-center gap-2 text-left text-left text-left">
                             <CreditCard className="h-3 w-3" /> Payment Details
                         </Label>
@@ -335,10 +335,10 @@ export default function MealsMarketplaceClient() {
                     </div>
                 </div>
             </ScrollArea>
-            <div className="p-8 bg-muted/5 border-t flex flex-col sm:flex-row gap-3 shrink-0 text-left text-left">
+            <div className="p-8 bg-muted/5 border-t flex flex-col sm:flex-row gap-3 shrink-0 text-left text-left text-left">
                 <Button type="button" variant="outline" onClick={() => setIsRegisterOpen(false)} className="flex-1 rounded-xl h-12 font-bold text-left">Cancel</Button>
-                <Button type="submit" disabled={isSubmitting} className="flex-1 rounded-xl h-12 font-black shadow-lg shadow-primary/20 uppercase tracking-widest text-center text-left text-left">
-                    {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : 'Launch Storefront'}
+                <Button type="submit" disabled={isSubmitting} className="flex-1 rounded-xl h-12 font-black shadow-lg shadow-primary/20 uppercase tracking-widest text-center text-left text-left text-left">
+                    {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left" /> : 'Launch Storefront'}
                 </Button>
             </div>
         </form>
@@ -386,7 +386,7 @@ export default function MealsMarketplaceClient() {
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="outline" size="icon" className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-[1.5rem] border-2 border-primary/20 text-primary hover:bg-primary/5 shadow-sm shrink-0 text-left">
-                                    <Filter className="h-5 w-5 sm:h-6 sm:w-6 text-left" />
+                                    <SlidersHorizontal className="h-5 w-5 sm:h-6 sm:w-6 text-left" />
                                     <span className="sr-only text-left">Filter Category</span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -410,7 +410,7 @@ export default function MealsMarketplaceClient() {
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px] text-left">
                                     <SelectItem value="all" className="text-left">All Countries</SelectItem>
-                                    {countriesList.map(c => <SelectItem key={c.isoCode} value={c.name} className="text-left">{c.name}</SelectItem>)}
+                                    {countriesList.map(c => <SelectItem key={c.isoCode} value={c.name}>{c.name}</SelectItem>)}
                                 </SelectContent>
                             </Select>
                         </div>
@@ -423,7 +423,7 @@ export default function MealsMarketplaceClient() {
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px] text-left text-left">
                                     <SelectItem value="all" className="text-left">All States</SelectItem>
-                                    {filterStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name} className="text-left">{s.name}</SelectItem>)}
+                                    {filterStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name}>{s.name}</SelectItem>)}
                                 </SelectContent>
                             </Select>
                         </div>
@@ -431,7 +431,7 @@ export default function MealsMarketplaceClient() {
                 </div>
             </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0 relative min-h-[400px] text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0 relative min-h-[400px] text-left text-left">
                 {vendorsLoading ? (
                     <React.Fragment>
                         <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none text-left">
@@ -457,32 +457,32 @@ export default function MealsMarketplaceClient() {
                                     className="h-full text-left"
                                 >
                                     <Card className="rounded-[2rem] overflow-hidden border-none shadow-md hover:shadow-xl transition-all group bg-card/50 backdrop-blur-sm flex flex-col h-full text-left">
-                                        <div className="aspect-[21/9] relative bg-muted text-left">
+                                        <div className="aspect-[21/9] relative bg-muted text-left text-left text-left">
                                             {v.photoURL ? (
                                                 <Image src={v.photoURL} alt={v.businessName} fill className="object-cover transition-transform group-hover:scale-105 text-left" unoptimized />
                                             ) : (
-                                                <div className="w-full h-full flex items-center justify-center text-left">
-                                                    <Store className="h-10 w-10 text-muted-foreground opacity-20 text-left" />
+                                                <div className="w-full h-full flex items-center justify-center text-left text-left text-left">
+                                                    <Store className="h-10 w-10 text-muted-foreground opacity-20 text-left text-left text-left" />
                                                 </div>
                                             )}
-                                            <div className="absolute top-3 right-3 text-left">
-                                                <Badge className="bg-primary text-white font-black text-[9px] px-2 h-6 rounded-full border-none tracking-widest text-left">{v.category || 'Kitchen'}</Badge>
+                                            <div className="absolute top-3 right-3 text-left text-left">
+                                                <Badge className="bg-primary text-white font-black text-[9px] px-2 h-6 rounded-full border-none tracking-widest text-left text-left">{v.category || 'Kitchen'}</Badge>
                                             </div>
                                         </div>
-                                        <div className="p-5 flex-grow space-y-3 text-left">
-                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight text-left">{v.businessName}</h3>
-                                            <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left">
+                                        <div className="p-5 flex-grow space-y-3 text-left text-left text-left">
+                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight text-left text-left">{v.businessName}</h3>
+                                            <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left text-left">
                                                 {v.description || 'Verified Kingdom provision partner.'}
                                             </p>
-                                            <div className="flex items-center gap-1.5 text-primary/60 text-left">
-                                                <MapPin className="h-3 w-3 text-left" />
-                                                <span className="text-[9px] font-black uppercase tracking-widest truncate text-left">{v.location || 'Global'}</span>
+                                            <div className="flex items-center gap-1.5 text-primary/60 text-left text-left">
+                                                <MapPin className="h-3 w-3 text-left text-left" />
+                                                <span className="text-[9px] font-black uppercase tracking-widest truncate text-left text-left">{v.location || 'Global'}</span>
                                             </div>
                                         </div>
-                                        <CardFooter className="p-5 pt-0 text-left">
-                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all group/btn text-left">
+                                        <CardFooter className="p-5 pt-0 text-left text-left">
+                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all group/btn text-left text-left">
                                                 <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center w-full gap-2 text-left">
-                                                    ENTER STORE <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 ml-2 text-left" />
+                                                    ENTER STORE <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 ml-2 text-left text-left" />
                                                 </Link>
                                             </Button>
                                         </CardFooter>
@@ -490,11 +490,11 @@ export default function MealsMarketplaceClient() {
                                 </motion.div>
                             ))
                         ) : (
-                            <div className="col-span-full py-32 text-center flex flex-col items-center justify-center w-full text-left">
-                                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-left text-center">
-                                    <Store className="h-16 w-16 text-muted-foreground opacity-10 mb-6 mx-auto text-left" />
-                                    <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left">No Providers Found</h3>
-                                    <p className="text-sm text-muted-foreground italic mt-2 text-center text-balance px-8 text-left">Provision partners will appear here.</p>
+                            <div className="col-span-full py-32 text-center flex flex-col items-center justify-center w-full text-left text-left text-left">
+                                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-left text-center text-left text-left">
+                                    <Store className="h-16 w-16 text-muted-foreground opacity-10 mb-6 mx-auto text-left text-left" />
+                                    <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left text-left">No Providers Found</h3>
+                                    <p className="text-sm text-muted-foreground italic mt-2 text-center text-balance px-8 text-left text-left">Provision partners will appear here.</p>
                                 </motion.div>
                             </div>
                         )}

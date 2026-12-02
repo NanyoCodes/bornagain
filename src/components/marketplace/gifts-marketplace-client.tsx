@@ -24,7 +24,7 @@ import {
     ChevronDown,
     Sparkles,
     CreditCard,
-    Filter,
+    SlidersHorizontal,
     X
 } from 'lucide-react';
 import { 
@@ -389,7 +389,7 @@ export default function GiftsMarketplaceClient() {
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="outline" size="icon" className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl sm:rounded-[1.5rem] border-2 border-primary/20 text-primary hover:bg-primary/5 shadow-sm shrink-0 text-left">
-                                    <Filter className="h-5 w-5 sm:h-6 sm:w-6 text-left" />
+                                    <SlidersHorizontal className="h-5 w-5 sm:h-6 sm:w-6 text-left" />
                                     <span className="sr-only text-left">Filter Category</span>
                                 </Button>
                             </DropdownMenuTrigger>
@@ -412,17 +412,17 @@ export default function GiftsMarketplaceClient() {
                                     <SelectValue placeholder="Select" />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px]">
-                                    <SelectItem value="all">All Countries</SelectItem>
+                                    <SelectItem value="all" className="text-left">All Countries</SelectItem>
                                     {countriesList.map(c => <SelectItem key={c.isoCode} value={c.name}>{c.name}</SelectItem>)}
                                 </SelectContent>
                             </Select>
                         </div>
 
                         <div className="space-y-1.5 shrink-0 text-left">
-                            <Label className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left text-left">Region</Label>
+                            <Label className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left">Region</Label>
                             <Select value={filterState} onValueChange={setFilterState} disabled={filterCountry === 'all' || filterStatesList.length === 0}>
-                                <SelectTrigger className="w-[140px] h-9 rounded-xl bg-muted/20 border-none shadow-inner font-bold text-[10px] uppercase tracking-wider">
-                                    <SelectValue placeholder={filterStatesList.length === 0 ? "N/A" : "Select"} />
+                                <SelectTrigger className="w-[140px] h-9 rounded-xl bg-muted/20 border-none shadow-inner font-bold text-[10px] uppercase tracking-wider text-left">
+                                    <SelectValue placeholder={filterStatesList.length === 0 ? "N/A" : "Select"} className="text-left" />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px]">
                                     {filterStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name}>{s.name}</SelectItem>)}
@@ -463,28 +463,28 @@ export default function GiftsMarketplaceClient() {
                                             {v.photoURL ? (
                                                 <Image src={v.photoURL} alt={v.businessName} fill className="object-cover transition-transform group-hover:scale-105 text-left" unoptimized />
                                             ) : (
-                                                <div className="w-full h-full flex items-center justify-center text-left text-left">
-                                                    <Store className="h-10 w-10 text-muted-foreground opacity-20 text-left text-left" />
+                                                <div className="w-full h-full flex items-center justify-center text-left text-left text-left">
+                                                    <Store className="h-10 w-10 text-muted-foreground opacity-20 text-left text-left text-left" />
                                                 </div>
                                             )}
-                                            <div className="absolute top-3 right-3 text-left text-left">
-                                                <Badge className="bg-primary text-white font-black text-[9px] px-2 h-6 rounded-full border-none tracking-widest text-left text-left">{v.category || 'Store'}</Badge>
+                                            <div className="absolute top-3 right-3 text-left text-left text-left">
+                                                <Badge className="bg-primary text-white font-black text-[9px] px-2 h-6 rounded-full border-none tracking-widest text-left text-left text-left">{v.category || 'Store'}</Badge>
                                             </div>
                                         </div>
-                                        <div className="p-5 flex-grow space-y-3 text-left text-left">
-                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight text-left text-left">{v.businessName}</h3>
-                                            <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left text-left">
+                                        <div className="p-5 flex-grow space-y-3 text-left text-left text-left">
+                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight text-left text-left text-left">{v.businessName}</h3>
+                                            <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left text-left text-left">
                                                 {v.description || 'Verified Kingdom partner.'}
                                             </p>
-                                            <div className="flex items-center gap-1.5 text-primary/60 text-left text-left">
-                                                <MapPin className="h-3 w-3 text-left text-left" />
-                                                <span className="text-[9px] font-black uppercase tracking-widest truncate text-left text-left">{v.location || 'Global'}</span>
+                                            <div className="flex items-center gap-1.5 text-primary/60 text-left text-left text-left">
+                                                <MapPin className="h-3 w-3 text-left text-left text-left" />
+                                                <span className="text-[9px] font-black uppercase tracking-widest truncate text-left text-left text-left">{v.location || 'Global'}</span>
                                             </div>
                                         </div>
-                                        <CardFooter className="p-5 pt-0 text-left">
-                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all group/btn text-left">
-                                                <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center w-full gap-2 text-left">
-                                                    ENTER STORE <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 ml-2 text-left" />
+                                        <CardFooter className="p-5 pt-0 text-left text-left">
+                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all group/btn text-left text-left">
+                                                <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center w-full gap-2 text-left text-left">
+                                                    ENTER STORE <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 ml-2 text-left text-left" />
                                                 </Link>
                                             </Button>
                                         </CardFooter>
@@ -492,11 +492,11 @@ export default function GiftsMarketplaceClient() {
                                 </motion.div>
                             ))
                         ) : (
-                            <div className="col-span-full py-32 text-center flex flex-col items-center justify-center w-full text-left">
-                                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-left text-center">
-                                    <Store className="h-16 w-16 text-muted-foreground opacity-10 mb-6 mx-auto text-left" />
-                                    <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left">No Services Found</h3>
-                                    <p className="text-sm text-muted-foreground italic mt-2 text-center text-balance px-8 text-left">Kingdom product vendors will appear here.</p>
+                            <div className="col-span-full py-32 text-center flex flex-col items-center justify-center w-full text-left text-left">
+                                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-left text-center text-left">
+                                    <Store className="h-16 w-16 text-muted-foreground opacity-10 mb-6 mx-auto text-left text-left" />
+                                    <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left text-left">No Services Found</h3>
+                                    <p className="text-sm text-muted-foreground italic mt-2 text-center text-balance px-8 text-left text-left">Kingdom product vendors will appear here.</p>
                                 </motion.div>
                             </div>
                         )}
