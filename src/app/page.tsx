@@ -26,6 +26,7 @@ import {
   Award,
   History,
   ChevronRight,
+  ChevronDown,
   Heart,
   Activity,
   Check,
@@ -176,7 +177,7 @@ export default function LandingPage() {
           <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity text-left">
             {logo && (
               <div className="relative group">
-                <div className="absolute inset-0 bg-primary/20 rounded-full blur-lg animate-pulse" />
+                <div className="absolute inset-0 bg-primary/20 rounded-full blur-lg animate-pulse group-hover:bg-primary/30 transition-colors" />
                 <Avatar className="h-10 w-10 sm:h-11 sm:w-11 border-2 border-primary/20 shadow-sm transition-transform hover:scale-105 active:scale-95 text-left relative z-10">
                   <AvatarImage src={logo.imageUrl} alt="BornAgain Global Logo" className="object-cover text-left" />
                   <AvatarFallback className="text-left font-black">B</AvatarFallback>
