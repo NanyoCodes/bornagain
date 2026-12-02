@@ -68,6 +68,7 @@ import { ImageUpload } from '@/components/common/image-upload';
 import Link from 'next/link';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const currencyOptions = [
     { value: 'NGN', label: 'Naira (₦)', symbol: '₦' },
@@ -86,6 +87,28 @@ const vendorCategories = [
     'Catering',
     'Miscellaneous'
 ];
+
+function VendorSkeleton() {
+    return (
+        <Card className="rounded-[2rem] overflow-hidden border-none shadow-sm bg-card/50 backdrop-blur-sm flex flex-col h-full animate-pulse">
+            <div className="aspect-[21/9] bg-muted/40" />
+            <div className="p-5 space-y-4">
+                <div className="flex justify-between items-center">
+                    <div className="h-6 w-3/4 bg-muted/40 rounded-lg" />
+                    <div className="h-5 w-12 bg-muted/40 rounded-full" />
+                </div>
+                <div className="space-y-2">
+                    <div className="h-3 w-full bg-muted/40 rounded" />
+                    <div className="h-3 w-2/3 bg-muted/40 rounded" />
+                </div>
+                <div className="h-4 w-1/3 bg-muted/40 rounded-full" />
+            </div>
+            <CardFooter className="p-5 pt-0">
+                <div className="h-10 w-full bg-muted/40 rounded-xl" />
+            </CardFooter>
+        </Card>
+    );
+}
 
 export default function MealsMarketplaceClient() {
     const { user } = useUser();
@@ -407,51 +430,74 @@ export default function MealsMarketplaceClient() {
                 </div>
             </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0 relative min-h-[400px]">
                 {vendorsLoading ? (
-                    [...Array(6)].map((_, i) => (
-                        <Card key={i} className="rounded-[2rem] border-none shadow-sm animate-pulse h-64 bg-muted/30" />
-                    ))
-                ) : filteredVendors.length > 0 ? (
-                    filteredVendors.map(v => (
-                        <Card key={v.id} className="rounded-[2rem] overflow-hidden border-none shadow-md hover:shadow-xl transition-all group bg-card/50 backdrop-blur-sm flex flex-col h-full">
-                            <div className="aspect-[21/9] relative bg-muted">
-                                {v.photoURL ? (
-                                    <Image src={v.photoURL} alt={v.businessName} fill className="object-cover transition-transform group-hover:scale-105" unoptimized />
-                                ) : (
-                                    <div className="w-full h-full flex items-center justify-center">
-                                        <Store className="h-10 w-10 text-muted-foreground opacity-20" />
-                                    </div>
-                                )}
-                                <div className="absolute top-3 right-3">
-                                    <Badge className="bg-primary text-white font-black text-[9px] px-2 h-6 rounded-full border-none tracking-widest">{v.category || 'Kitchen'}</Badge>
-                                </div>
+                    <React.Fragment>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
+                            <div className="flex flex-col items-center gap-3">
+                                <Loader2 className="h-10 w-10 animate-spin text-primary opacity-20" />
+                                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary/40 animate-pulse">Connecting to Hub...</span>
                             </div>
-                            <div className="p-5 flex-grow space-y-3">
-                                <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight">{v.businessName}</h3>
-                                <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed">
-                                    {v.description || 'Verified Kingdom provision partner.'}
-                                </p>
-                                <div className="flex items-center gap-1.5 text-primary/60">
-                                    <MapPin className="h-3 w-3" />
-                                    <span className="text-[9px] font-black uppercase tracking-widest truncate">{v.location || 'Global'}</span>
-                                </div>
-                            </div>
-                            <CardFooter className="p-5 pt-0">
-                                <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all group/btn">
-                                    <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center w-full gap-2">
-                                        ENTER STORE <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 ml-2" />
-                                    </Link>
-                                </Button>
-                            </CardFooter>
-                        </Card>
-                    ))
+                        </div>
+                        {[...Array(6)].map((_, i) => (
+                            <VendorSkeleton key={i} />
+                        ))}
+                    </React.Fragment>
                 ) : (
-                    <div className="col-span-full py-32 text-center flex flex-col items-center">
-                        <Store className="h-16 w-16 text-muted-foreground opacity-10 mb-6" />
-                        <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center">No Providers Found</h3>
-                        <p className="text-sm text-muted-foreground italic mt-2 text-center text-balance px-8">Provision partners will appear here.</p>
-                    </div>
+                    <AnimatePresence mode="popLayout">
+                        {filteredVendors.length > 0 ? (
+                            filteredVendors.map((v, idx) => (
+                                <motion.div
+                                    key={v.id}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, scale: 0.95 }}
+                                    transition={{ duration: 0.5, delay: idx * 0.05 }}
+                                    className="h-full"
+                                >
+                                    <Card className="rounded-[2rem] overflow-hidden border-none shadow-md hover:shadow-xl transition-all group bg-card/50 backdrop-blur-sm flex flex-col h-full">
+                                        <div className="aspect-[21/9] relative bg-muted">
+                                            {v.photoURL ? (
+                                                <Image src={v.photoURL} alt={v.businessName} fill className="object-cover transition-transform group-hover:scale-105" unoptimized />
+                                            ) : (
+                                                <div className="w-full h-full flex items-center justify-center">
+                                                    <Store className="h-10 w-10 text-muted-foreground opacity-20" />
+                                                </div>
+                                            )}
+                                            <div className="absolute top-3 right-3">
+                                                <Badge className="bg-primary text-white font-black text-[9px] px-2 h-6 rounded-full border-none tracking-widest">{v.category || 'Kitchen'}</Badge>
+                                            </div>
+                                        </div>
+                                        <div className="p-5 flex-grow space-y-3">
+                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight">{v.businessName}</h3>
+                                            <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed">
+                                                {v.description || 'Verified Kingdom provision partner.'}
+                                            </p>
+                                            <div className="flex items-center gap-1.5 text-primary/60">
+                                                <MapPin className="h-3 w-3" />
+                                                <span className="text-[9px] font-black uppercase tracking-widest truncate">{v.location || 'Global'}</span>
+                                            </div>
+                                        </div>
+                                        <CardFooter className="p-5 pt-0">
+                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border-2 border-primary/20 text-primary hover:bg-primary/5 transition-all group/btn">
+                                                <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center w-full gap-2">
+                                                    ENTER STORE <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1 ml-2" />
+                                                </Link>
+                                            </Button>
+                                        </CardFooter>
+                                    </Card>
+                                </motion.div>
+                            ))
+                        ) : (
+                            <div className="col-span-full py-32 text-center flex flex-col items-center justify-center w-full">
+                                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+                                    <Store className="h-16 w-16 text-muted-foreground opacity-10 mb-6 mx-auto" />
+                                    <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40">No Providers Found</h3>
+                                    <p className="text-sm text-muted-foreground italic mt-2 text-center text-balance px-8">Provision partners will appear here.</p>
+                                </motion.div>
+                            </div>
+                        )}
+                    </AnimatePresence>
                 )}
             </div>
 
@@ -459,7 +505,7 @@ export default function MealsMarketplaceClient() {
                 isMobile ? (
                     <Sheet open={isRegisterOpen} onOpenChange={setIsRegisterOpen}>
                         <SheetContent side="bottom" className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
-                            <div className="p-8 border-b flex-shrink-0 bg-muted/10">
+                            <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left">
                                 <SheetHeader className="text-left p-0">
                                     <SheetTitle className="text-2xl font-black font-headline uppercase tracking-tight">Become a Provider</SheetTitle>
                                     <SheetDescription className="text-sm font-medium mt-1">Register your meal service.</SheetDescription>
