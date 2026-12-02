@@ -39,7 +39,8 @@ import {
     ShieldCheck,
     Scale,
     ShieldAlert,
-    HelpCircle
+    HelpCircle,
+    Quote
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { 
@@ -88,39 +89,6 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from '@/components/ui/drawer';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
-const currencyOptions = [
-    { value: 'NGN', label: 'Naira (₦)', symbol: '₦' },
-    { value: 'USD', label: 'US Dollar ($)', symbol: '$' },
-    { value: 'EUR', label: 'Euro (€)', symbol: '€' },
-    { value: 'GBP', label: 'British Pound (£)', symbol: '£' },
-    { value: 'GHS', label: 'Ghanaian Cedi (₵)', symbol: '₵' },
-    { value: 'KES', label: 'Kenyan Shilling (KSh)', symbol: 'KSh' },
-];
-
-const vendorCategories = [
-    'Local Delivery',
-    'Bakery',
-    'Restaurant',
-    'Healthy Options',
-    'Catering',
-    'Miscellaneous'
-];
-
-const giftStoreCategories = [
-    'Bibles & Literature',
-    'Books & Manuals',
-    'Spiritual Tokens',
-    'Clothing & Apparel',
-    'Art & Decor',
-    'Media & Content',
-    'Care Packages',
-    'Miscellaneous'
-];
-
-const getCurrencySymbol = (code?: string) => {
-    return currencyOptions.find(opt => opt.value === code)?.symbol || '₦';
-};
-
 function ProductDetailsDialog({ 
     item, 
     vendor, 
@@ -138,21 +106,29 @@ function ProductDetailsDialog({
     cartItem: any,
     onUpdateQuantity: (id: string, qty: number, delta: number) => void
 }) {
-    const isMobile = useIsMobile();
     if (!item) return null;
 
     const symbol = getCurrencySymbol(vendor.currency);
 
     const header = (
         <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
+            <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2 opacity-40">
+                    <ChevronDown className="h-4 w-4 animate-bounce" />
+                    <span className="text-[8px] font-bold uppercase tracking-widest">Swipe to close</span>
+                </div>
+                <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground" onClick={() => onOpenChange(false)}>
+                    <X className="h-5 w-5" />
+                </Button>
+            </div>
             <div className="flex items-center gap-2 mb-2 text-left">
                 {vendor.vendorType === 'gift' ? <Gift className="h-4 w-4 text-primary text-left" /> : <Utensils className="h-4 w-4 text-primary text-left" />}
                 <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Kingdom Offering</span>
             </div>
-            <DialogHeader className="text-left p-0 text-left">
-                <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">{item.name}</DialogTitle>
-                <DialogDescription className="text-sm font-medium mt-1 text-left">Full details and provision logistics.</DialogDescription>
-            </DialogHeader>
+            <DrawerHeader className="text-left p-0 text-left">
+                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">{item.name}</DrawerTitle>
+                <DrawerDescription className="text-sm font-medium mt-1 text-left">Full details and provision logistics.</DrawerDescription>
+            </DrawerHeader>
         </div>
     );
 
@@ -208,7 +184,6 @@ function ProductDetailsDialog({
                 </p>
             </div>
 
-            {/* Business Policies & Important Information */}
             <div className="space-y-4 pt-4 border-t border-dashed text-left">
                 <div className="flex items-center gap-2 mb-2 text-left">
                     <ShieldCheck className="h-4 w-4 text-primary text-left" />
@@ -283,30 +258,16 @@ function ProductDetailsDialog({
         </div>
     );
 
-    if (isMobile) {
-        return (
-            <Drawer open={isOpen} onOpenChange={onOpenChange}>
-                <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
-                    {header}
-                    <ScrollArea className="flex-grow text-left">
-                        {content}
-                    </ScrollArea>
-                    {footer}
-                </DrawerContent>
-            </Drawer>
-        );
-    }
-
     return (
-        <Dialog open={isOpen} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl text-left">
+        <Drawer open={isOpen} onOpenChange={onOpenChange}>
+            <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto">
                 {header}
-                <ScrollArea className="flex-1 min-h-0 text-left">
+                <ScrollArea className="flex-grow text-left">
                     {content}
                 </ScrollArea>
                 {footer}
-            </DialogContent>
-        </Dialog>
+            </DrawerContent>
+        </Drawer>
     );
 }
 
@@ -452,8 +413,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
         if (!vendor) return;
         const shareUrl = `${window.location.origin}/marketplace/vendors/${vendor.id}`;
         const shareData = {
-            title: `${vendor.businessName} | Testify Global`,
-            text: `Support the harvest with physical provisions from ${vendor.businessName}. Browse their offerings on Testify Global!`,
+            title: `${vendor.businessName} | BornAgain Global`,
+            text: `Support the harvest with physical provisions from ${vendor.businessName}. Browse their offerings on BornAgain Global!`,
             url: shareUrl,
         };
 
@@ -645,7 +606,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             </SelectTrigger>
                             <SelectContent className="rounded-2xl border-none shadow-2xl text-left">
                                 {currencyOptions.map(opt => (
-                                    <SelectItem key={opt.value} value={opt.value} className="rounded-xl font-bold text-left">{opt.label}</SelectItem>
+                                    <SelectItem key={opt.value} value={opt.value} className="rounded-xl font-bold">{opt.label}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -757,7 +718,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 </div>
                                 <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight truncate text-left text-left">{vendor.businessName}</h1>
                                 {isOwner && (
-                                    <div className="flex items-center gap-2 mt-2 text-left text-left text-left">
+                                    <div className="flex items-center gap-2 mt-2 text-left text-left text-left text-left">
                                         <Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background text-left text-left">
                                             <Edit className="h-4 w-4 text-left text-left" />
                                             <span className="sr-only text-left text-left">Manage Store</span>
@@ -861,8 +822,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             
             {isOwner && (
                 <Drawer open={isEditVendorOpen} onOpenChange={setIsEditVendorOpen}>
-                    <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left">
-                        <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left">
+                    <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left sm:max-w-xl sm:mx-auto">
+                        <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left">
                             <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left">
                                 <div className="flex items-center gap-2 mb-2 text-left text-left">
                                     <Store className="h-5 w-5 text-primary text-left text-left" />
@@ -916,34 +877,34 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             ) : (
                 <React.Fragment>
                     <Dialog open={isAddMealOpen} onOpenChange={setIsAddMealOpen}>
-                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left">
-                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left">
-                                <DialogHeader className="p-0 text-left text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left text-left">
-                                        <PlusCircle className="h-4 w-4 text-primary text-left text-left" />
-                                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left">Catalog Management</span>
+                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left">
+                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left">
+                                <DialogHeader className="p-0 text-left text-left text-left">
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left">
+                                        <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left" />
+                                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left text-left">Catalog Management</span>
                                     </div>
-                                    <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">{addLabel}</DialogTitle>
-                                    <DialogDescription className="text-sm font-medium mt-1 text-left text-left">Add a new item to your Kingdom catalog.</DialogDescription>
+                                    <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left">{addLabel}</DialogTitle>
+                                    <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left">Add a new item to your Kingdom catalog.</DialogDescription>
                                 </DialogHeader>
                             </div>
-                            <div className="flex-grow min-h-0 overflow-hidden text-left text-left">{itemForm()}</div>
+                            <div className="flex-grow min-h-0 overflow-hidden text-left text-left text-left">{itemForm()}</div>
                         </DialogContent>
                     </Dialog>
 
                     <Dialog open={!!itemToEdit} onOpenChange={(open) => !open && setItemToEdit(null)}>
-                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left">
-                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left">
-                                <DialogHeader className="p-0 text-left text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left text-left">
-                                        <Edit className="h-4 w-4 text-primary text-left text-left" />
-                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-left text-left">Catalog Management</span>
+                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left">
+                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left">
+                                <DialogHeader className="p-0 text-left text-left text-left">
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left">
+                                        <Edit className="h-4 w-4 text-primary text-left text-left text-left" />
+                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-left text-left text-left">Catalog Management</span>
                                     </div>
-                                    <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">{itemLabel} Details</DialogTitle>
-                                    <DialogDescription className="text-sm font-medium mt-1 text-left text-left">Update item details and pricing.</DialogDescription>
+                                    <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left">{itemLabel} Details</DialogTitle>
+                                    <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left">Update item details and pricing.</DialogDescription>
                                 </DialogHeader>
                             </div>
-                            <div className="flex-grow min-h-0 overflow-hidden text-left text-left">{itemForm(itemToEdit, true)}</div>
+                            <div className="flex-grow min-h-0 overflow-hidden text-left text-left text-left">{itemForm(itemToEdit, true)}</div>
                         </DialogContent>
                     </Dialog>
                 </React.Fragment>
@@ -968,7 +929,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
                         <AlertDialogCancel className="rounded-xl h-11 font-bold text-left text-left">Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={handleDeleteItem} disabled={isDeletingItem} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center text-left text-left">
-                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left text-left" />}
+                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                             Delete
                         </AlertDialogAction>
                     </AlertDialogFooter>
@@ -987,7 +948,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                         <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
                             <AlertDialogCancel disabled={isDeletingVendor} className="rounded-xl h-12 font-bold text-left text-left">Cancel</AlertDialogCancel>
                             <AlertDialogAction onClick={handleDeleteVendor} disabled={isDeletingVendor} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center text-left text-left">
-                                {isDeletingVendor ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left text-left" />}
+                                {isDeletingVendor ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                                 Confirm Deletion
                             </AlertDialogAction>
                         </AlertDialogFooter>
