@@ -31,7 +31,10 @@ import {
   Activity,
   Check,
   Map,
-  BookMarked
+  BookMarked,
+  ShieldAlert,
+  Sun,
+  Compass
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -133,6 +136,37 @@ const transformationSteps = [
   {
     title: "Eternal Impact",
     description: "Multiplying the harvest by mobilizing others into the Great Commission.",
+    icon: Target,
+    color: "text-emerald-500"
+  }
+];
+
+const empowermentPrinciples = [
+  {
+    title: "Divine Authority",
+    description: "BornAgain believers operate under the mandate of heaven. We don't just speak; we proclaim with authority given by Christ.",
+    verse: "Luke 10:19",
+    icon: ShieldCheck,
+    color: "text-indigo-500"
+  },
+  {
+    title: "The Spirit Workforce",
+    description: "Evangelism is not a solo mission. The Holy Spirit is the CEO of the harvest, and we are His coordinated laborers.",
+    verse: "Acts 1:8",
+    icon: Users,
+    color: "text-blue-500"
+  },
+  {
+    title: "Evidence-Based Faith",
+    description: "The world is not looking for arguments; it is looking for evidence. Your shared miracles are the raw proof of God's power.",
+    verse: "John 4:48",
+    icon: Sparkles,
+    color: "text-amber-500"
+  },
+  {
+    title: "Strategic Preservation",
+    description: "Every soul won is a legacy to be guarded. We use technology to ensure no new creation is left behind in the field.",
+    verse: "Colossians 1:28",
     icon: Target,
     color: "text-emerald-500"
   }
@@ -271,56 +305,93 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* What is BornAgain Section */}
-        <section className="py-32 bg-background text-left relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,rgba(249,116,22,0.05),transparent_40%)]" />
-          <div className="max-w-7xl mx-auto px-6 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-              <div className="space-y-8 text-center lg:text-left">
-                <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-widest text-[10px] px-3 py-1 mx-auto lg:mx-0 flex items-center justify-center w-fit">Identity & Origin</Badge>
-                <h2 className="text-4xl sm:text-6xl font-black font-headline uppercase leading-tight tracking-tighter text-balance">The <span className="text-primary">New Creation</span> Identity</h2>
-                <div className="space-y-6 text-muted-foreground leading-relaxed font-medium text-center lg:text-left text-lg text-pretty">
-                  <p>
-                    Being "BornAgain" is the starting point of an eternal transformation. It is the moment your spirit is awakened to the reality of God through faith in Christ.
-                  </p>
-                  <p>
-                    BornAgain Global exists to provide the framework for this new life. We help you track your spiritual disciplines, coordinate soul-winning missions, and share the raw evidence of God's power in your land.
-                  </p>
+        {/* Empowered by God Article Section */}
+        <section className="py-32 bg-background relative overflow-hidden text-left">
+            <div className="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center overflow-hidden">
+                <div className="grid grid-cols-4 gap-24 rotate-12">
+                    {[...Array(16)].map((_, i) => (
+                        <Compass key={i} className="h-48 w-48 text-primary" />
+                    ))}
                 </div>
-                <div className="grid grid-cols-2 gap-8 pt-4">
-                  <div className="space-y-2 text-left">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <Zap className="h-5 w-5 text-primary" />
-                    </div>
-                    <h4 className="font-black text-foreground uppercase tracking-tight text-sm">Spiritual Vitality</h4>
-                    <p className="text-xs">Maintaining the fire through consistent daily disciplines.</p>
-                  </div>
-                  <div className="space-y-2 text-left">
-                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <Globe className="h-5 w-5 text-primary" />
-                    </div>
-                    <h4 className="font-black text-foreground uppercase tracking-tight text-sm">Global Unity</h4>
-                    <p className="text-xs">Connecting with the redeemed workforce in 190+ nations.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative">
-                <div className="absolute -inset-4 bg-primary/20 rounded-[3rem] blur-3xl opacity-20 animate-pulse" />
-                <Card className="rounded-[3rem] border-none shadow-2xl overflow-hidden glass-card relative z-10 border-t-8 border-t-primary/40">
-                  <CardContent className="p-8 sm:p-12 space-y-8">
-                    <div className="h-20 w-20 rounded-[1.5rem] bg-primary/10 flex items-center justify-center mb-4 mx-auto lg:mx-0">
-                      <Quote className="h-10 w-10 text-primary opacity-40" />
-                    </div>
-                    <h3 className="text-3xl font-black uppercase tracking-tight text-center lg:text-left">The Mandate</h3>
-                    <blockquote className="border-l-4 border-primary/40 pl-8 py-2 italic text-xl sm:text-2xl text-foreground leading-relaxed text-left text-balance">
-                      "Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come."
-                    </blockquote>
-                    <p className="text-xs font-black uppercase tracking-widest text-primary text-right">— 2 Corinthians 5:17</p>
-                  </CardContent>
-                </Card>
-              </div>
             </div>
-          </div>
+
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+                    <div className="lg:sticky lg:top-32 space-y-8 text-center lg:text-left">
+                        <Badge className="bg-indigo-500/10 text-indigo-500 border-indigo-500/20 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">
+                            EMPOWERED BY GOD
+                        </Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-[0.9] tracking-tighter text-balance">
+                            The Strategy of <br/>
+                            <span className="text-primary">Victory.</span>
+                        </h2>
+                        <p className="text-lg sm:text-2xl text-muted-foreground font-medium leading-relaxed italic border-l-4 border-primary/20 pl-8">
+                            We don't just mobilize; we empower the Body with strategic tools anchored in the Word of Truth.
+                        </p>
+                        <div className="pt-4 flex justify-center lg:justify-start">
+                            <Button asChild size="lg" className="rounded-full h-14 px-12 font-black uppercase tracking-widest text-[11px] shadow-2xl shadow-primary/30">
+                                <Link href="/signup">GET THE TOOLKIT</Link>
+                            </Button>
+                        </div>
+                    </div>
+
+                    <div className="space-y-8">
+                        {empowermentPrinciples.map((item, idx) => (
+                            <motion.div 
+                                key={idx}
+                                initial={{ opacity: 0, x: 20 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: idx * 0.1 }}
+                            >
+                                <Card className="rounded-[2.5rem] border-none shadow-xl bg-card/50 backdrop-blur-xl group hover:bg-primary/[0.02] transition-colors border-l-8 border-l-primary/10">
+                                    <CardContent className="p-8 sm:p-10 space-y-6">
+                                        <div className="flex items-center justify-between">
+                                            <div className={cn("h-14 w-14 rounded-2xl flex items-center justify-center shadow-inner", item.color, "bg-muted/30")}>
+                                                <item.icon className="h-7 w-7" />
+                                            </div>
+                                            <Badge variant="outline" className="font-black text-[9px] uppercase tracking-widest border-primary/20 text-primary">{item.verse}</Badge>
+                                        </div>
+                                        <div className="space-y-2">
+                                            <h3 className="text-2xl font-black uppercase tracking-tight">{item.title}</h3>
+                                            <p className="text-muted-foreground leading-relaxed font-medium italic">
+                                                &ldquo;{item.description}&rdquo;
+                                            </p>
+                                        </div>
+                                        <div className="h-1 w-12 bg-primary/20 rounded-full group-hover:w-full transition-all duration-700" />
+                                    </CardContent>
+                                </Card>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Kingdom Arena Section */}
+        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+                <Gamepad2 className="h-[40rem] w-[40rem] text-primary" />
+            </div>
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col items-center gap-12">
+                    <div className="space-y-8 max-w-3xl mx-auto text-center">
+                        <div className="space-y-4">
+                            <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-widest text-[10px] px-3 py-1 mx-auto block w-fit">Kingdom Arena</Badge>
+                            <h2 className="text-4xl sm:text-6xl font-black font-headline uppercase leading-tight tracking-tighter text-center">Sharpen Your spirit</h2>
+                            <p className="text-zinc-400 text-lg leading-relaxed italic font-medium text-center">
+                                Join the interactive Arena to challenge brethren and sharpen those you care about. Bible study becomes a collaborative act of power.
+                            </p>
+                        </div>
+                        <Button asChild size="lg" className="h-12 px-10 rounded-2xl font-black uppercase tracking-widest text-[10px] shadow-2xl shadow-primary/30 bg-primary text-white hover:bg-primary/90 flex items-center justify-center text-center mx-auto">
+                            <Link href="/signup" className="text-center">ENTER THE ARENA <ChevronRight className="ml-2 h-4 w-4" /></Link>
+                        </Button>
+                    </div>
+                    <div className="w-full max-w-2xl mx-auto">
+                         <BibleGameCard />
+                    </div>
+                </div>
+            </div>
         </section>
 
         {/* Kingdom Economics Section */}
@@ -365,7 +436,7 @@ export default function LandingPage() {
             </div>
         </section>
 
-        {/* Interactive Stats Section */}
+        {/* Global Mobilization Stats Section */}
         <section className="py-24 relative overflow-hidden bg-muted/30 text-left">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="flex flex-col items-center gap-12 text-left">
@@ -413,6 +484,7 @@ export default function LandingPage() {
             </div>
         </section>
 
+        {/* Feature Grid Section */}
         <section className="py-24 bg-background text-left">
           <div className="max-w-7xl mx-auto px-6 text-left">
             <div className="text-center mb-20 space-y-4 text-left">
@@ -502,7 +574,7 @@ export default function LandingPage() {
               <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity text-left text-left">
                 {logo && (
                   <Avatar className="h-16 w-16 border-2 border-primary/20 text-left text-left text-left shadow-xl">
-                    <AvatarImage src={logo.imageUrl} alt={logo.description} className="object-cover text-left text-left" />
+                    <AvatarImage src={logo.imageUrl} alt="BornAgain" className="object-cover text-left text-left" />
                     <AvatarFallback className="text-left text-left font-black">B</AvatarFallback>
                   </Avatar>
                 )}
@@ -549,3 +621,4 @@ export default function LandingPage() {
     </div>
   );
 }
+
