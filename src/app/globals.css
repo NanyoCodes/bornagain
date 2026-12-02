@@ -113,6 +113,9 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .glass-card {
+    @apply bg-background/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
   .highlight-red {
     @apply bg-red-200/60 dark:bg-red-800/50;
   }
