@@ -37,7 +37,9 @@ import {
     Camera,
     PlusCircle,
     ShieldCheck,
-    Scale
+    Scale,
+    ShieldAlert,
+    HelpCircle
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { 
@@ -207,21 +209,21 @@ function ProductDetailsDialog({
             </div>
 
             {/* Business Policies & Important Information */}
-            <div className="space-y-4 pt-4 border-t border-dashed">
-                <div className="flex items-center gap-2 mb-2">
-                    <ShieldCheck className="h-4 w-4 text-primary" />
-                    <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Kingdom Business Policies</Label>
+            <div className="space-y-4 pt-4 border-t border-dashed text-left">
+                <div className="flex items-center gap-2 mb-2 text-left">
+                    <ShieldCheck className="h-4 w-4 text-primary text-left" />
+                    <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-left">Kingdom Business Policies</Label>
                 </div>
-                <Accordion type="single" collapsible className="w-full">
-                    <AccordionItem value="refund" className="border-none bg-muted/20 rounded-2xl mb-2 px-4">
+                <Accordion type="single" collapsible className="w-full text-left">
+                    <AccordionItem value="refund" className="border-none bg-muted/20 rounded-2xl mb-2 px-4 text-left">
                         <AccordionTrigger className="text-xs font-bold uppercase tracking-tight hover:no-underline py-4 text-left">
                             Refund Policy
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-muted-foreground leading-relaxed font-medium pb-4 text-left">
-                            Due to the specific nature of Kingdom provisions (including freshly prepared meals and spiritual care tokens), orders are generally non-refundable once they move to the 'Preparing' or 'Delivering' stage. If you encounter an issue with your offering, please contact the provider immediately via the Order Hub chat.
+                            As a platform facilitating physical provisions for ministry and care, all orders are final once the provider moves the status to 'Preparing'. Financial settlement happens directly between the sender and provider; thus, any refund requests must be handled via the integrated chat. BornAgain Global does not process payments or hold funds.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="fulfillment" className="border-none bg-muted/20 rounded-2xl mb-2 px-4">
+                    <AccordionItem value="fulfillment" className="border-none bg-muted/20 rounded-2xl mb-2 px-4 text-left">
                         <AccordionTrigger className="text-xs font-bold uppercase tracking-tight hover:no-underline py-4 text-left">
                             Fulfillment & Logistics
                         </AccordionTrigger>
@@ -229,18 +231,18 @@ function ProductDetailsDialog({
                             Fulfillment is managed directly by the providing Kingdom enterprise. Delivery estimates are based on current provider capacity. We strongly recommend using the integrated chat to finalize precise delivery timing or pickup arrangements for your recipient.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="payment" className="border-none bg-muted/20 rounded-2xl mb-2 px-4">
+                    <AccordionItem value="payment" className="border-none bg-muted/20 rounded-2xl mb-2 px-4 text-left">
                         <AccordionTrigger className="text-xs font-bold uppercase tracking-tight hover:no-underline py-4 text-left">
                             Payment Confirmation
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-muted-foreground leading-relaxed font-medium pb-4 text-left">
-                            BornAgain Global facilitates the connection and logistical tracking for offerings. Financial settlement and payment verification occur directly between the sender and the provider using the secure credentials found within the Order Hub.
+                            Financial settlement and payment verification occur directly between the sender and the provider using the secure credentials found within the Order Hub chat. BornAgain Global facilitates connection and logistical tracking, but is not involved in the actual funds transfer.
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
-                <div className="flex items-center justify-center gap-2 opacity-40 py-2">
-                    <Scale className="h-3 w-3" />
-                    <span className="text-[8px] font-black uppercase tracking-widest">Business Integrity Verified</span>
+                <div className="flex items-center justify-center gap-2 opacity-40 py-2 text-left">
+                    <Scale className="h-3 w-3 text-left" />
+                    <span className="text-[8px] font-black uppercase tracking-widest text-left">Business Integrity Verified</span>
                 </div>
             </div>
         </div>
@@ -270,9 +272,14 @@ function ProductDetailsDialog({
                     ADD TO PACKAGE
                 </Button>
             )}
-            <Button variant="outline" onClick={() => onOpenChange(false)} className="w-full h-12 rounded-2xl font-bold text-center text-left">
-                Back to Store
-            </Button>
+            <div className="grid grid-cols-2 gap-3 text-left">
+                <Button variant="outline" onClick={() => onOpenChange(false)} className="rounded-2xl h-12 font-bold text-center text-left">
+                    Back to Store
+                </Button>
+                <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-2xl h-12 font-bold text-center text-left">
+                    Close
+                </Button>
+            </div>
         </div>
     );
 
@@ -716,7 +723,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     </div>
                     <div className="space-y-2 text-left text-left text-left">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">Description</Label>
-                        <Textarea name="description" defaultValue={item?.description || ''} placeholder="Provide details about this offering..." className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-base text-left" />
+                        <Textarea name="description" defaultValue={item?.description || ''} placeholder="Provide details about this offering..." className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-base text-left text-left" />
                     </div>
                 </div>
             </ScrollArea>
@@ -779,6 +786,20 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest truncate text-left text-left"> {vendor.location || 'Kingdom Network'}</p>
                             </div>
                         </div>
+                    </div>
+
+                    <div className="bg-primary/5 border-2 border-dashed border-primary/10 p-6 rounded-[2rem] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-inner text-left">
+                         <div className="flex items-start gap-4 min-w-0 text-left">
+                            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 text-left">
+                                <Info className="h-6 w-6 text-primary text-left" />
+                            </div>
+                            <div className="min-w-0 text-left">
+                                <h3 className="font-black text-lg uppercase tracking-tight leading-tight mb-1 text-left">Covenant Service</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed font-medium text-balance text-left">
+                                    All transactions are coordinated directly between the sender and provider. By proceeding, you agree to settle payments using the provider's verified credentials.
+                                </p>
+                            </div>
+                         </div>
                     </div>
 
                     <div className="relative text-left text-left">
@@ -916,7 +937,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 <DialogHeader className="p-0 text-left text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left text-left">
                                         <Edit className="h-4 w-4 text-primary text-left text-left" />
-                                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left">Catalog Management</span>
+                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-left text-left">Catalog Management</span>
                                     </div>
                                     <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">{itemLabel} Details</DialogTitle>
                                     <DialogDescription className="text-sm font-medium mt-1 text-left text-left">Update item details and pricing.</DialogDescription>
@@ -957,7 +978,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             {isOwner && (
                 <AlertDialog open={isDeleteVendorAlertOpen} onOpenChange={setIsDeleteVendorAlertOpen}>
                     <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left">
-                        <AlertDialogHeader className="text-left text-left text-left">
+                        <AlertDialogHeader className="text-left text-left text-left text-left">
                             <AlertDialogTitle className="font-black font-headline uppercase tracking-tight text-xl text-left text-left">Remove Storefront?</AlertDialogTitle>
                             <AlertDialogDescription className="text-sm font-medium leading-relaxed text-left text-left">
                                 Are you sure you want to permanently delete your storefront and its entire catalog? This action cannot be undone.
