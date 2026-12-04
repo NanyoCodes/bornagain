@@ -77,7 +77,6 @@ import {
 } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter as useNextRouter } from 'next/navigation';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -161,8 +160,8 @@ function ProductDetailsDialog({
                 <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Kingdom Offering</span>
             </div>
             <div className="text-left p-0">
-                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">{item.name}</DrawerTitle>
-                <DrawerDescription className="text-sm font-medium mt-1 text-left">Full details and provision logistics.</DrawerDescription>
+                <h3 className="text-2xl font-black font-headline uppercase tracking-tight text-left">{item.name}</h3>
+                <p className="text-sm font-medium mt-1 text-left">Full details and provision logistics.</p>
             </div>
         </div>
     );
@@ -680,7 +679,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <ImageUpload initialImageUrl={itemPhotoURL} onUploadComplete={setItemPhotoURL} storagePath="marketplace-items" cropAspect={4/3} />
                     </div>
                     <div className="space-y-2 text-left">
-                        <Label className="text-[10px) font-black uppercase tracking-widest text-muted-foreground ml-1 text-left"> {itemLabel} Name</Label>
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left"> {itemLabel} Name</Label>
                         <Input name="name" defaultValue={item?.name || ''} placeholder={`e.g. ${isGiftVendor ? 'Study Bible' : 'Full Platter'}`} className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" required />
                     </div>
                     <div className="grid grid-cols-2 gap-4 text-left">
@@ -822,16 +821,16 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                         </div>
                                         {cartItem && <div className="absolute bottom-4 left-4 bg-primary text-white font-black text-xs h-8 w-8 rounded-full flex items-center justify-center shadow-xl animate-in zoom-in text-center text-left"> {cartItem.quantity}</div>}
                                     </div>
-                                    <div className="p-3 sm:p-4 space-y-1 flex-grow text-left">
+                                    <div className="p-4 sm:p-5 space-y-1 flex-grow text-left">
                                         <h3 className="text-base sm:text-lg font-black uppercase tracking-tight truncate leading-tight mb-1 text-left">{meal.name}</h3>
                                         <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left">{meal.description || `Verified Kingdom service item.`}</p>
                                     </div>
                                 </CardContent>
-                                <CardFooter className="p-3 sm:p-4 pt-0 flex gap-2 text-left" onClick={(e) => e.stopPropagation()}>
+                                <CardFooter className="p-4 sm:p-5 pt-0 flex gap-2 text-left" onClick={(e) => e.stopPropagation()}>
                                     {isOwner && (
                                         <div className="flex gap-2 text-left">
-                                            <Button variant="outline" size="icon" className="h-9 w-9 rounded-xl shrink-0 text-left" onClick={() => { setItemPhotoURL(meal.photoURL || ''); setItemToEdit(meal); }}><Edit className="h-3.5 w-3.5 text-primary text-left" /></Button>
-                                            <Button variant="outline" size="icon" className="h-9 w-9 rounded-xl shrink-0 text-destructive hover:bg-destructive/10 text-left" onClick={() => setItemToDelete(meal)}><Trash2 className="mr-1.5 h-3.5 w-3.5 text-left" /></Button>
+                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0 text-left" onClick={() => { setItemPhotoURL(meal.photoURL || ''); setItemToEdit(meal); }}><Edit className="h-4 w-4 text-primary text-left" /></Button>
+                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0 text-destructive hover:bg-destructive/10 text-left" onClick={() => setItemToDelete(meal)}><Trash2 className="mr-2 h-4 w-4 text-left" /></Button>
                                         </div>
                                     )}
                                     <div className="flex-1 min-w-0 text-left">
@@ -842,7 +841,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-left" onClick={() => updateQuantity(meal.id, cartItem.quantity, 1)}><Plus className="h-3.5 w-3.5 text-left"/></Button>
                                             </div>
                                         ) : (
-                                            <Button onClick={() => addToCart(meal)} className="w-full h-9 rounded-xl font-black uppercase tracking-widest text-[9px] shadow-lg shadow-primary/10 transition-all active:scale-90 text-center text-left">{soulName ? `FOR ${soulName}` : 'ADD TO PACKAGE'}</Button>
+                                            <Button onClick={() => addToCart(meal)} className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] shadow-lg shadow-primary/10 transition-all active:scale-90 text-center text-left">{soulName ? `FOR ${soulName}` : 'ADD TO PACKAGE'}</Button>
                                         )}
                                     </div>
                                 </CardFooter>
@@ -880,7 +879,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 <DrawerHeader className="text-left flex-shrink-0 p-0 text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left">
                                         <PlusCircle className="h-4 w-4 text-primary text-left" />
-                                        <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Catalog Management</span>
+                                        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left">Catalog Management</span>
                                     </div>
                                     <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">{addLabel}</DrawerTitle>
                                     <DrawerDescription className="text-sm font-medium mt-1 text-left">Add a new item to your Kingdom catalog.</DrawerDescription>
