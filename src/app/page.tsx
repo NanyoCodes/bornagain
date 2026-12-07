@@ -422,7 +422,7 @@ function LandingContent() {
                                 <div className="h-12 w-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors text-left text-left">
                                     <ShieldCheck className="h-6 w-6 text-primary text-left text-left" />
                                 </div>
-                                <div className="space-y-1 text-left text-left">
+                                <div className="space-y-1 text-left text-left text-left">
                                     <h4 className="text-lg font-black uppercase tracking-tight text-left text-left text-left">Preserving Identity</h4>
                                     <p className="text-sm text-zinc-500 font-medium leading-relaxed text-left text-left">
                                         For 2000 years, the testimony of the new creation has been the engine of global transformation. BornAgain Global is the modern ledger for these miracles.
@@ -433,7 +433,7 @@ function LandingContent() {
                                 <div className="h-12 w-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors text-left text-left">
                                     <LayoutGrid className="h-6 w-6 text-primary text-left text-left" />
                                 </div>
-                                <div className="space-y-1 text-left text-left">
+                                <div className="space-y-1 text-left text-left text-left">
                                     <h4 className="text-lg font-black uppercase tracking-tight text-left text-left text-left">Unified Workforce</h4>
                                     <p className="text-sm text-zinc-500 font-medium leading-relaxed text-left text-left">
                                         The early church thrived because they were organized. We provide the digital structure for modern-day apostles, teachers, and evangelists.
@@ -762,20 +762,20 @@ function LandingContent() {
         <DialogContent className="sm:max-w-4xl p-0 overflow-hidden rounded-[3rem] border-none shadow-2xl bg-black">
             <div className="sr-only text-left">
                 <DialogHeader className="text-left text-left">
-                    <DialogTitle className="text-left">Visionary Welcome</DialogTitle>
-                    <DialogDescription className="text-left">A welcome message for the new creation.</DialogDescription>
+                    <DialogTitle className="text-left text-left">Visionary Welcome</DialogTitle>
+                    <DialogDescription className="text-left text-left">A welcome message for the new creation.</DialogDescription>
                 </DialogHeader>
             </div>
             <div className="aspect-video w-full bg-zinc-900 flex items-center justify-center relative">
-                <div className="text-center space-y-6 p-12 text-left">
-                    <div className="h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto border-2 border-primary/20 animate-pulse text-left">
-                        <Video className="h-10 w-10 text-primary text-left" />
+                <div className="text-center space-y-6 p-6 sm:p-12">
+                    <div className="h-16 w-16 sm:h-24 sm:w-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto border-2 border-primary/20 animate-pulse text-left text-left">
+                        <Video className="h-6 w-6 sm:h-10 sm:w-10 text-primary text-left text-left" />
                     </div>
-                    <h3 className="text-3xl font-black uppercase text-white tracking-widest text-center">Visionary Archive</h3>
-                    <p className="text-zinc-500 text-base max-w-md mx-auto italic font-medium text-center text-balance text-left">
+                    <h3 className="text-xl sm:text-3xl font-black uppercase text-white tracking-widest text-center">Visionary Archive</h3>
+                    <p className="text-zinc-500 text-xs sm:text-base max-w-md mx-auto italic font-medium text-center text-balance text-left text-left">
                         The full cinematic vision of BornAgain Global is currently being rendered in our Kingdom studios. Check back soon for the global premiere.
                     </p>
-                    <Button variant="outline" className="text-white border-white/20 rounded-2xl h-12 px-10 font-black uppercase tracking-widest text-center" onClick={() => setIsVideoOpen(false)}>Close Player</Button>
+                    <Button variant="outline" className="text-white border-white/20 rounded-2xl h-10 sm:h-12 px-8 sm:px-10 font-black uppercase tracking-widest text-[10px] sm:text-xs text-center text-left" onClick={() => setIsVideoOpen(false)}>Close Player</Button>
                 </div>
                 <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-white hover:bg-white/10 rounded-full text-left" onClick={() => setIsVideoOpen(false)}>
                     <X className="h-8 w-8 text-left" />
