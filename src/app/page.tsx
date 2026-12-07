@@ -59,6 +59,13 @@ import { cn } from '@/lib/utils';
 import { BibleGameCard } from '@/components/testimonies/bible-game-card';
 import { Progress } from "@/components/ui/progress";
 import { KingdomAdSpot } from '@/components/testimonies/kingdom-ad-spot';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 
 const timelineEvents = [
   {
@@ -322,7 +329,7 @@ function LandingContent() {
                                     </div>
                                     <h3 className="text-xl font-black uppercase tracking-tight leading-tight mt-6 group-hover:text-primary transition-colors text-center">{feature.title}</h3>
                                 </CardHeader>
-                                <CardContent className="p-8 pb-8 flex-grow text-center text-left">
+                                <CardContent className="p-8 pb-8 flex-grow text-center">
                                     <p className="text-sm text-muted-foreground leading-relaxed font-medium text-center">{feature.description}</p>
                                 </CardContent>
                                 <CardFooter className="px-8 pb-8 mt-auto justify-center">
@@ -378,7 +385,7 @@ function LandingContent() {
         </section>
 
         {/* Global Harvest History Section */}
-        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden">
+        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
             <div className="absolute inset-0 opacity-[0.03] flex items-center justify-center">
                 <div className="grid grid-cols-4 gap-24 rotate-12">
                     {[...Array(16)].map((_, i) => (
@@ -465,11 +472,11 @@ function LandingContent() {
                 {resourceCenters.map((center, i) => (
                     <Card key={i} className="rounded-[3rem] bg-[#111116] text-white overflow-hidden border-2 border-white/5 shadow-2xl relative group">
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        <CardHeader className="p-10 relative z-10">
+                        <CardHeader className="p-10 relative z-10 text-left">
                             <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mb-6 border border-white/10", center.bg)}>
                                 <center.icon className={cn("h-6 w-6", center.color)} />
                             </div>
-                            <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight">{center.title}</CardTitle>
+                            <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight text-left">{center.title}</CardTitle>
                             <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed text-left">
                                 {center.description}
                             </CardDescription>
@@ -494,8 +501,8 @@ function LandingContent() {
               <div className="space-y-10 text-center lg:text-left">
                 <div className="space-y-6">
                   <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-widest text-[10px] px-4 py-1 mx-auto lg:mx-0">The Proclamation Altar</Badge>
-                  <h2 className="text-4xl sm:text-7xl font-black font-headline leading-tight uppercase tracking-tighter text-balance">Witness the <br/><span className="text-primary">Glory Hub.</span></h2>
-                  <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed italic font-medium max-w-md mx-auto lg:mx-0">
+                  <h2 className="text-4xl sm:text-7xl font-black font-headline leading-tight uppercase tracking-tighter text-balance text-left text-center sm:text-left">Witness the <br/><span className="text-primary">Glory Hub.</span></h2>
+                  <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed italic font-medium max-w-md mx-auto lg:mx-0 text-center sm:text-left">
                     Read how believers worldwide are experiencing the manifest power of God.
                   </p>
                 </div>
@@ -509,7 +516,7 @@ function LandingContent() {
 
               <div className="space-y-6">
                 {loadingTestimonies ? (
-                  <div className="flex justify-center py-12 text-left"><Loader2 className="h-12 w-12 animate-spin text-primary opacity-20" /></div>
+                  <div className="flex justify-center py-12 text-left"><Loader2 className="h-12 w-12 animate-spin text-primary opacity-20 text-left" /></div>
                 ) : (
                   testimonies?.map((t, idx) => (
                     <motion.div 
@@ -520,14 +527,14 @@ function LandingContent() {
                         transition={{ delay: idx * 0.1 }}
                         className="text-left"
                     >
-                        <Card className="rounded-[2.5rem] border-none shadow-xl bg-card/80 backdrop-blur-sm group hover:bg-primary/[0.02] transition-colors overflow-hidden border-l-4 border-l-primary/20 text-left">
+                        <Card className="rounded-[2.5rem] border-none shadow-xl bg-card/80 backdrop-blur-sm group hover:bg-primary/[0.02] transition-colors overflow-hidden border-l-4 border-l-primary/20 text-left text-left">
                             <CardContent className="p-8 flex gap-6 text-left">
                                 <Quote className="h-10 w-10 text-primary opacity-10 shrink-0 mt-1 text-left" />
-                                <div className="min-w-0 flex-1 text-left">
+                                <div className="min-w-0 flex-1 text-left text-left text-left">
                                     <p className="text-sm sm:text-lg italic text-muted-foreground line-clamp-3 leading-relaxed mb-6 font-medium text-left">
                                         "{t.content}"
                                     </p>
-                                    <div className="flex items-center gap-4 text-left">
+                                    <div className="flex items-center gap-4 text-left text-left">
                                         <Avatar className="h-12 w-12 border-2 border-background shadow-md shrink-0 text-left">
                                             <AvatarFallback className="text-[10px] font-bold bg-primary/10 text-primary uppercase text-center flex items-center justify-center h-full w-full"> {t.authorFirstName?.charAt(0)}{t.authorLastName?.charAt(0)}</AvatarFallback>
                                         </Avatar>
@@ -561,8 +568,8 @@ function LandingContent() {
                 Whether you are a personal mobilizer, a church leader, or a corporate partner, BornAgain Global is your tactical sanctuary for the harvest.
               </p>
               <div className="flex flex-col sm:flex-row justify-center items-center gap-6 pt-6 text-left">
-                <Button asChild size="lg" className="h-20 px-16 text-xl font-black bg-white text-primary hover:bg-zinc-100 rounded-3xl shadow-2xl uppercase tracking-widest group w-full sm:w-auto">
-                  <Link href="/signup" className="flex items-center gap-3">JOIN NOW <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-2" /></Link>
+                <Button asChild size="lg" className="h-20 px-16 text-xl font-black bg-white text-primary hover:bg-zinc-100 rounded-3xl shadow-2xl uppercase tracking-widest group w-full sm:w-auto text-center">
+                  <Link href="/signup" className="flex items-center gap-3 justify-center text-center">JOIN NOW <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-2" /></Link>
                 </Button>
               </div>
             </div>
@@ -590,7 +597,7 @@ function LandingContent() {
               </p>
             </div>
             <div className="space-y-6 text-left">
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Sanctuary</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left">Sanctuary</h4>
               <ul className="space-y-4">
                 <li><Link href="/testimonies" className="text-sm text-muted-foreground hover:text-primary transition-colors font-bold uppercase tracking-widest text-left">Miracle Feed</Link></li>
                 <li><Link href="/campaigns" className="text-sm text-muted-foreground hover:text-primary transition-colors font-bold uppercase tracking-widest text-left">Mission Hub</Link></li>
@@ -599,7 +606,7 @@ function LandingContent() {
               </ul>
             </div>
             <div className="space-y-6 text-left">
-              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Ministry</h4>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left">Ministry</h4>
               <ul className="space-y-4">
                 <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors font-bold uppercase tracking-widest text-left">The Vision</Link></li>
                 <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors font-bold uppercase tracking-widest text-left">Connect</Link></li>
@@ -632,8 +639,8 @@ function LandingContent() {
                     <div className="h-24 w-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto border-2 border-primary/20 animate-pulse">
                         <Video className="h-10 w-10 text-primary" />
                     </div>
-                    <h3 className="text-3xl font-black uppercase text-white tracking-widest">Visionary Archive</h3>
-                    <p className="text-zinc-500 text-base max-w-md mx-auto italic font-medium">
+                    <h3 className="text-3xl font-black uppercase text-white tracking-widest text-center">Visionary Archive</h3>
+                    <p className="text-zinc-500 text-base max-w-md mx-auto italic font-medium text-center">
                         The full cinematic vision of BornAgain Global is currently being rendered in our Kingdom studios. Check back soon for the global premiere.
                     </p>
                     <Button variant="outline" className="text-white border-white/20 rounded-2xl h-12 px-10 font-black uppercase tracking-widest" onClick={() => setIsVideoOpen(false)}>Close Player</Button>
