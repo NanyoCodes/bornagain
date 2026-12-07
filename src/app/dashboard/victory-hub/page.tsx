@@ -266,7 +266,7 @@ const strongholdCategories = [
     },
     { 
         name: 'Greed', 
-        desc: 'Finding contentment in God\'s sufficient provision.', 
+        desc: 'Finding content in God\'s sufficient provision.', 
         mission: 'Luke 12:15 - Watch out! Be on your guard against all kinds of greed.',
         icon: Target, 
         color: 'text-green-500', 
@@ -333,11 +333,11 @@ function CategoryCard({ category }: { category: typeof strongholdCategories[0] }
         e.stopPropagation();
         
         const shareUrl = `${window.location.origin}${circleLink}`;
-        const text = `Join the Victory Circle for ${category.name} on Testify! We overcome by the blood of the Lamb and the word of our testimony.`;
+        const text = `Join the Victory Circle for ${category.name} on BornAgain Global! We overcome by the blood of the Lamb and the word of our testimony.`;
         
         if (navigator.share) {
             navigator.share({
-                title: `Victory Over ${category.name}`,
+                title: `Victory Over ${category.name} | BornAgain Global`,
                 text: text,
                 url: shareUrl,
             }).catch(() => {});
