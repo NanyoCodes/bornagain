@@ -186,7 +186,7 @@ function LandingContent() {
           <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
               <Badge className="bg-primary text-primary-foreground mb-6 px-6 py-2 rounded-full font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl">
-                RESTORING THE ORIGINAL MANDATE
+                ARE YOU BORN AGAIN?
               </Badge>
               <h1 className="text-5xl sm:text-7xl md:text-9xl font-black font-headline text-white leading-[0.9] tracking-tighter text-balance">
                 Witness the <br/><span className="text-primary">Greatness of God.</span>
