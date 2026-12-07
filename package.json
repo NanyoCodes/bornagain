@@ -4,13 +4,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .next node_modules .cache package-lock.json out .npm/_logs"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
@@ -77,7 +78,7 @@
     "@types/papaparse": "^5.3.14",
     "@types/react": "^19.2.1",
     "@types/react-dom": "^19.2.1",
-    "genkit-cli": "^0.0.2",
+    "genkit-cli": "^1.29.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
