@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -289,7 +288,7 @@ export default function MealsMarketplaceClient() {
 
                     <div className="space-y-4 text-left">
                         <div className="space-y-2 text-left">
-                            <Label htmlFor="address" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Street Address</Label>
+                            <Label htmlFor="address" className="text-[10px) font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Street Address</Label>
                             <Input id="address" name="address" placeholder="e.g., 123 Kingdom Way" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner" required />
                         </div>
 
@@ -404,7 +403,7 @@ export default function MealsMarketplaceClient() {
 
                     <div className="flex overflow-x-auto pb-1 no-scrollbar gap-3 text-left">
                         <div className="space-y-1.5 shrink-0 text-left">
-                            <Label className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left">Country</Label>
+                            <Label className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left text-left">Country</Label>
                             <Select value={filterCountry} onValueChange={(v) => { setFilterCountry(v); setFilterState('all'); }}>
                                 <SelectTrigger className="w-[130px] h-9 rounded-xl bg-muted/20 border-none shadow-inner font-bold text-[10px] uppercase tracking-wider text-left">
                                     <SelectValue placeholder="Select" className="text-left" />
@@ -471,7 +470,7 @@ export default function MealsMarketplaceClient() {
                                             </div>
                                         </div>
                                         <div className="p-4 flex-grow space-y-1 text-left">
-                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight text-left">{v.businessName}</h3>
+                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight mb-1 text-left">{v.businessName}</h3>
                                             <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left">
                                                 {v.description || 'Verified Kingdom provision partner.'}
                                             </p>
@@ -481,4 +480,45 @@ export default function MealsMarketplaceClient() {
                                             </div>
                                         </div>
                                         <CardFooter className="p-4 pt-0 text-left">
-                                            <Button asChild variant="ghost" className="w-full h-10 ro
+                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border border-primary/20 text-primary hover:bg-primary/5 group/btn text-left">
+                                                <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center gap-2">
+                                                    ENTER STORE <ArrowRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-1" />
+                                                </Link>
+                                            </Button>
+                                        </CardFooter>
+                                    </Card>
+                                </motion.div>
+                            ))
+                        ) : (
+                            <div className="col-span-full py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center text-left">
+                                <div className="h-20 w-20 bg-muted/10 rounded-full flex items-center justify-center mb-6 text-left">
+                                    <Store className="h-10 w-10 text-muted-foreground opacity-10 text-left" />
+                                </div>
+                                <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center">No Stores Found</h3>
+                                <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance text-center">
+                                    Try a different search or filter. New providers are joining daily to serve the harvest.
+                                </p>
+                            </div>
+                        )}
+                    </AnimatePresence>
+                )}
+            </div>
+
+            <Drawer open={isRegisterOpen} onOpenChange={setIsRegisterOpen}>
+                <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto">
+                    <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
+                        <DrawerHeader className="text-left flex-shrink-0 p-0">
+                            <div className="flex items-center gap-2 mb-2 text-left">
+                                <PlusCircle className="h-5 w-5 text-primary text-left" />
+                                <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Provider Registration</span>
+                            </div>
+                            <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Establish Storefront</DrawerTitle>
+                            <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">Join the Kingdom workforce as a food provider.</DrawerDescription>
+                        </DrawerHeader>
+                    </div>
+                    {registrationForm}
+                </DrawerContent>
+            </Drawer>
+        </div>
+    );
+}

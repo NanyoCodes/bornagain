@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -241,8 +240,8 @@ export default function GiftsMarketplaceClient() {
         <form onSubmit={handleRegisterVendor} className="flex flex-col h-full overflow-hidden text-left">
             <ScrollArea className="flex-grow">
                 <div className="p-8 space-y-6">
-                    <div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 flex items-center gap-3">
-                        <Gift className="h-5 w-5 text-primary" />
+                    <div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 flex items-center gap-3 text-left">
+                        <Gift className="h-5 w-5 text-primary text-left" />
                         <p className="text-xs font-bold text-primary uppercase tracking-widest text-left">Registering for Kindness Center</p>
                     </div>
 
@@ -256,12 +255,12 @@ export default function GiftsMarketplaceClient() {
                         />
                     </div>
 
-                    <div className="space-y-2 text-left">
-                        <Label htmlFor="businessName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Business Name</Label>
-                        <Input id="businessName" name="businessName" placeholder="e.g., Tabitha's Gifts" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" required />
+                    <div className="space-y-2 text-left text-left">
+                        <Label htmlFor="businessName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">Business Name</Label>
+                        <Input id="businessName" name="businessName" placeholder="e.g., Tabitha's Gifts" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left text-left" required />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left text-left">
                         <div className="space-y-2 text-left">
                             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Category</Label>
                             <Select name="category" onValueChange={setSelectedRegCategory} value={selectedRegCategory}>
@@ -290,10 +289,10 @@ export default function GiftsMarketplaceClient() {
                         </div>
                     </div>
 
-                    <div className="space-y-4 text-left">
+                    <div className="space-y-4 text-left text-left">
                         <div className="space-y-2 text-left">
                             <Label htmlFor="address" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Street Address</Label>
-                            <Input id="address" name="address" placeholder="e.g., 42 Grace Avenue" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner" required />
+                            <Input id="address" name="address" placeholder="e.g., 42 Grace Avenue" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner text-left" required />
                         </div>
 
                         <div className="space-y-2 text-left">
@@ -309,25 +308,25 @@ export default function GiftsMarketplaceClient() {
                         </div>
 
                         <div className="grid grid-cols-2 gap-4 text-left">
-                            <div className="space-y-2 text-left">
+                            <div className="space-y-2 text-left text-left">
                                 <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">State</Label>
                                 <Select onValueChange={setRegState} value={regState} disabled={!regCountry || regStatesList.length === 0}>
                                     <SelectTrigger className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left">
                                         <SelectValue placeholder={regStatesList.length === 0 ? "N/A" : "Select State"} className="text-left" />
                                     </SelectTrigger>
-                                    <SelectContent className="max-h-[300px]">
-                                        {regStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name}>{s.name}</SelectItem>)}
+                                    <SelectContent className="max-h-[300px] text-left">
+                                        {regStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name} className="text-left">{s.name}</SelectItem>)}
                                     </SelectContent>
                                 </Select>
                             </div>
                             <div className="space-y-2 text-left">
                                 <Label htmlFor="city" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">City</Label>
-                                <Input id="city" name="city" placeholder="Enter City" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold" required />
+                                <Input id="city" name="city" placeholder="Enter City" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left" required />
                             </div>
                         </div>
                     </div>
 
-                    <div className="space-y-2 text-left">
+                    <div className="space-y-2 text-left text-left">
                         <Label htmlFor="description" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">About Your Service</Label>
                         <Textarea id="description" name="description" placeholder="Describe what you offer (Bibles, spiritual gifts, etc.)..." className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-left" />
                     </div>
@@ -339,7 +338,7 @@ export default function GiftsMarketplaceClient() {
                     </div>
                 </div>
             </ScrollArea>
-            <div className="p-8 bg-muted/5 border-t flex flex-col sm:flex-row gap-3 shrink-0 text-left">
+            <div className="p-8 bg-muted/5 border-t flex flex-col sm:flex-row gap-3 shrink-0 text-left text-left">
                 <Button type="button" variant="outline" onClick={() => setIsRegisterOpen(false)} className="flex-1 rounded-xl h-12 font-bold text-left">Cancel</Button>
                 <Button type="submit" disabled={isSubmitting} className="flex-1 rounded-xl h-12 font-black shadow-lg shadow-primary/20 uppercase tracking-widest text-center text-left">
                     {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : 'Launch Storefront'}
@@ -352,9 +351,9 @@ export default function GiftsMarketplaceClient() {
         <div className="space-y-6 sm:space-y-10 max-w-4xl mx-auto pb-32 px-4 sm:px-6 text-left">
             <header className="space-y-6 pt-4 text-left">
                 <div className="flex items-center justify-between gap-4 text-left">
-                    <div className="flex items-center gap-4 min-w-0 flex-1 text-left">
+                    <div className="flex items-center gap-4 min-w-0 flex-1 text-left text-left">
                         <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left"><ArrowLeft className="h-6 w-6 text-left" /></Button>
-                        <div className="min-w-0 flex-1 text-left">
+                        <div className="min-w-0 flex-1 text-left text-left">
                             <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase tracking-tight truncate text-left">Kindness Center</h1>
                             <p className="text-[10px] sm:text-sm text-muted-foreground font-medium uppercase tracking-widest opacity-60 flex items-center gap-2 text-left">
                                 <Gift className="h-3.5 w-3.5 text-primary text-left" /> Provider Discovery
@@ -377,7 +376,7 @@ export default function GiftsMarketplaceClient() {
 
                 <div className="space-y-4 text-left">
                     <div className="flex flex-row items-center gap-2 sm:gap-3 text-left">
-                        <div className="relative flex-1 text-left">
+                        <div className="relative flex-1 text-left text-left">
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground opacity-40 text-left" />
                             <Input 
                                 placeholder="Search for stores, ministries, vendors..." 
@@ -395,17 +394,17 @@ export default function GiftsMarketplaceClient() {
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-56 rounded-2xl shadow-2xl border-none p-2 text-left">
-                                <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-3 py-2 text-left">Select Category</DropdownMenuLabel>
+                                <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground px-3 py-2 text-left text-left">Select Category</DropdownMenuLabel>
                                 <DropdownMenuSeparator className="text-left" />
-                                <DropdownMenuItem onSelect={() => setFilterCategory('all')} className="rounded-xl py-2.5 text-left">All Categories</DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => setFilterCategory('all')} className="rounded-xl py-2.5 text-left text-left text-left">All Categories</DropdownMenuItem>
                                 {giftStoreCategories.map(cat => (
-                                    <DropdownMenuItem key={cat} onSelect={() => setFilterCategory(cat)} className="rounded-xl py-2.5 text-left">{cat}</DropdownMenuItem>
+                                    <DropdownMenuItem key={cat} onSelect={() => setFilterCategory(cat)} className="rounded-xl py-2.5 text-left text-left text-left">{cat}</DropdownMenuItem>
                                 ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
 
-                    <div className="flex overflow-x-auto pb-1 no-scrollbar gap-3 text-left">
+                    <div className="flex overflow-x-auto pb-1 no-scrollbar gap-3 text-left text-left text-left">
                         <div className="space-y-1.5 shrink-0 text-left">
                             <Label className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left">Country</Label>
                             <Select value={filterCountry} onValueChange={(v) => { setFilterCountry(v); setFilterState('all'); }}>
@@ -414,7 +413,7 @@ export default function GiftsMarketplaceClient() {
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px] text-left">
                                     <SelectItem value="all" className="text-left">All Countries</SelectItem>
-                                    {countriesList.map(c => <SelectItem key={c.isoCode} value={c.name}>{c.name}</SelectItem>)}
+                                    {countriesList.map(c => <SelectItem key={c.isoCode} value={c.name} className="text-left">{c.name}</SelectItem>)}
                                 </SelectContent>
                             </Select>
                         </div>
@@ -422,11 +421,11 @@ export default function GiftsMarketplaceClient() {
                         <div className="space-y-1.5 shrink-0 text-left">
                             <Label className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-1 text-left">Region</Label>
                             <Select value={filterState} onValueChange={setFilterState} disabled={filterCountry === 'all' || filterStatesList.length === 0}>
-                                <SelectTrigger className="w-[140px] h-9 rounded-xl bg-muted/20 border-none shadow-inner font-bold text-[10px] uppercase tracking-wider text-left">
+                                <SelectTrigger className="w-[140px] h-9 rounded-xl bg-muted/20 border-none shadow-inner font-bold text-[10px] uppercase tracking-wider text-left text-left">
                                     <SelectValue placeholder={filterStatesList.length === 0 ? "N/A" : "Select"} className="text-left" />
                                 </SelectTrigger>
                                 <SelectContent className="max-h-[300px] text-left">
-                                    {filterStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name}>{s.name}</SelectItem>)}
+                                    {filterStatesList.map(s => <SelectItem key={s.isoCode + s.name} value={s.name} className="text-left">{s.name}</SelectItem>)}
                                 </SelectContent>
                             </Select>
                         </div>
@@ -473,7 +472,7 @@ export default function GiftsMarketplaceClient() {
                                             </div>
                                         </div>
                                         <div className="p-4 flex-grow space-y-1 text-left">
-                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight text-left">{v.businessName}</h3>
+                                            <h3 className="font-black text-base uppercase tracking-tight truncate leading-tight mb-1 text-left">{v.businessName}</h3>
                                             <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-2 font-medium italic leading-relaxed text-left">
                                                 {v.description || 'Verified Kingdom partner.'}
                                             </p>
@@ -482,4 +481,47 @@ export default function GiftsMarketplaceClient() {
                                                 <span className="text-[9px] font-black uppercase tracking-widest truncate text-left">{v.location || 'Global'}</span>
                                             </div>
                                         </div>
-         
+                                        <CardFooter className="p-4 pt-0 text-left">
+                                            <Button asChild variant="ghost" className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] border border-primary/20 text-primary hover:bg-primary/5 group/btn text-left">
+                                                <Link href={`/marketplace/vendors/${v.id}`} className="flex items-center justify-center gap-2 text-left">
+                                                    ENTER STORE <ArrowRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-1 text-left" />
+                                                </Link>
+                                            </Button>
+                                        </CardFooter>
+                                    </Card>
+                                </motion.div>
+                            ))
+                        ) : (
+                            <div className="col-span-full py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center text-left">
+                                <div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6 text-left">
+                                    <Store className="h-10 w-10 text-muted-foreground opacity-20 text-left" />
+                                </div>
+                                <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left">No Stores Found</h3>
+                                <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance text-center text-left">
+                                    Try a different search or filter. New providers are joining daily to serve the harvest.
+                                </p>
+                            </div>
+                        )}
+                    </AnimatePresence>
+                )}
+            </div>
+
+            <Drawer open={isRegisterOpen} onOpenChange={setIsRegisterOpen}>
+                <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto">
+                    <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
+                        <DrawerHeader className="text-left flex-shrink-0 p-0 text-left">
+                            <div className="flex items-center gap-2 mb-2 text-left">
+                                <PlusCircle className="h-5 w-5 text-primary text-left" />
+                                <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Provider Registration</span>
+                            </div>
+                            <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Establish Storefront</DrawerTitle>
+                            <DrawerDescription className="text-sm font-medium mt-1 text-left">Join the Kingdom workforce as a gift provider.</DrawerDescription>
+                        </DrawerHeader>
+                    </div>
+                    {registrationForm}
+                </DrawerContent>
+            </Drawer>
+        </div>
+    );
+}
+
