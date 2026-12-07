@@ -759,26 +759,39 @@ function LandingContent() {
       </footer>
 
       <Dialog open={isVideoOpen} onOpenChange={setIsVideoOpen}>
-        <DialogContent className="sm:max-w-4xl p-0 overflow-hidden rounded-[3rem] border-none shadow-2xl bg-black">
-            <div className="sr-only text-left">
-                <DialogHeader className="text-left text-left">
-                    <DialogTitle className="text-left text-left">Visionary Welcome</DialogTitle>
-                    <DialogDescription className="text-left text-left">A welcome message for the new creation.</DialogDescription>
+        <DialogContent className="sm:max-w-4xl p-0 overflow-hidden rounded-[2rem] sm:rounded-[3rem] border-none shadow-2xl bg-black">
+            <div className="sr-only">
+                <DialogHeader>
+                    <DialogTitle>Visionary Welcome</DialogTitle>
+                    <DialogDescription>A welcome message for the new creation.</DialogDescription>
                 </DialogHeader>
             </div>
             <div className="aspect-video w-full bg-zinc-900 flex items-center justify-center relative">
-                <div className="text-center space-y-6 p-6 sm:p-12">
-                    <div className="h-16 w-16 sm:h-24 sm:w-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto border-2 border-primary/20 animate-pulse text-left text-left">
-                        <Video className="h-6 w-6 sm:h-10 sm:w-10 text-primary text-left text-left" />
+                <div className="text-center space-y-4 sm:space-y-8 p-6 sm:p-16">
+                    <div className="h-16 w-16 sm:h-28 sm:w-28 rounded-full bg-primary/10 flex items-center justify-center mx-auto border-2 border-primary/20 animate-pulse">
+                        <Video className="h-6 w-6 sm:h-12 sm:w-12 text-primary" />
                     </div>
-                    <h3 className="text-xl sm:text-3xl font-black uppercase text-white tracking-widest text-center">Visionary Archive</h3>
-                    <p className="text-zinc-500 text-xs sm:text-base max-w-md mx-auto italic font-medium text-center text-balance text-left text-left">
-                        The full cinematic vision of BornAgain Global is currently being rendered in our Kingdom studios. Check back soon for the global premiere.
-                    </p>
-                    <Button variant="outline" className="text-white border-white/20 rounded-2xl h-10 sm:h-12 px-8 sm:px-10 font-black uppercase tracking-widest text-[10px] sm:text-xs text-center text-left" onClick={() => setIsVideoOpen(false)}>Close Player</Button>
+                    <div className="space-y-2 sm:space-y-4">
+                        <h3 className="text-xl sm:text-4xl font-black uppercase text-white tracking-[0.1em] sm:tracking-widest">Visionary Archive</h3>
+                        <p className="text-zinc-500 text-xs sm:text-lg max-w-md mx-auto italic font-medium leading-relaxed text-balance">
+                            The full cinematic vision of BornAgain Global is currently being rendered in our Kingdom studios. Check back soon for the global premiere.
+                        </p>
+                    </div>
+                    <Button 
+                        variant="outline" 
+                        className="text-white border-white/20 rounded-2xl h-10 sm:h-14 px-8 sm:px-12 font-black uppercase tracking-widest text-[10px] sm:text-xs transition-all active:scale-95" 
+                        onClick={() => setIsVideoOpen(false)}
+                    >
+                        CLOSE PLAYER
+                    </Button>
                 </div>
-                <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-white hover:bg-white/10 rounded-full text-left" onClick={() => setIsVideoOpen(false)}>
-                    <X className="h-8 w-8 text-left" />
+                <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="absolute top-4 right-4 sm:top-8 sm:right-8 text-white hover:bg-white/10 rounded-full h-10 w-10 sm:h-12 sm:w-12" 
+                    onClick={() => setIsVideoOpen(false)}
+                >
+                    <X className="h-6 w-6 sm:h-8 sm:w-8" />
                 </Button>
             </div>
         </DialogContent>

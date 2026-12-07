@@ -367,15 +367,13 @@ export default function MealsMarketplaceClient() {
         <div className="space-y-6 sm:space-y-10 max-w-4xl mx-auto pb-32 px-4 sm:px-6 text-left">
             <header className="space-y-6 pt-4 text-left">
                 <div className="flex items-center justify-between gap-4 text-left">
-                    <div className="flex items-center gap-4 min-w-0 flex-1 text-left">
+                    <div className="flex items-center gap-4 min-w-0 flex-1 text-left text-left">
                         <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left"><ArrowLeft className="h-6 w-6 text-left" /></Button>
-                        <div className="flex items-center gap-4 min-w-0 flex-1 text-left">
-                            <div className="space-y-1 min-w-0 text-left">
-                                <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase tracking-tight truncate text-left">Meals Center</h1>
-                                <p className="text-[10px] sm:text-xs text-muted-foreground font-medium uppercase tracking-widest opacity-60 flex items-center gap-2 text-left">
-                                <Utensils className="h-4 w-4 text-primary text-left" /> Provision Hub
-                                </p>
-                            </div>
+                        <div className="min-w-0 flex-1 text-left text-left">
+                            <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase tracking-tight truncate text-left">Meals Center</h1>
+                            <p className="text-[10px] sm:text-xs text-muted-foreground font-medium uppercase tracking-widest opacity-60 flex items-center gap-2 text-left">
+                                <Utensils className="h-3.5 w-3.5 text-primary text-left" /> Provision Hub
+                            </p>
                         </div>
                     </div>
                     <div className="flex gap-2 shrink-0 text-left">
@@ -513,12 +511,12 @@ export default function MealsMarketplaceClient() {
                                 </motion.div>
                             ))
                         ) : (
-                            <div className="col-span-full py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center text-left">
-                                <div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6 text-left">
-                                    <Store className="h-10 w-10 text-muted-foreground opacity-10 text-left" />
+                            <div className="col-span-full py-24 text-center px-8 border-2 border-dashed rounded-[2.5rem] bg-muted/5 flex flex-col items-center text-left text-left">
+                                <div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mb-6 text-left text-left">
+                                    <Store className="h-10 w-10 text-muted-foreground opacity-10 text-left text-left" />
                                 </div>
-                                <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left">No Stores Found</h3>
-                                <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance text-center text-left">
+                                <h3 className="text-xl font-black font-headline uppercase tracking-tight opacity-40 text-center text-left text-left">No Stores Found</h3>
+                                <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm mx-auto text-balance text-center text-left text-left">
                                     Try a different search or filter. New providers are joining daily to serve the harvest.
                                 </p>
                             </div>
@@ -529,14 +527,14 @@ export default function MealsMarketplaceClient() {
 
             <Drawer open={isRegisterOpen} onOpenChange={setIsRegisterOpen}>
                 <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto">
-                    <div className="p-8 border-b bg-muted/10 shrink-0 text-left">
-                        <DrawerHeader className="text-left flex-shrink-0 p-0 text-left">
-                            <div className="flex items-center gap-2 mb-2 text-left">
-                                <PlusCircle className="h-5 w-5 text-primary text-left" />
-                                <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Provider Registration</span>
+                    <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left">
+                        <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left">
+                            <div className="flex items-center gap-2 mb-2 text-left text-left">
+                                <PlusCircle className="h-5 w-5 text-primary text-left text-left" />
+                                <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left">Provider Registration</span>
                             </div>
-                            <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Establish Storefront</DrawerTitle>
-                            <DrawerDescription className="text-sm font-medium mt-1 text-left">Join the Kingdom workforce as a food provider.</DrawerDescription>
+                            <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">Establish Storefront</DrawerTitle>
+                            <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">Join the Kingdom workforce as a food provider.</DrawerDescription>
                         </DrawerHeader>
                     </div>
                     {registrationForm}
