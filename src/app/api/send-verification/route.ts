@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * @fileOverview Branded verification API optimized for Firebase App Hosting.
- * Uses safe initialization to prevent build-time crashes when secrets are missing.
+ * Uses robust private key handling and safe initialization.
  */
 
 function getAdminApp() {
@@ -23,13 +23,14 @@ function getAdminApp() {
       credential: cert({
         projectId,
         clientEmail,
+        // Robust handling of newline characters in private keys from env variables
         privateKey: privateKey.replace(/\\n/g, '\n'),
       }),
       projectId,
     });
   }
 
-  // Fallback to ADC in production environment
+  // Fallback to ADC if running in a Google Cloud environment with permissions
   return initializeApp({ projectId });
 }
 
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
 
     const link = await adminAuth.generateEmailVerificationLink(email, actionCodeSettings);
 
+    // Note: The sending domain 'bornagainglobal.com' must be verified in the Resend dashboard.
     const { data, error } = await resend.emails.send({
       from: 'BornAgain Global <verify@bornagainglobal.com>',
       to: email,
@@ -90,12 +92,13 @@ export async function POST(request: Request) {
     });
 
     if (error) {
+      console.error("Resend API Error:", error);
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
     return NextResponse.json({ success: true, messageId: data?.id });
   } catch (error: any) {
-    console.error('Email verification error:', error);
+    console.error('Verification flow error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

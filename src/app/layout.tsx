@@ -25,22 +25,21 @@ export const metadata: Metadata = {
     template: '%s | BornAgain Global',
   },
   description:
-    'BornAgain Global is the premier platform for the new creation in Christ. Share testimonies, win souls, and lead mission campaigns for the Kingdom of God. Discover the true meaning of being born again.',
+    'BornAgain Global is the premier digital sanctuary for the new creation in Christ. Share testimonies, win souls, and coordinate the Kingdom workforce globally.',
   keywords: [
     'BornAgain',
-    'Born Again',
+    'Born Again Global',
     'What does born again mean',
-    'BornAgain Global',
-    'BornAgain App',
     'Christian Testimonies',
     'New Creation in Christ',
-    'Soul Winning Tools',
-    'Great Commission App',
+    'Soul Winning App',
+    'Great Commission Technology',
     'Evangelism Strategy',
-    'Christian Accountability Partner',
-    'Faith Based Technology',
+    'Victory Hub',
+    'Kingdom Arena',
+    'Kingdom Workforce',
   ],
-  authors: [{ name: 'BornAgain Global Team' }],
+  authors: [{ name: 'BornAgain Global' }],
   creator: 'BornAgain Global',
   publisher: 'BornAgain Global',
   formatDetection: {
@@ -49,10 +48,10 @@ export const metadata: Metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: 'https://bornagainglobal.com',
+    canonical: '/',
   },
   openGraph: {
-    title: 'BornAgain Global - Are you BornAgain?',
+    title: 'BornAgain Global - Witness the Greatness of God',
     description: 'The global platform for the redeemed. Proclaim God’s goodness and mobilize the harvest as a new creation in Christ.',
     url: 'https://bornagainglobal.com',
     siteName: 'BornAgain Global',
@@ -83,17 +82,6 @@ export const metadata: Metadata = {
     shortcut: bornAgainLogoUrl,
     apple: [{ url: bornAgainLogoUrl, sizes: '180x180', type: 'image/png' }],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
 };
 
 export const viewport: Viewport = {
@@ -115,10 +103,6 @@ export default function RootLayout({
     url: 'https://bornagainglobal.com',
     logo: bornAgainLogoUrl,
     description: 'BornAgain Global is the global platform for the new creation in Christ, dedicated to sharing testimonies and mobilizing the harvest.',
-    sameAs: [
-      'https://twitter.com/bornagainglobal',
-      'https://facebook.com/bornagainglobal',
-    ],
     contactPoint: {
       '@type': 'ContactPoint',
       email: 'testifyglobal360@gmail.com',
