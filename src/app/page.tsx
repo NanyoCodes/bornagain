@@ -33,7 +33,6 @@ import {
   Video, 
   Smartphone, 
   TrendingUp,
-  ScrollText,
   X,
   User,
   CheckCircle2,
@@ -45,7 +44,9 @@ import {
   Briefcase,
   Store,
   Package,
-  Info
+  Info,
+  HandHeart,
+  Search
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -148,7 +149,7 @@ const featureSet = [
 const detailedFeatures = [
     {
         title: "The Daily Altar",
-        description: "Maintain your spiritual stamina through personalized discipline tracking. Log your prayers, Word study, and fellowship attendance to build a consistent walk with God.",
+        description: "Maintain your spiritual stamina through personalized discipline tracking. Log your prayers, Word study, and fellowship attendance.",
         icon: Zap,
         stats: "Daily Habit Tracking",
         color: "text-amber-500",
@@ -156,7 +157,7 @@ const detailedFeatures = [
     },
     {
         title: "Accountability Alliance",
-        description: "Iron sharpens iron. Connect with spiritual partners to monitor progress, send nudges, and enter the Kingdom Arena for Word-based challenges.",
+        description: "Iron sharpens iron. Connect with spiritual partners to monitor progress, send nudges, and enter the Kingdom Arena.",
         icon: HeartHandshake,
         stats: "Peer-to-Peer Growth",
         color: "text-indigo-500",
@@ -164,7 +165,7 @@ const detailedFeatures = [
     },
     {
         title: "Territory Watch",
-        description: "Map out spiritual and physical needs in your region. Report challenges and collaborate with the global workforce to provide Kingdom-based solutions.",
+        description: "Map out spiritual and physical needs in your region. Report challenges and collaborate for solutions.",
         icon: Globe,
         stats: "Regional Impact Mapping",
         color: "text-primary",
@@ -172,7 +173,7 @@ const detailedFeatures = [
     },
     {
         title: "Kingdom Arena",
-        description: "Engage in Word-based crusades and biblical trivia. Sharpen your knowledge of the scriptures through gamified learning and group challenges.",
+        description: "Engage in Word-based crusades and biblical trivia. Sharpen your knowledge through gamified challenges.",
         icon: Gamepad2,
         stats: "Interactive Scripture",
         color: "text-purple-500",
@@ -228,7 +229,7 @@ function LandingContent() {
             {logo && (
               <Avatar className="h-10 w-10 sm:h-11 sm:w-11 border-2 border-primary/20 shadow-sm transition-transform hover:scale-105 active:scale-95">
                 <AvatarImage src={logo.imageUrl} alt="BornAgain" className="object-cover" />
-                <AvatarFallback className="font-black">B</AvatarFallback>
+                <AvatarFallback className="font-black font-serif">B</AvatarFallback>
               </Avatar>
             )}
           </Link>
@@ -347,7 +348,7 @@ function LandingContent() {
         </section>
 
         {/* Detailed Workforce Section */}
-        <section className="py-24 bg-background relative overflow-hidden">
+        <section className="py-24 bg-background relative overflow-hidden text-left">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {detailedFeatures.map((feature, idx) => (
@@ -369,11 +370,18 @@ function LandingContent() {
                                 </CardHeader>
                                 <CardContent className="px-8 pt-0 flex-grow text-left">
                                     <p className="text-sm text-muted-foreground leading-relaxed font-medium">{feature.description}</p>
+                                    <div className="mt-6 space-y-3">
+                                        <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+                                            <span className="text-muted-foreground">Adoption Rate</span>
+                                            <span className="text-primary">85% Complete</span>
+                                        </div>
+                                        <Progress value={85} className="h-1.5" />
+                                    </div>
                                 </CardContent>
                                 <CardFooter className="p-8 pt-0 text-left">
                                     <Button asChild variant="ghost" className="w-full h-11 rounded-xl font-black uppercase tracking-widest text-[10px] border border-primary/10 hover:bg-primary/5 group/btn">
                                         <Link href={feature.link} className="flex items-center justify-center gap-2">
-                                            EXPLORE <ArrowRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-1" />
+                                            EXPLORE HUB <ArrowRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-1" />
                                         </Link>
                                     </Button>
                                 </CardFooter>
@@ -459,9 +467,128 @@ function LandingContent() {
             </div>
         </section>
 
+        {/* Territory Watch Section */}
+        <section className="py-24 bg-background relative overflow-hidden text-left">
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row gap-16 items-center">
+                    <div className="flex-1 space-y-10">
+                        <div className="space-y-6">
+                            <Badge className="bg-indigo-500/10 text-indigo-500 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">
+                                TERRITORIAL INTERVENTION
+                            </Badge>
+                            <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-[0.9] tracking-tighter text-balance">
+                                Occupy Your <br/><span className="text-indigo-600">Territory.</span>
+                            </h2>
+                            <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance">
+                                Every city has a unique spiritual climate. Use Territory Watch to map regional hurdles—from physical lack to spiritual blindness—and coordinate solutions with the global Body.
+                            </p>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div className="p-6 rounded-[2rem] bg-indigo-500/5 border border-dashed border-indigo-500/20 space-y-4">
+                                <div className="h-10 w-10 rounded-xl bg-indigo-500 flex items-center justify-center shadow-lg">
+                                    <Target className="h-5 w-5 text-white" />
+                                </div>
+                                <h4 className="font-black uppercase tracking-tight text-indigo-700">Precision Mapping</h4>
+                                <p className="text-xs text-muted-foreground leading-relaxed">Pinpoint specific areas requiring intervention. From safety concerns to unreached pockets, mapping leads to action.</p>
+                            </div>
+                            <div className="p-6 rounded-[2rem] bg-emerald-500/5 border border-dashed border-emerald-500/20 space-y-4">
+                                <div className="h-10 w-10 rounded-xl bg-emerald-500 flex items-center justify-center shadow-lg">
+                                    <ShieldCheck className="h-5 w-5 text-white" />
+                                </div>
+                                <h4 className="font-black uppercase tracking-tight text-emerald-700">Kingdom Logistics</h4>
+                                <p className="text-xs text-muted-foreground leading-relaxed">Mobilize resources and workforce for physical needs like infrastructure, medical aid, and welfare.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex-1 w-full max-w-lg">
+                        <Card className="rounded-[3rem] border-none shadow-2xl bg-indigo-600 text-white overflow-hidden p-8 sm:p-12 relative group cursor-pointer active:scale-[0.98] transition-transform">
+                            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform">
+                                <Globe className="h-48 w-48 rotate-12" />
+                            </div>
+                            <CardHeader className="p-0 mb-8 relative z-10 text-left">
+                                <CardTitle className="text-3xl font-black font-headline uppercase leading-tight">Map the <br/>Harvest Field</CardTitle>
+                                <CardDescription className="text-indigo-100 font-medium mt-2">Enter the regional station to report or solve challenges.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="p-0 mb-10 relative z-10 text-left">
+                                <ul className="space-y-4">
+                                    <li className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest"><CheckCircle2 className="h-5 w-5 text-indigo-300" /> Real-time reports</li>
+                                    <li className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest"><CheckCircle2 className="h-5 w-5 text-indigo-300" /> Regional Workforce</li>
+                                    <li className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest"><CheckCircle2 className="h-5 w-5 text-indigo-300" /> Evidence-based Solutions</li>
+                                </ul>
+                            </CardContent>
+                            <CardFooter className="p-0 relative z-10">
+                                <Button asChild variant="ghost" className="w-full h-14 bg-white/10 hover:bg-white/20 text-white rounded-2xl font-black uppercase tracking-widest border border-white/20">
+                                    <Link href="/territories">VIEW TERRITORIES <ArrowRight className="ml-3 h-5 w-5" /></Link>
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Victory Clinic Section */}
+        <section className="py-24 bg-muted/30 relative overflow-hidden text-left">
+             <div className="absolute top-0 left-0 p-24 opacity-[0.03] pointer-events-none text-primary">
+                <ShieldCheck className="h-96 w-96" />
+            </div>
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row-reverse gap-16 items-center">
+                    <div className="flex-1 space-y-10">
+                        <div className="space-y-6">
+                            <Badge className="bg-red-500/10 text-red-600 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">
+                                SANCTUARY FOR TRANSPARENCY
+                            </Badge>
+                            <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-[0.9] tracking-tighter text-balance text-left">
+                                The Victory <br/><span className="text-primary">Clinic.</span>
+                            </h2>
+                            <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance text-left">
+                                We overcome by bringing our struggles into the Light. The Victory Clinic is a choice-based anonymous space for brethren to find communal solutions to personal strongholds.
+                            </p>
+                        </div>
+                        
+                        <div className="space-y-6">
+                            {[
+                                { title: "Choice-Based Anonymity", desc: "Post with your identity or remain confidential. The Light heals regardless of the veil.", icon: Lock },
+                                { title: "Communal Armory", desc: "Find specific scriptures and revelations tailored to defeat particular strongholds.", icon: Sword },
+                            ].map((item, i) => (
+                                <div key={i} className="flex gap-5 items-start text-left">
+                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
+                                        <item.icon className="h-5 w-5 text-primary" />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <h4 className="font-black uppercase tracking-tight text-sm text-foreground">{item.title}</h4>
+                                        <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="flex-1 w-full max-w-lg">
+                        <Card className="rounded-[3rem] border-none shadow-2xl bg-zinc-950 text-white overflow-hidden p-8 sm:p-12 relative group border-t-8 border-t-primary/40">
+                             <div className="absolute bottom-0 right-0 p-8 opacity-[0.05] group-hover:rotate-0 transition-transform rotate-12">
+                                <Sparkles className="h-64 w-64 text-primary" />
+                            </div>
+                            <CardHeader className="p-0 mb-8 relative z-10 text-left">
+                                <CardTitle className="text-3xl font-black font-headline uppercase leading-tight">Enter the <br/>Light.</CardTitle>
+                                <CardDescription className="text-zinc-500 font-medium mt-2">Find your path to total breakthrough.</CardDescription>
+                            </CardHeader>
+                            <CardFooter className="p-0 relative z-10">
+                                <Button asChild size="lg" className="w-full h-16 rounded-2xl font-black uppercase tracking-widest text-sm shadow-xl shadow-primary/20">
+                                    <Link href="/victory-hub">OPEN VICTORY HUB <ArrowRight className="ml-3 h-5 w-5" /></Link>
+                                </Button>
+                                <p className="text-[9px] text-zinc-600 font-black uppercase tracking-[0.4em] mt-8 text-center w-full">ESTABLISHING FREEDOM</p>
+                            </CardFooter>
+                        </Card>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         {/* Provision Hub Quick Links */}
-        <section className="py-24 bg-background px-4 sm:px-0">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-24 bg-background px-4 sm:px-0 text-left">
+          <div className="max-w-7xl auto px-6">
             <div className="flex items-center gap-3 mb-12 justify-center sm:justify-start">
               <div className="h-12 w-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 shadow-inner">
                   <Store className="h-6 w-6 text-indigo-600" />
@@ -470,7 +597,7 @@ function LandingContent() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {resourceCenters.map((center, i) => (
-                    <Card key={i} className="rounded-[3rem] bg-[#111116] text-white overflow-hidden border-2 border-white/5 shadow-2xl relative group">
+                    <Card key={i} className="rounded-[3rem] bg-[#111116] text-white overflow-hidden border-2 border-white/5 shadow-2xl relative group text-left">
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                         <CardHeader className="p-10 relative z-10 text-left">
                             <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mb-6 border border-white/10", center.bg)}>
@@ -495,7 +622,7 @@ function LandingContent() {
         </section>
 
         {/* Global Miracle Feed Section */}
-        <section className="py-24 relative overflow-hidden bg-muted/30">
+        <section className="py-24 relative overflow-hidden bg-muted/30 text-left">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="space-y-10 text-center lg:text-left">
@@ -534,7 +661,7 @@ function LandingContent() {
                                     <p className="text-sm sm:text-lg italic text-muted-foreground line-clamp-3 leading-relaxed mb-6 font-medium text-left">
                                         "{t.content}"
                                     </p>
-                                    <div className="flex items-center gap-4 text-left text-left">
+                                    <div className="flex items-center gap-4 text-left text-left text-left">
                                         <Avatar className="h-12 w-12 border-2 border-background shadow-md shrink-0 text-left">
                                             <AvatarFallback className="text-[10px] font-bold bg-primary/10 text-primary uppercase text-center flex items-center justify-center h-full w-full"> {t.authorFirstName?.charAt(0)}{t.authorLastName?.charAt(0)}</AvatarFallback>
                                         </Avatar>
@@ -555,7 +682,7 @@ function LandingContent() {
         </section>
 
         {/* Global CTA Section */}
-        <section className="py-32 bg-primary text-primary-foreground relative overflow-hidden">
+        <section className="py-32 bg-primary text-primary-foreground relative overflow-hidden text-left">
           <div className="absolute inset-0 opacity-10 pointer-events-none">
             <div className="absolute inset-0 grid grid-cols-6 gap-8 rotate-12 -translate-y-1/4">
               {[...Array(24)].map((_, i) => <Globe key={i} className="h-32 w-32" />)}
@@ -577,7 +704,7 @@ function LandingContent() {
         </section>
       </main>
 
-      <footer className="bg-muted/10 border-t py-24 relative overflow-hidden">
+      <footer className="bg-muted/10 border-t py-24 relative overflow-hidden text-left">
         <div className="absolute top-0 right-0 p-24 opacity-[0.02] pointer-events-none">
             <ShieldCheck className="h-96 w-96 text-primary" />
         </div>
@@ -640,7 +767,7 @@ function LandingContent() {
                         <Video className="h-10 w-10 text-primary" />
                     </div>
                     <h3 className="text-3xl font-black uppercase text-white tracking-widest text-center">Visionary Archive</h3>
-                    <p className="text-zinc-500 text-base max-w-md mx-auto italic font-medium text-center">
+                    <p className="text-zinc-500 text-base max-w-md mx-auto italic font-medium text-center text-balance">
                         The full cinematic vision of BornAgain Global is currently being rendered in our Kingdom studios. Check back soon for the global premiere.
                     </p>
                     <Button variant="outline" className="text-white border-white/20 rounded-2xl h-12 px-10 font-black uppercase tracking-widest" onClick={() => setIsVideoOpen(false)}>Close Player</Button>
