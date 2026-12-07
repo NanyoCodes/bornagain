@@ -46,7 +46,10 @@ import {
   Package,
   Info,
   HandHeart,
-  Search
+  Search,
+  Lock,
+  Sword,
+  Trophy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
