@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -191,12 +190,12 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
                             <ShieldCheck className="h-4 w-4 text-primary text-left" />
                             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left">Strategic Intervention</span>
                         </div>
-                        <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase truncate leading-tight text-left">{challenge.title}</h1>
+                        <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight text-left break-words text-balance">{challenge.title}</h1>
                     </div>
                 </div>
 
                 <Card className="rounded-[2.5rem] border-none shadow-2xl overflow-hidden bg-card/50 backdrop-blur-md border-t-8 border-t-primary/20 text-left">
-                    <CardHeader className="p-8 sm:p-10 pb-4 text-left">
+                    <CardHeader className="p-8 sm:p-10 pb-4 text-left text-left text-left">
                         <div className="flex justify-between items-start mb-6 text-left">
                             <div className="flex items-center gap-3 text-left">
                                 <Avatar className="h-10 w-10 border shadow-md text-left">
@@ -288,7 +287,7 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
                     </div>
                 </div>
 
-                <div className="space-y-6 text-left">
+                <div className="space-y-6 text-left text-left">
                     {solutionsLoading ? (
                         <div className="flex justify-center py-20 text-left"><Loader2 className="h-10 w-10 animate-spin text-primary opacity-20 text-left" /></div>
                     ) : solutions && solutions.length > 0 ? (
@@ -296,7 +295,7 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
                             <SolutionItem key={sol.id} solution={sol} challengeId={challengeId} />
                         ))
                     ) : (
-                        <div className="text-center py-24 border-2 border-dashed rounded-[3rem] bg-muted/5 flex flex-col items-center text-left">
+                        <div className="text-center py-24 border-2 border-dashed rounded-[3rem] bg-muted/5 flex flex-col items-center text-left text-left">
                             <div className="h-20 w-20 bg-muted/10 rounded-full flex items-center justify-center mb-6 text-left">
                                 <MessageSquare className="h-10 w-10 text-primary opacity-10 text-left" />
                             </div>
@@ -307,7 +306,7 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
                 </div>
             </div>
 
-            <footer className="px-8 pt-12 border-t mt-12 text-center max-w-2xl mx-auto text-left">
+            <footer className="px-8 pt-12 border-t mt-12 text-center max-w-2xl mx-auto text-left text-left">
                 <p className="text-[10px] text-muted-foreground leading-relaxed font-bold uppercase tracking-[0.2em] opacity-40 italic text-balance text-center text-left">
                     "Thy kingdom come, Thy will be done in earth, as it is in heaven." — Matthew 6:10
                 </p>
@@ -315,4 +314,3 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
         </div>
     );
 }
-
