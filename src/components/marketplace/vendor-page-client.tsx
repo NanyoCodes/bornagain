@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -159,10 +158,10 @@ function ProductDetailsDialog({
                 {vendor.vendorType === 'gift' ? <Gift className="h-4 w-4 text-primary" /> : <Utensils className="h-4 w-4 text-primary" />}
                 <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Kingdom Offering</span>
             </div>
-            <div className="text-left p-0">
-                <h3 className="text-2xl font-black font-headline uppercase tracking-tight text-left">{item.name}</h3>
-                <p className="text-sm font-medium mt-1 text-left">Full details and provision logistics.</p>
-            </div>
+            <DrawerHeader className="text-left p-0">
+                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">{item.name}</DrawerTitle>
+                <DrawerDescription className="text-sm font-medium mt-1 text-left">Full details and provision logistics.</DrawerDescription>
+            </DrawerHeader>
         </div>
     );
 
@@ -1017,3 +1016,4 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
         </div>
     );
 }
+
