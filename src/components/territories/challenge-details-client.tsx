@@ -27,7 +27,8 @@ import {
     MapPin,
     Quote,
     X,
-    Target
+    Target,
+    Share2
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -130,6 +131,23 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
     }, [firestore, challengeId]);
     const { data: solutions, loading: solutionsLoading } = useCollection<ChallengeSolution>(solutionsQuery);
 
+    const handleShare = () => {
+        if (!challenge) return;
+        const shareUrl = window.location.href;
+        const text = `Join the discussion and help find solutions for this regional challenge: "${challenge.title}". Together we can mobilize Kingdom impact!`;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: `Kingdom Challenge: ${challenge.title}`,
+                text: text,
+                url: shareUrl,
+            }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(`${text} ${shareUrl}`);
+            toast({ title: 'Link Copied', description: 'Challenge details copied to clipboard.' });
+        }
+    };
+
     const handlePostSolution = () => {
         if (!user || !userProfile || !firestore || !newSolution.trim()) return;
         setIsSubmitting(true);
@@ -208,21 +226,37 @@ export default function ChallengeDetailsClient({ challengeId }: { challengeId: s
                                 </div>
                             </div>
                             
-                            <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild className="text-left">
-                                        <Button asChild variant="outline" size="icon" className="h-10 w-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 shadow-md bg-background text-left">
-                                            <Link href={`/campaigns?source=territory&title=${encodeURIComponent(challenge.title)}&location=${encodeURIComponent(challenge.city || challenge.state)}, ${encodeURIComponent(challenge.country)}&description=${encodeURIComponent(challenge.description)}`} className="text-left">
-                                                <Target className="h-5 w-5 text-left" />
-                                                <span className="sr-only text-left">Check this</span>
-                                            </Link>
-                                        </Button>
-                                    </TooltipTrigger>
-                                    <TooltipContent side="bottom" className="rounded-xl border-primary/20 shadow-xl text-left">
-                                        <p className="text-[10px] font-black uppercase text-left">Check this</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            </TooltipProvider>
+                            <div className="flex items-center gap-2 text-left">
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild className="text-left">
+                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 shadow-md bg-background" onClick={handleShare}>
+                                                <Share2 className="h-5 w-5" />
+                                                <span className="sr-only">Share Challenge</span>
+                                            </Button>
+                                        </TooltipTrigger>
+                                        <TooltipContent side="bottom" className="rounded-xl border-primary/20 shadow-xl">
+                                            <p className="text-[10px] font-black uppercase">Share Challenge</p>
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </TooltipProvider>
+
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild className="text-left">
+                                            <Button asChild variant="outline" size="icon" className="h-10 w-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 shadow-md bg-background text-left">
+                                                <Link href={`/campaigns?source=territory&title=${encodeURIComponent(challenge.title)}&location=${encodeURIComponent(challenge.city || challenge.state)}, ${encodeURIComponent(challenge.country)}&description=${encodeURIComponent(challenge.description)}`} className="text-left">
+                                                    <Target className="h-5 w-5 text-left" />
+                                                    <span className="sr-only text-left">Check this</span>
+                                                </Link>
+                                            </Button>
+                                        </TooltipTrigger>
+                                        <TooltipContent side="bottom" className="rounded-xl border-primary/20 shadow-xl text-left">
+                                            <p className="text-[10px] font-black uppercase text-left">Check this</p>
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </TooltipProvider>
+                            </div>
                         </div>
                         
                         <div className="flex flex-wrap items-center gap-4 mb-6 text-left">
