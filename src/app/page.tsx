@@ -49,7 +49,8 @@ import {
   Search,
   Lock,
   Sword,
-  Trophy
+  Trophy,
+  Star
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -788,7 +789,7 @@ function LandingContent() {
 export default function LandingPage() {
     return (
         <Suspense fallback={
-            <div className="flex min-h-screen items-center justify-center bg-background">
+            <div className="flex min-screen items-center justify-center bg-background">
                 <Loader2 className="h-12 w-12 animate-spin text-primary" />
             </div>
         }>
