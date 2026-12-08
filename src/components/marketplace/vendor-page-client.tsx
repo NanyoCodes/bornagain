@@ -711,7 +711,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             </SelectContent>
                         </Select>
                     </div>
-                    <div className="space-y-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                    <div className="space-y-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">Description</Label>
                         <Textarea name="description" defaultValue={item?.description || ''} placeholder="Provide details about this offering..." className="min-h-[100px] rounded-2xl bg-muted/20 border-none shadow-inner text-base text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left" />
                     </div>
@@ -719,7 +719,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             </ScrollArea>
             <div className="p-8 border-t bg-muted/5 flex flex-col sm:flex-row gap-3 shrink-0 text-left text-left text-left text-left text-left text-left">
                 <Button type="button" variant="outline" onClick={() => { setIsAddMealOpen(false); setItemToEdit(null); setItemPhotoURL(''); }} className="flex-1 rounded-xl h-12 font-bold text-left text-left text-left text-left text-left text-left text-left">Cancel</Button>
-                <Button type="submit" disabled={isSubmittingMeal || isUpdatingItem} className="flex-1 rounded-xl h-12 font-black shadow-lg uppercase tracking-widest text-center text-left text-left text-left text-left text-left text-left text-left text-left">
+                <Button type="submit" disabled={isSubmittingMeal || isUpdatingItem} className="flex-1 rounded-xl h-12 font-black shadow-lg uppercase tracking-widest text-center text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                     {(isSubmittingMeal || isUpdatingItem) && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left text-left text-left text-left text-left text-left text-left text-left text-left" />}
                     {isEdit ? 'SAVE CHANGES' : 'ADD TO CATALOG'}
                 </Button>
@@ -749,7 +749,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 {isOwner && (
                                     <div className="flex items-center gap-2 mt-2 text-left text-left text-left text-left text-left text-left text-left">
                                         <Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background text-left text-left text-left text-left text-left text-left text-left text-left">
-                                            <Edit className="h-4 w-4 text-left text-left text-left text-left text-left text-left text-left text-left" />
+                                            <Edit className="h-4 w-4 text-left text-left text-left text-left text-left text-left text-left text-left text-left" />
                                             <span className="sr-only text-left text-left text-left text-left text-left text-left text-left text-left text-left">Manage Store</span>
                                         </Button>
                                         <Button variant="outline" size="icon" onClick={() => setIsDeleteVendorAlertOpen(true)} className="h-8 w-8 rounded-full border-destructive/20 text-destructive hover:bg-destructive/5 shadow-md bg-background text-left text-left text-left text-left text-left text-left text-left text-left">
@@ -783,7 +783,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 text-left text-left text-left text-left text-left text-left text-left">
                                 <Info className="h-6 w-6 text-primary text-left text-left text-left text-left text-left text-left text-left" />
                             </div>
-                            <div className="min-w-0 text-left text-left text-left text-left text-left text-left text-left">
+                            <div className="min-w-0 flex-1 text-left text-left text-left text-left text-left text-left text-left">
                                 <h3 className="font-black text-lg uppercase tracking-tight leading-tight mb-1 text-left text-left text-left text-left text-left text-left">Covenant Service</h3>
                                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium text-balance text-left text-left text-left text-left text-left text-left text-left">
                                     All transactions are coordinated directly between the sender and provider. By proceeding, you agree to settle payments using the provider's verified credentials.
@@ -903,8 +903,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                         <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left text-left">
                             <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left text-left text-left text-left">
                                 <DialogHeader className="p-0 text-left text-left text-left text-left text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                                        <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                                        <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left text-left" />
                                         <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
                                     </div>
                                     <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left"> {addLabel}</DialogTitle>
