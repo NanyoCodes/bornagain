@@ -295,10 +295,10 @@ function LandingContent() {
               <Badge className="bg-primary text-primary-foreground mb-6 px-6 py-2 rounded-full font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl text-center">
                 ARE YOU BORN AGAIN?
               </Badge>
-              <h1 className="text-5xl sm:text-7xl md:text-9xl font-black font-headline text-white leading-[0.9] tracking-tighter text-balance text-center">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black font-headline text-white leading-[1] tracking-tighter text-balance text-center">
                 Witness the <br/><span className="text-primary">Greatness of God.</span>
               </h1>
-              <p className="mt-8 text-sm sm:text-xl text-white/60 font-medium max-w-2xl mx-auto italic leading-relaxed text-pretty text-center text-left">
+              <p className="mt-8 text-sm sm:text-lg text-white/60 font-medium max-w-2xl mx-auto italic leading-relaxed text-pretty text-center">
                 The global sanctuary to share testimonies, win souls, and coordinate the Kingdom workforce.
               </p>
 
@@ -501,8 +501,8 @@ function LandingContent() {
                                         <span className={cn("text-[10px] font-black uppercase tracking-widest text-left", event.year === "21st Century" ? "text-primary" : "text-zinc-500")}> {event.year} </span>
                                         <div className="h-px w-8 bg-white/10" />
                                     </div>
-                                    <h3 className="text-xl font-black uppercase tracking-tight text-left"> {event.title}</h3>
-                                    <p className="text-zinc-400 text-sm leading-relaxed font-medium text-balance text-left"> {event.description}</p>
+                                    <h3 className="text-xl font-black uppercase tracking-tight text-center sm:text-left"> {event.title}</h3>
+                                    <p className="text-zinc-400 text-sm leading-relaxed font-medium text-balance text-center sm:text-left"> {event.description}</p>
                                 </div>
                             </motion.div>
                         ))}
