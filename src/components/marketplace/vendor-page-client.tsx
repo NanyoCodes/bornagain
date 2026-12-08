@@ -246,7 +246,7 @@ function ProductDetailsDialog({
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
-                <div className="flex items-center justify-center gap-2 opacity-40 py-2 text-left text-left text-left">
+                <div className="flex items-center justify-center gap-2 opacity-40 py-2 text-left text-left text-left text-left">
                     <Scale className="h-3 w-3 text-left text-left text-left text-left" />
                     <span className="text-[8px] font-black uppercase tracking-widest text-left text-left text-left text-left">Business Integrity Verified</span>
                 </div>
@@ -741,7 +741,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 <AvatarFallback className="font-black bg-primary/10 text-primary uppercase text-left text-left text-left text-left text-left text-left"> {vendor.businessName?.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="min-w-0 flex-1 text-left text-left text-left text-left text-left text-left text-left text-left">
-                                <div className="flex items-center gap-2 mb-1 text-left text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center gap-2 mb-1 text-left text-left text-left text-left text-left text-left text-left text-left">
                                     {isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" /> : <Utensils className="h-3.5 w-3.5 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />}
                                     <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left text-left text-left text-left text-left text-left">{centerLabel}</span>
                                 </div>
@@ -831,7 +831,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                             <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0 text-destructive hover:bg-destructive/10 text-left text-left text-left text-left text-left text-left text-left" onClick={() => setItemToDelete(meal)}><Trash2 className="mr-2 h-4 w-4 text-left text-left text-left text-left text-left text-left text-left" /></Button>
                                         </div>
                                     )}
-                                    <div className="flex-1 min-w-0 text-left text-left text-left text-left text-left text-left text-left">
+                                    <div className="flex-1 min-w-0 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                                         {cartItem ? (
                                             <div className="flex items-center gap-1 bg-muted/30 rounded-xl p-1 border text-left text-left text-left text-left text-left text-left text-left">
                                                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-left text-left text-left text-left text-left text-left text-left" onClick={() => updateQuantity(meal.id, cartItem.quantity, -1)}><Minus className="h-3.5 w-3.5 text-left text-left text-left text-left text-left text-left text-left" /></Button>
@@ -857,8 +857,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                               <Store className="h-5 w-5 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
                               <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left text-left text-left text-left text-left text-left text-left">Storefront Management</span>
                           </div>
-                          <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left">Manage Store Details</DialogTitle>
-                          <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left">Update your branding and coordination info.</DialogDescription>
+                          <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left">Manage Store Details</DrawerTitle>
+                          <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left">Update your branding and coordination info.</DrawerDescription>
                         </div>
                         <ScrollArea className="flex-grow text-left text-left text-left text-left text-left text-left text-left text-left">
                             {vendorEditForm}
@@ -872,11 +872,11 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <Drawer open={isAddMealOpen} onOpenChange={setIsAddMealOpen}>
                         <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto text-left text-left text-left text-left">
                             <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left text-left">
-                                <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                                     <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
                                     <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-primary text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
                                 </div>
-                                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left"> {addLabel}</DrawerTitle>
+                                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left text-left"> {addLabel}</DrawerTitle>
                                 <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left">Add a new item to your Kingdom catalog.</DrawerDescription>
                             </div>
                             <div className="flex-grow min-h-0 overflow-hidden text-left text-left text-left text-left text-left">{itemForm()}</div>
@@ -886,11 +886,11 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <Drawer open={!!itemToEdit} onOpenChange={(open) => !open && setItemToEdit(null)}>
                         <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto text-left text-left text-left text-left">
                             <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left text-left">
-                                <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left">
+                                <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                                     <Edit className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
                                 </div>
-                                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left"> {itemLabel} Details</DrawerTitle>
+                                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"> {itemLabel} Details</DrawerTitle>
                                 <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left">Update item details and pricing.</DrawerDescription>
                             </div>
                             <div className="flex-grow min-h-0 overflow-hidden text-left text-left text-left text-left text-left">{itemForm(itemToEdit, true)}</div>
@@ -900,10 +900,10 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             ) : (
                 <React.Fragment>
                     <Dialog open={isAddMealOpen} onOpenChange={setIsAddMealOpen}>
-                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left">
-                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left text-left text-left">
-                                <DialogHeader className="p-0 text-left text-left text-left text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left">
+                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left text-left">
+                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left text-left text-left text-left">
+                                <DialogHeader className="p-0 text-left text-left text-left text-left text-left">
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                                         <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
                                         <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
                                     </div>
@@ -916,14 +916,14 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     </Dialog>
 
                     <Dialog open={!!itemToEdit} onOpenChange={(open) => !open && setItemToEdit(null)}>
-                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left">
-                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left text-left text-left">
-                                <DialogHeader className="p-0 text-left text-left text-left text-left text-left">
-                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left">
+                        <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left text-left text-left">
+                            <div className="p-8 border-b bg-muted/10 shrink-0 text-left text-left text-left text-left text-left text-left">
+                                <DialogHeader className="p-0 text-left text-left text-left text-left text-left text-left">
+                                    <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                                         <Edit className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
                                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
                                     </div>
-                                    <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left text-left"> {itemLabel} Details</DialogTitle>
+                                    <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left"> {itemLabel} Details</DialogTitle>
                                     <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left">Update item details and pricing.</DialogDescription>
                                 </DialogHeader>
                             </div>
@@ -944,8 +944,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             />
 
             <AlertDialog open={!!itemToDelete} onOpenChange={(open) => !open && setItemToDelete(null)}>
-                <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left text-left text-left">
-                    <AlertDialogHeader className="text-left text-left text-left text-left">
+                <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left text-left text-left text-left">
+                    <AlertDialogHeader className="text-left text-left text-left text-left text-left text-left">
                         <AlertDialogTitle className="font-black font-headline uppercase tracking-tight text-xl text-left text-left text-left text-left">Remove Offering?</AlertDialogTitle>
                         <AlertDialogDescription className="text-sm font-medium text-left text-left text-left text-left">Delete "{itemToDelete?.name}" from your catalog?</AlertDialogDescription>
                     </AlertDialogHeader>
@@ -961,8 +961,8 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
 
             {isOwner && (
                 <AlertDialog open={isDeleteVendorAlertOpen} onOpenChange={setIsDeleteVendorAlertOpen}>
-                    <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left text-left text-left">
-                        <AlertDialogHeader className="text-left text-left text-left text-left">
+                    <AlertDialogContent className="rounded-[2rem] p-8 border-none shadow-2xl text-left text-left text-left text-left text-left text-left">
+                        <AlertDialogHeader className="text-left text-left text-left text-left text-left text-left text-left">
                             <AlertDialogTitle className="font-black font-headline uppercase tracking-tight text-xl text-left text-left text-left text-left">Remove Storefront?</AlertDialogTitle>
                             <AlertDialogDescription className="text-sm font-medium leading-relaxed text-left text-left text-left text-left">
                                 Are you sure you want to permanently delete your storefront and its entire catalog? This action cannot be undone.
@@ -980,27 +980,27 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
             )}
 
             {cartCountTotal > 0 && (
-                <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-6 animate-in slide-in-from-bottom-10 duration-500 text-left text-left text-left text-left">
-                    <Link href="/marketplace/checkout" className="block group text-left text-left text-left text-left">
-                        <div className="relative overflow-hidden rounded-full bg-[#1c1c21] border-4 border-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] flex items-center h-16 p-1 transition-all group-hover:scale-[1.02] group-active:scale-95 group-hover:border-primary/20 text-left text-left text-left text-left">
-                            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-left text-left text-left text-left" />
+                <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-full max-w-sm px-6 animate-in slide-in-from-bottom-10 duration-500 text-left text-left text-left text-left text-left">
+                    <Link href="/marketplace/checkout" className="block group text-left text-left text-left text-left text-left">
+                        <div className="relative overflow-hidden rounded-full bg-[#1c1c21] border-4 border-white/5 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] flex items-center h-16 p-1 transition-all group-hover:scale-[1.02] group-active:scale-95 group-hover:border-primary/20 text-left text-left text-left text-left text-left">
+                            <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-left text-left text-left text-left text-left" />
                             
-                            <div className="flex-1 flex items-center gap-4 pl-5 pr-2 relative z-10 text-left text-left text-left text-left">
-                                <div className="relative text-left text-left text-left text-left">
-                                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg border border-white/10 text-left text-left text-left text-left">
-                                        <ShoppingBag className="h-5 w-5 text-white/80 text-left text-left text-left text-left" />
+                            <div className="flex-1 flex items-center gap-4 pl-5 pr-2 relative z-10 text-left text-left text-left text-left text-left">
+                                <div className="relative text-left text-left text-left text-left text-left text-left">
+                                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg border border-white/10 text-left text-left text-left text-left text-left">
+                                        <ShoppingBag className="h-5 w-5 text-white/80 text-left text-left text-left text-left text-left text-left" />
                                     </div>
-                                    <div className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-primary flex items-center justify-center border-2 border-[#1c1c21] shadow-xl animate-in zoom-in text-center text-left text-left text-left text-left">
-                                        <span className="text-[10px] font-black text-white text-center text-left text-left text-left text-left text-left"> {cartCountTotal}</span>
+                                    <div className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-primary flex items-center justify-center border-2 border-[#1c1c21] shadow-xl animate-in zoom-in text-center text-left text-left text-left text-left text-left text-left">
+                                        <span className="text-[10px] font-black text-white text-center text-left text-left text-left text-left text-left text-left"> {cartCountTotal}</span>
                                     </div>
                                 </div>
-                                <div className="flex flex-col leading-none min-w-0 text-left text-left text-left text-left">
-                                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.2em] text-left text-left text-left text-left text-left">In Package</span>
+                                <div className="flex flex-col leading-none min-w-0 text-left text-left text-left text-left text-left text-left">
+                                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.2em] text-left text-left text-left text-left text-left text-left">In Package</span>
                                 </div>
                             </div>
 
-                            <div className="h-12 w-12 rounded-full bg-primary text-white flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.3)] group-hover:shadow-[0_0_20px_rgba(249,116,22,0.4)] transition-all relative z-10 shrink-0 mr-1 text-left text-left text-left text-left">
-                                <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1 text-left text-left text-left text-left text-left" />
+                            <div className="h-12 w-12 rounded-full bg-primary text-white flex items-center justify-center shadow-[inset_0_2px_4px_rgba(255,255,255,0.3)] group-hover:shadow-[0_0_20px_rgba(249,116,22,0.4)] transition-all relative z-10 shrink-0 mr-1 text-left text-left text-left text-left text-left text-left">
+                                <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1 text-left text-left text-left text-left text-left text-left" />
                             </div>
                         </div>
                     </Link>
@@ -1009,4 +1009,3 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
         </div>
     );
 }
-
