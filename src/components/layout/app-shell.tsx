@@ -1,6 +1,7 @@
 'use client';
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState, useRef, useCallback, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -311,7 +312,16 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
           {logo && (
             <Avatar className="h-11 w-11 md:h-14 md:w-14 shadow-sm transition-transform hover:scale-105 active:scale-95 border border-transparent">
               <AvatarImage src={logo.imageUrl} alt={logo.description} className="object-cover" />
-              <AvatarFallback className="font-black font-serif">B</AvatarFallback>
+              <AvatarFallback className="font-black font-serif flex items-center justify-center p-1">
+                <Image 
+                  src={logo.imageUrl} 
+                  alt="BornAgain" 
+                  width={40} 
+                  height={40} 
+                  className="object-contain" 
+                  priority
+                />
+              </AvatarFallback>
             </Avatar>
           )}
         </Link>
