@@ -919,7 +919,7 @@ function LandingContent() {
                 </div>
                 
                 <div className="flex justify-center lg:justify-start text-left">
-                    <Button asChild size="lg" variant="outline" className="w-full sm:w-auto h-14 rounded-full font-black border-primary/20 text-primary hover:bg-primary/5 px-12 uppercase tracking-widest shadow-xl text-left">
+                    <Button asChild size="lg" variant="outline" className="w-full sm:auto h-14 rounded-full font-black border-primary/20 text-primary hover:bg-primary/5 px-12 uppercase tracking-widest shadow-xl text-left">
                         <Link href="/testimonies" className="text-left">VIEW GLOBAL FEED</Link>
                     </Button>
                 </div>
