@@ -502,20 +502,24 @@ function SoulProfileContent({
   const { toast } = useToast();
   const router = useRouter();
 
-  const [isCommChannelDialogOpen, setIsCommChannelDialogOpen] = React.useState(false);
-  const [isHelpNeedDialogOpen, setIsHelpNeedDialogOpen] = React.useState(false);
-  const [isShareTargetDialogOpen, setIsShareTargetDialogOpen] = React.useState(false);
-  const [isPartnerSelectionDialogOpen, setIsPartnerSelectionDialogOpen] = React.useState(false);
-  const [isPrayerCustomizationOpen, setIsPrayerCustomizationOpen] = React.useState(false);
-  const [isStudyWordOpen, setIsStudyWordOpen] = React.useState(false);
-  const [customMessageText, setCustomMessageText] = React.useState('');
-  const [clickedActionId, setClickedActionId] = React.useState<string | null>(null);
-  const [isActionSubmitting, setIsActionSubmitting] = React.useState(false);
+  const [isCommChannelDialogOpen, setIsCommChannelDialogOpen] = useState(false);
+  const [isHelpNeedDialogOpen, setIsHelpNeedDialogOpen] = useState(false);
+  const [isShareTargetDialogOpen, setIsShareTargetDialogOpen] = useState(false);
+  const [isPartnerSelectionDialogOpen, setIsPartnerSelectionDialogOpen] = useState(false);
+  const [isPrayerDialogOpen, setIsPrayerDialogOpen] = useState(false);
+  const [isStudyWordOpen, setIsStudyWordOpen] = useState(false);
+  const [customMessageText, setCustomMessageText] = useState('');
+  const [clickedActionId, setClickedActionId] = useState<string | null>(null);
+  const [isActionSubmitting, setIsActionSubmitting] = useState(false);
 
-  const address = getSoulAddress(soul);
+  const address = useMemo(() => {
+    if (!soul.locationWon) return '';
+    return [soul.locationWon.street, soul.locationWon.city, soul.locationWon.state, soul.locationWon.country].filter(Boolean).join(', ');
+  }, [soul.locationWon]);
+  
   const needs = soul.needsAssessment;
-
-  const sortedHistory = React.useMemo(() => {
+  
+  const sortedHistory = useMemo(() => {
     if (!soul.followUpLog || soul.followUpLog.length === 0) return [];
     return [...soul.followUpLog].sort((a, b) => {
       const dateB = safeToDate(b.date)?.getTime() ?? 0;
@@ -524,599 +528,307 @@ function SoulProfileContent({
     });
   }, [soul.followUpLog]);
 
-  const resolveTemplateText = React.useCallback((template: string, targetSoul: Soul) => {
-      const gender = targetSoul.gender?.toLowerCase() || 'other';
-      const pronouns = {
-          subject: gender === 'female' ? 'she' : 'he',
-          object: gender === 'female' ? 'her' : 'him',
-          possessive: gender === 'female' ? 'her' : 'his'
-      };
-      
-      return template
-          .replace(/{name}/g, targetSoul.firstName)
-          .replace(/{subject}/g, pronouns.subject)
-          .replace(/{object}/g, pronouns.object)
-          .replace(/{possessive}/g, pronouns.possessive);
-  }, []);
-
-  const finalizeLog = async (actionId: string, noteAddendum: string = '') => {
-    if (!user || !firestore || !soul) return;
+  const finalizeLog = async (s: Soul, aId: string, noteAddendum: string = '') => {
+    if (!user || !firestore || !s) return;
     setIsActionSubmitting(true);
-
-    const action = actionItems.find(a => a.id === actionId);
+    const action = actionItems.find(a => a.id === aId);
     const batch = writeBatch(firestore);
-    const soulRef = doc(firestore, `users/${soul.userId}/souls`, soul.id);
-    const globalSoulRef = doc(firestore, 'souls', soul.id);
-
+    const soulRef = doc(firestore, `users/${s.userId}/souls`, s.id);
+    const globalSoulRef = doc(firestore, 'souls', s.id);
     const memberName = `${currentUserProfile?.firstName || ''} ${currentUserProfile?.lastName || ''}`.trim() || user.displayName || 'Member';
-    const logEntry = {
-        date: new Date(), 
-        note: `Logged via Identity Hub: ${action?.label}${noteAddendum ? ` - ${noteAddendum}` : ''}`,
-        actions: [actionId],
-        memberId: user.uid,
-        memberName: memberName,
-    };
-
-    batch.update(soulRef, {
-        followUpLog: arrayUnion(logEntry),
-        lastUpdatedAt: serverTimestamp(),
-    });
-    batch.update(globalSoulRef, {
-        followUpLog: arrayUnion(logEntry),
-        lastUpdatedAt: serverTimestamp(),
-    });
-
-    try {
-        await batch.commit();
-        toast({ title: 'Kingdom Impact Logged' });
-    } catch (err) {
-        errorEmitter.emit('permission-error', new FirestorePermissionError({ path: soulRef.path, operation: 'update' }, user));
-    } finally {
-        setIsActionSubmitting(false);
-        setClickedActionId(null);
-    }
+    const logEntry = { date: new Date(), note: `Logged via Identity Hub: ${action?.label}${noteAddendum ? ` - ${noteAddendum}` : ''}`, actions: [aId], memberId: user.uid, memberName: memberName };
+    batch.update(soulRef, { followUpLog: arrayUnion(logEntry), lastUpdatedAt: serverTimestamp() });
+    batch.update(globalSoulRef, { followUpLog: arrayUnion(logEntry), lastUpdatedAt: serverTimestamp() });
+    try { await batch.commit(); toast({ title: 'Kingdom Impact Logged' }); } catch (err) { errorEmitter.emit('permission-error', new FirestorePermissionError({ path: soulRef.path, operation: 'update' }, user)); }
+    finally { setIsActionSubmitting(false); setClickedActionId(null); }
   };
 
   const handleActionClick = async (actionId: string) => {
     if (!soul) return;
     setClickedActionId(actionId);
-
-    if (actionId === 'phone_call' || actionId === 'text_message' || actionId === 'prayed_together') {
-        if (!soul.phone) {
-            toast({ variant: 'destructive', title: 'Phone Missing', description: `Please save a number for ${soul.firstName} first.` });
-            return;
-        }
-    }
-
-    switch (actionId) {
-        case 'prayed_together':
-            setCustomMessageText(resolveTemplateText(prayerTemplates[0].text, soul));
-            setIsPrayerCustomizationOpen(true);
-            return;
-        case 'studied_bible':
-            setIsStudyWordOpen(true);
-            return;
-        case 'text_message':
-            setIsCommChannelDialogOpen(true);
-            return;
-        case 'introduced_friend':
-            setIsShareTargetDialogOpen(true);
-            return;
-        case 'phone_call':
-            await finalizeLog(actionId, 'Dialer initiated');
-            window.location.href = `tel:${soul.phone}`;
-            return;
-        case 'visited_home':
-            if (address) {
-                await finalizeLog(actionId, `Navigated to venue: ${address}`);
-                window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
-            } else {
-                toast({ variant: 'destructive', title: 'Location Undefined' });
-            }
-            return;
-        case 'helped_with_need':
-            setIsHelpNeedDialogOpen(true);
-            return;
-        case 'invited_to_event':
-            await finalizeLog(actionId, 'Redirected to Events Hub');
-            router.push('/dashboard/events');
-            return;
-        case 'shared_meal':
-        case 'gave_gift':
-            const provisionKey = `testify_pending_provisions_${user?.uid}`;
-            const stored = localStorage.getItem(provisionKey);
-            let current = stored ? JSON.parse(stored) : [];
-            if (!Array.isArray(current)) current = [];
-            if (!current.some((p: any) => p.soulId === soul.id && p.actionId === actionId)) {
-                current.push({ soulId: soul.id, soulName: `${soul.firstName} ${soul.lastName}`, actionId: actionId, timestamp: Date.now() });
-                localStorage.setItem(provisionKey, JSON.stringify(current));
-                window.dispatchEvent(new Event('testify_pending_action_update'));
-            }
-            const mPath = actionId === 'shared_meal' ? '/dashboard/marketplace' : '/dashboard/marketplace/gifts';
-            router.push(`${mPath}?soulId=${soul.id}&soulName=${encodeURIComponent(soul.firstName)}&actionId=${actionId}`);
-            return;
-        default:
-            await finalizeLog(actionId);
-    }
+    if (['phone_call', 'text_message', 'prayed_together'].includes(actionId) && !soul.phone) { toast({ variant: 'destructive', title: 'Phone Missing', description: `Please save a number for ${soul.firstName} first.` }); return; }
+    if (actionId === 'prayed_together') { setCustomMessageText(resolveTemplate(prayerTemplates[0].text, soul)); setIsPrayerDialogOpen(true); }
+    else if (actionId === 'studied_bible') { setIsStudyWordOpen(true); }
+    else if (actionId === 'text_message') { setIsCommChannelDialogOpen(true); }
+    else if (actionId === 'introduced_friend') { setIsShareTargetDialogOpen(true); }
+    else if (actionId === 'phone_call') { finalizeLog(soul, actionId, 'Dialer initiated'); window.location.href = `tel:${soul.phone}`; }
+    else if (actionId === 'shared_meal' || actionId === 'gave_gift') { const mPath = actionId === 'shared_meal' ? '/marketplace' : '/marketplace/gifts'; router.push(`${mPath}?soulId=${soul.id}&soulName=${encodeURIComponent(soul.firstName)}&actionId=${actionId}`); }
+    else if (actionId === 'matchmaking') { router.push(`/matchmaking?soulId=${soul.id}`); }
+    else if (actionId === 'invited_to_event') { finalizeLog(soul, actionId, 'Redirected to Events Hub'); router.push('/events'); }
+    else if (actionId === 'helped_with_need') { setIsHelpNeedDialogOpen(true); }
+    else { await finalizeLog(soul, actionId); }
   };
 
   const handleCommChoice = (channel: 'whatsapp' | 'sms') => {
       if (!soul?.phone || !clickedActionId) return;
       const cleanPhone = soul.phone.replace(/\+/g, '').replace(/\D/g, '');
-      const message = customMessageText || `Hi ${soul.firstName}, I'm thinking of you today and praying for you. God bless you!`;
-      const messageText = encodeURIComponent(message);
-      
-      if (channel === 'whatsapp') {
-          window.open(`https://wa.me/${cleanPhone}?text=${messageText}`, '_blank');
-      } else {
-          window.location.href = `sms:${soul.phone}?body=${messageText}`;
-      }
-      
-      finalizeLog(clickedActionId, `Sent via ${channel.toUpperCase()}: ${message.substring(0, 30)}...`);
+      const message = customMessageText || `Hi ${soul.firstName}, thinking of you! Shared via BornAgain.`;
+      if (channel === 'whatsapp') window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`, '_blank');
+      else window.location.href = `sms:${soul.phone}?body=${encodeURIComponent(message)}`;
+      finalizeLog(soul, clickedActionId, `Sent via ${channel.toUpperCase()}`);
       setIsCommChannelDialogOpen(false);
       setCustomMessageText('');
-  };
-
-  const handleShareToWhatsApp = () => {
-    if (!soul) return;
-    const wonAt = safeToDate(soul.wonAt);
-    const details = `Introduction to ${soul.firstName}, a new soul won for the Kingdom! 🎊\n\nStatus: ${soul.status}\nWon on: ${wonAt ? format(wonAt, 'PPP') : 'Recently'}\n\nSupport their growth on Testify: ${window.location.origin}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(details)}`, '_blank');
-    finalizeLog('introduced_friend', 'Shared via WhatsApp External');
-    setIsShareTargetDialogOpen(false);
   };
 
   const handleShareToPartner = async (partner: UserProfile['accountabilityPartners'][0]) => {
       if (!user || !firestore || !soul || !currentUserProfile) return;
       const wonAt = safeToDate(soul.wonAt);
-      const text = `SHARING SOUL DATA: ${soul.firstName} ${soul.lastName}\nStatus: ${soul.status}\nWon on: ${wonAt ? format(wonAt, 'PPP') : 'Recently'}\n\nLet's coordinate follow-up on Testify.`;
+      const text = `SHARING SOUL DATA via BornAgain:\nName: ${soul.firstName} ${soul.lastName}\nStatus: ${soul.status}\nWon on: ${wonAt ? format(wonAt, 'PPP') : 'Recently'}\n\nLet's coordinate follow-up on BornAgain.`;
       try {
           const participantIds = [user.uid, partner.userId].sort();
           const chatsRef = collection(firestore, 'chats');
           const q = query(chatsRef, where('participantIds', '==', participantIds), where('isGroupChat', '==', false));
           const snap = await getDocs(q);
           let chatId: string;
-          if (!snap.empty) {
-              chatId = snap.docs[0].id;
-          } else {
+          if (!snap.empty) chatId = snap.docs[0].id;
+          else {
               const otherDoc = await getDoc(doc(firestore, 'users', partner.userId));
               const otherProfile = otherDoc.data() as UserProfile;
-              const newChat = {
-                  participantIds,
-                  participantInfo: {
-                      [user.uid]: { firstName: currentUserProfile.firstName, lastName: currentUserProfile.lastName, photoURL: currentUserProfile.photoURL || '' },
-                      [partner.userId]: { firstName: partner.firstName, lastName: partner.lastName, photoURL: partner.photoURL || '' }
-                  },
-                  lastUpdatedAt: serverTimestamp(),
-                  isGroupChat: false,
-                  hasMessages: true
-              };
+              const newChat = { participantIds, participantInfo: { [user.uid]: { firstName: currentUserProfile.firstName, lastName: currentUserProfile.lastName, photoURL: currentUserProfile.photoURL || '' }, [partner.userId]: { firstName: partner.firstName, lastName: partner.lastName, photoURL: partner.photoURL || '' } }, lastUpdatedAt: serverTimestamp(), isGroupChat: false, hasMessages: true };
               const ref = await addDoc(chatsRef, newChat);
               chatId = ref.id;
           }
-          await addDoc(collection(firestore, 'chats', chatId, 'messages'), { senderId: user.uid, text, createdAt: serverTimestamp() });
-          await updateDoc(doc(firestore, 'chats', chatId), { lastUpdatedAt: serverTimestamp(), hasMessages: true });
-          toast({ title: 'Shared with Partner!' });
-          finalizeLog('introduced_friend', `Shared with partner: ${partner.firstName}`);
-          setIsPartnerSelectionDialogOpen(false);
-          setIsShareTargetDialogOpen(false);
-          router.push(`/dashboard/chats/${chatId}`);
-      } catch (e) {
-          toast({ variant: 'destructive', title: 'Share Failed' });
-      }
+          if (chatId) {
+            await addDoc(collection(firestore, 'chats', chatId, 'messages'), { senderId: user.uid, text, createdAt: serverTimestamp() });
+            await updateDoc(doc(firestore, 'chats', chatId), { lastUpdatedAt: serverTimestamp(), hasMessages: true });
+            toast({ title: 'Shared with Partner!' });
+            finalizeLog(soul, 'introduced_friend', `Shared with partner: ${partner.firstName}`);
+            setIsPartnerSelectionDialogOpen(false);
+            setIsShareTargetDialogOpen(false);
+            router.push(`/dashboard/chats/${chatId}`);
+          }
+      } catch (e) { toast({ variant: 'destructive', title: 'Share Failed' }); }
   };
 
-  const handlePrayerCustomizationConfirm = (text: string) => {
-      setCustomMessageText(text);
-      setIsPrayerCustomizationOpen(false);
-      requestAnimationFrame(() => {
-          setIsCommChannelDialogOpen(true);
-      });
-  };
+  const handleHelpNeedConfirm = (note: string) => { if (!soul) return; finalizeLog(soul, 'helped_with_need', `Action: ${note}`); setIsHelpNeedDialogOpen(false); setCustomMessageText(''); }
 
-  const uniquePartners = React.useMemo(() => {
-    const partners = currentUserProfile?.accountabilityPartners || [];
-    const uniqueMap = new Map();
-    partners.forEach(p => {
-        if (p.userId && !uniqueMap.has(p.userId)) uniqueMap.set(p.userId, p);
-    });
-    return Array.from(uniqueMap.values());
+  const uniquePartners = React.useMemo(() => { 
+    const partners = currentUserProfile?.accountabilityPartners || []; 
+    const uniqueMap = new Map(); 
+    partners.forEach(p => { 
+      if (p.userId && !uniqueMap.has(p.userId)) uniqueMap.set(p.userId, p); 
+    }); 
+    return Array.from(uniqueMap.values()); 
   }, [currentUserProfile?.accountabilityPartners]);
 
   return (
-    <div className="space-y-6 text-left">
-      <Card className="rounded-none sm:rounded-[2rem] overflow-hidden border-none shadow-2xl bg-card/50 backdrop-blur-sm border-t-8 border-t-primary/20 text-left">
-        <CardHeader className="p-8 pb-4 text-center text-left">
-            <div className="relative inline-block mx-auto mb-4 text-left">
-                <Dialog>
-                    <DialogTrigger asChild disabled={!soul.photoURL}>
-                        <Avatar className={cn("h-48 w-48 border-4 border-background shadow-xl ring-2 ring-primary/10 transition-all active:scale-95 text-left", soul.photoURL && "cursor-pointer hover:scale-105")}>
-                            <AvatarImage src={soul.photoURL || undefined} className="object-cover text-left" />
-                            <AvatarFallback className="text-3xl font-black bg-primary/10 text-primary text-left">{soul.firstName?.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                    </DialogTrigger>
-                    {soul.photoURL && (
-                        <DialogContent className="p-0 bg-black/95 border-0 sm:max-w-[95vw] h-dvh rounded-none flex items-center justify-center text-center">
-                            <DialogHeader className="sr-only text-left"><DialogTitle className="text-left">Soul Photo</DialogTitle></DialogHeader>
-                            <div className="relative h-full w-full flex items-center justify-center p-4 text-center">
-                                <div className="relative h-full w-full max-h-[85vh] max-w-[90vw] sm:max-w-[80vw] flex items-center justify-center text-center">
-                                    <Image src={soul.photoURL} alt={soul.firstName} fill className="object-contain shadow-2xl ring-4 ring-white/10" unoptimized />
-                                </div>
-                            </div>
-                        </DialogContent>
-                    )}
-                </Dialog>
-                {address && (
-                    <Button 
-                        size="icon" 
-                        className="absolute -bottom-1 -right-1 h-10 w-10 rounded-full shadow-lg border-2 border-background text-left"
-                        onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank')}
-                        title="View Map"
-                    >
-                        <MapPin className="h-5 w-5 text-left" />
-                    </Button>
-                )}
-            </div>
-            <div className="flex flex-col items-center gap-2 text-left">
-                <CardTitle className="text-lg sm:text-xl font-black uppercase tracking-tight text-center sm:text-left truncate w-full text-left">
-                  {soul.firstName} {soul.lastName}
-                </CardTitle>
-                <div className="flex gap-2 justify-center text-left items-center">
-                    <Badge className={cn("h-5 px-2 text-[9px] uppercase font-black tracking-widest justify-center text-left", getStatusClasses(soul.status))} variant="outline">
-                        {soul.status}
-                    </Badge>
-                    <MutualConnectBadge soul={soul} />
+    <React.Fragment>
+        <Card className="rounded-none sm:rounded-[2rem] overflow-hidden border-none shadow-2xl bg-card/50 backdrop-blur-sm border-t-8 border-t-primary/20 text-left">
+            <CardHeader className="p-8 pb-4 text-center">
+                <div className="relative inline-block mx-auto mb-4">
+                    <Dialog><DialogTrigger asChild disabled={!soul.photoURL}><div className={cn("h-48 w-48 border-4 border-background shadow-xl ring-2 ring-primary/10 transition-all active:scale-105", soul.photoURL && "cursor-pointer hover:scale-105")}><Avatar className="h-full w-full border shadow-sm"><AvatarImage src={soul.photoURL || undefined} className="object-cover" /><AvatarFallback className="font-black bg-primary/10 text-primary text-center flex items-center justify-center h-full w-full text-3xl"> {soul.firstName?.charAt(0)}</AvatarFallback></Avatar></div></DialogTrigger>{soul.photoURL && (<DialogContent className="p-0 bg-black/95 border-0 sm:max-w-[95vw] h-dvh rounded-none flex items-center justify-center text-center"><div className="sr-only"><DialogHeader><DialogTitle>Profile Photo</DialogTitle><DialogDescription>Previewing profile photo.</DialogDescription></DialogHeader></div><div className="relative h-full w-full flex items-center justify-center p-4 text-center"><div className="relative h-full w-full max-h-[85vh] max-w-[90vw] sm:max-w-[80vw] flex items-center justify-center text-center"><Image src={soul.photoURL} alt={soul.firstName} fill className="object-contain shadow-2xl ring-4 ring-white/10" unoptimized /></div></div></DialogContent>)}</Dialog>
                 </div>
-            </div>
-        </CardHeader>
-        <CardContent className="p-8 pt-0 space-y-6 text-left">
-            <Separator className="opacity-50 text-left" />
-            
-            <div className="space-y-4 text-left">
-                <div className="flex items-center justify-between text-left">
-                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest text-left">Spiritual Identity</p>
-                    <div className="flex items-center gap-1">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="outline" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10">
-                                    <Download className="h-4 w-4" />
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-40 rounded-xl shadow-xl">
-                                <DropdownMenuLabel className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Select Format</DropdownMenuLabel>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem onSelect={() => onExportSingle(soul, 'csv')}>CSV Export</DropdownMenuItem>
-                                <DropdownMenuItem onSelect={() => onExportSingle(soul, 'pdf')}>PDF Report</DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10 text-left" onClick={() => onEdit(soul)}>
-                            <Edit className="h-4 w-4 text-left" />
-                        </Button>
-                    </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-left">
-                    <div className="space-y-1 text-left">
-                        <p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Full Name</p>
-                        <p className="text-[11px] sm:text-xs font-bold truncate capitalize text-left">{soul.firstName} {soul.lastName}</p>
-                    </div>
-                    <div className="space-y-1 text-left">
-                        <p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Gender/Age</p>
-                        <p className="text-[11px] sm:text-xs font-bold text-left">{soul.gender || 'N/A'} • {soul.age ? `${soul.age} yrs` : 'Age N/A'}</p>
-                    </div>
-                    <div className="space-y-1 text-left">
-                        <p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Relationship</p>
-                        <p className="text-[11px] sm:text-xs font-bold text-left truncate capitalize">{soul.relationship || 'N/A'}</p>
-                    </div>
-                    <div className="space-y-1 text-left">
-                        <p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Work Status</p>
-                        <p className="text-[11px] sm:text-xs font-bold text-left truncate capitalize">{soul.workStatus || 'N/A'}</p>
-                    </div>
-                    <div className="space-y-1 text-left">
-                        <p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Rel. Status</p>
-                        <p className="text-[11px] sm:text-xs font-bold text-left truncate capitalize">{soul.maritalStatus || 'N/A'}</p>
-                    </div>
-                    <div className="space-y-1 text-left">
-                        <p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Nickname</p>
-                        <p className="text-[11px] sm:text-xs font-bold text-left truncate capitalize">{soul.nickname || 'N/A'}</p>
-                    </div>
-                </div>
-            </div>
-
-            <Separator className="opacity-20 text-left" />
-
-            <div className="space-y-3 text-left">
-                <div className="flex items-center justify-between text-left">
-                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest text-left">Contact Identity</p>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10 text-left" onClick={() => onEdit(soul)}>
-                        <Edit className="h-4 w-4 text-left" />
-                    </Button>
-                </div>
-                <div className="space-y-2 text-left">
-                    {soul.phone ? (
-                        <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-foreground text-left">
-                            <Phone className="h-3.5 w-3.5 text-primary shrink-0 text-left" />
-                            {soul.phone}
-                        </div>
-                    ) : (
-                        <p className="text-[9px] text-muted-foreground/40 italic text-left">No phone recorded</p>
-                    )}
-                    {soul.email && (
-                        <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-foreground text-left">
-                            <Mail className="h-3.5 w-3.5 text-primary shrink-0 text-left" />
-                            {soul.email}
-                        </div>
-                    )}
-                </div>
-            </div>
-
-            <Separator className="opacity-20 text-left" />
-
-            <div className="space-y-4 text-left">
-                <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest text-left">Relational Actions</p>
-                <div className="grid grid-cols-2 gap-2 text-left">
-                    {actionItems.map(action => {
-                        const Icon = ACTION_ICON_MAP[action.id] || Heart;
-                        const isThisProcessing = clickedActionId === action.id && isActionSubmitting;
-                        return (
-                            <Button
-                                key={action.id}
-                                variant="outline"
-                                className="flex items-center justify-start gap-2 h-10 px-3 rounded-xl border-2 border-transparent bg-muted/20 hover:bg-primary/5 hover:border-primary/10 transition-all text-left group"
-                                onClick={() => handleActionClick(action.id)}
-                                disabled={isActionSubmitting}
-                            >
-                                {isThisProcessing ? <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> : <Icon className="h-3.5 w-3.5 text-primary" />}
-                                <span className="text-[10px] font-bold uppercase tracking-tight truncate">{action.label}</span>
-                            </Button>
-                        )
-                    })}
-                </div>
-            </div>
-
-            <Separator className="opacity-20 text-left" />
-
-            <div className="space-y-4 text-left">
-                <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest text-left">Harvest Context</p>
-                <div className="space-y-1 text-left">
-                    <p className="text-[11px] sm:text-xs font-bold flex items-center gap-1.5 truncate text-left">
-                        <Target className="h-3 w-3 text-primary text-left" />
-                        Source: {soul.source}
-                    </p>
-                </div>
-            </div>
-
-            <Separator className="opacity-20 text-left" />
-
-            <div className="space-y-4 text-left">
-                <div className="flex items-center justify-between text-left">
-                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest text-left">Kingdom Placement</p>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10 text-left" onClick={() => onOpenAssignDialog(soul)}>
-                        <Edit className="h-4 w-4 text-left" />
-                    </Button>
-                </div>
-                <div className="space-y-3 text-left">
-                    <div className="flex items-center gap-3 p-2 rounded-xl bg-primary/5 border border-primary/10 text-left">
-                        <HeartHandshake className="h-4 w-4 text-primary shrink-0 text-left" />
-                        <div className="min-w-0 text-left">
-                            <p className="text-[8px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Fellowship</p>
-                            <p className="text-[11px] sm:text-xs font-bold truncate capitalize text-left">{soul.fellowshipName || 'No Fellowship'}</p>
+                <div className="flex flex-col items-center gap-2 text-center"><CardTitle className="text-lg sm:text-xl font-black uppercase tracking-tight text-center w-full">{soul.firstName} {soul.lastName}</CardTitle><div className="flex gap-2 justify-center items-center"><Badge className={cn("h-5 px-2 text-[9px] uppercase font-black tracking-widest justify-center", getStatusClasses(soul.status))} variant="outline">{soul.status}</Badge><MutualConnectBadge soul={soul} /></div></div>
+            </CardHeader>
+            <CardContent className="p-8 pt-0 space-y-6 text-left">
+                <Separator className="opacity-50" />
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Spiritual Identity</p>
+                        <div className="flex items-center gap-1">
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild><Button variant="outline" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10"><Download className="h-4 w-4" /></Button></DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-48 rounded-xl shadow-xl text-left">
+                                    <DropdownMenuLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground font-black text-left">Select Format</DropdownMenuLabel>
+                                    <DropdownMenuSeparator className="text-left" />
+                                    <DropdownMenuItem onSelect={() => onExportSingle(soul, 'csv')} className="text-left">CSV Export</DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => onExportSingle(soul, 'pdf')} className="text-left">PDF Report</DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10" onClick={() => onEdit(soul)}><Edit className="h-4 w-4" /></Button>
                         </div>
                     </div>
-                    <div className="flex items-center gap-3 p-2 rounded-xl bg-blue-500/5 border border-blue-500/10 text-left">
-                        <Users className="h-4 w-4 text-blue-500 shrink-0 text-left" />
-                        <div className="min-w-0 text-left">
-                            <p className="text-[8px] font-black uppercase text-muted-foreground/60 tracking-widest text-left">Association</p>
-                            <p className="text-[11px] sm:text-xs font-bold truncate capitalize text-left">{soul.associationName || 'No Association'}</p>
-                        </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-1"><p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest">Full Name</p><p className="text-[11px] sm:text-xs font-bold truncate capitalize">{soul.firstName} {soul.lastName}</p></div>
+                        <div className="space-y-1"><p className="text-[7px] font-black uppercase text-muted-foreground/60 tracking-widest">Gender/Age</p><p className="text-[11px] sm:text-xs font-bold">{soul.gender || 'N/A'} • {soul.age ? `${soul.age} yrs` : 'Age N/A'}</p></div>
+                        <div className="space-y-1"><p className="text-[11px] sm:text-xs font-bold capitalize">{soul.relationship || 'N/A'}</p></div>
+                        <div className="space-y-1"><p className="text-[11px] sm:text-xs font-bold capitalize">{soul.workStatus || 'N/A'}</p></div>
+                        <div className="space-y-1"><p className="text-[11px] sm:text-xs font-bold capitalize">{soul.maritalStatus || 'N/A'}</p></div>
+                        <div className="space-y-1"><p className="text-[11px] sm:text-xs font-bold capitalize">{soul.nickname || 'N/A'}</p></div>
                     </div>
                 </div>
-            </div>
-
-            <Separator className="opacity-20 text-left" />
-
-            <div className="space-y-4 text-left">
-                <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest text-left">Spiritual Milestones</p>
-                <div className="grid grid-cols-2 gap-2 text-left">
-                    {[
-                        { label: 'Church', val: soul.attendingChurch, icon: Church },
-                        { label: 'Word Study', val: soul.inBibleStudy, icon: BookOpen },
-                        { label: 'Prayer', val: soul.attendingPrayer, icon: Zap },
-                        { label: 'Service', val: soul.inServiceDepartment, icon: ShieldCheck },
-                    ].map(milestone => (
-                        <div key={milestone.label} className={cn(
-                            "flex items-center gap-2 p-2 rounded-xl border transition-all text-left",
-                            milestone.val ? "bg-primary/10 border-primary/20 text-primary" : "bg-muted/10 border-transparent text-muted-foreground/40"
-                        )}>
-                            <milestone.icon className="h-3 w-3 text-left" />
-                            <span className="text-[10px] font-black uppercase tracking-tight text-left">{milestone.label}</span>
-                        </div>
-                    ))}
+                <Separator className="opacity-20" />
+                <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                        <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Contact Identity</p>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10" onClick={() => onEdit(soul)}><Edit className="h-4 w-4" /></Button>
+                    </div>
+                    <div className="space-y-2">
+                        {soul.phone ? (<div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-foreground"><Phone className="h-3.5 w-3.5 text-primary shrink-0" />{soul.phone}</div>) : (<p className="text-[9px] text-muted-foreground/40 italic">No phone recorded</p>)}
+                        {soul.email && (<div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-foreground"><Mail className="h-3.5 w-3.5 text-primary shrink-0" />{soul.email}</div>)}
+                    </div>
                 </div>
-            </div>
-
-            <Separator className="opacity-20 text-left" />
-            <div className="space-y-4 text-left">
-                <div className="flex items-center justify-between text-left">
-                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest flex items-center gap-2 text-left">
-                        <History className="h-3.5 w-3.5 text-left" /> Interaction History
-                    </p>
-                    <Button variant="ghost" className="h-6 text-[8px] font-black uppercase text-primary hover:bg-primary/5" onClick={() => onViewHistory(soul)}>
-                        View All
-                    </Button>
-                </div>
-                <div className="space-y-4 pl-1 text-left">
-                    {sortedHistory.length > 0 ? (
-                        sortedHistory.slice(0, 3).map((log, index) => {
-                            const date = safeToDate(log.date);
+                <Separator className="opacity-20" />
+                <div className="space-y-4">
+                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Relational Actions</p>
+                    <div className="flex flex-col gap-2">
+                        {actionItems.map(action => { 
+                            const Icon = ACTION_ICON_MAP[action.id] || Heart; 
+                            const isThisProcessing = clickedActionId === action.id && isActionSubmitting; 
                             return (
-                                <div key={index} className="relative pl-4 border-l-2 border-primary/20 text-left">
-                                    <p className="text-[8px] font-black uppercase text-muted-foreground/60 tracking-widest mb-1 text-left">
-                                        {date ? format(date, "MMM d, yyyy") : 'Recently'}
-                                        {log.memberName && <span className="ml-2 text-primary/40">• By {typeof log.memberName === 'string' ? log.memberName.split(' ')[0] : 'Member'}</span>}
-                                    </p>
-                                    <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2 italic text-left">
-                                        &ldquo;{log.note || 'Interaction logged.'}&rdquo;
-                                    </p>
+                              <Button key={action.id} variant="outline" className="flex items-center justify-start gap-3 h-12 px-4 rounded-xl border-2 border-transparent bg-muted/20 hover:bg-primary/5 hover:border-primary/10 transition-all group" onClick={() => handleActionClick(action.id)} disabled={isActionSubmitting}>
+                                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                                  {isThisProcessing ? <Loader2 className="h-4 w-4 animate-spin text-primary" /> : <Icon className="h-4 w-4" />}
                                 </div>
-                            );
-                        })
-                    ) : (
-                        <div className="py-4 text-center border border-dashed rounded-xl bg-muted/5 text-left">
-                            <p className="text-sm text-muted-foreground/40 italic">No interactions recorded.</p>
-                        </div>
-                    )}
+                                <span className="text-xs font-bold uppercase tracking-tight truncate flex-1">{action.label}</span>
+                                <ChevronRight className="h-4 w-4 text-muted-foreground opacity-20 group-hover:opacity-100 transition-opacity" />
+                              </Button>
+                            ) 
+                        })}
+                    </div>
                 </div>
-            </div>
-
-            <div className="space-y-3 p-5 bg-muted/20 rounded-[2rem] border-2 border-dashed border-primary/10 shadow-inner text-left">
-                <div className="flex items-center justify-between text-left">
-                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest flex items-center gap-1 text-left">
-                        <ClipboardList className="h-3.5 w-3.5 text-left" /> Assessed Needs
-                    </p>
-                    <Button variant="ghost" size="icon" className="h-4 w-4 rounded-full text-primary hover:bg-primary/10 text-left" onClick={() => onAssess(soul)}>
-                        <Edit className="h-4 w-4 text-left" />
-                    </Button>
+                <Separator className="opacity-20" />
+                <div className="space-y-4">
+                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Harvest Context</p>
+                    <div className="space-y-1">
+                        <p className="text-[11px] sm:text-xs font-bold flex items-center gap-1.5 truncate"><Target className="h-3 w-3 text-primary" />Source: {soul.source}</p>
+                    </div>
                 </div>
-                {needs ? (
-                    <div className="space-y-4 text-left">
-                        {needs.generalImpression && <p className="text-xs text-muted-foreground italic leading-relaxed text-balance text-left">&ldquo;{needs.generalImpression}&rdquo;</p>}
-                        
-                        <div className="grid grid-cols-2 gap-3 text-left">
-                            {needs.emotionalNeeds && (
-                                <div className="space-y-1 text-left">
-                                    <Badge variant="secondary" className="text-[7px] h-4 bg-red-500/10 text-red-600 border-none px-1.5 uppercase font-black text-left">Emotional</Badge>
-                                    <p className="text-[10px] text-muted-foreground line-clamp-2 text-left">{needs.emotionalNeeds}</p>
-                                </div>
-                            )}
-                            {needs.physicalNeeds && (
-                                <div className="space-y-1 text-left">
-                                    <Badge variant="secondary" className="text-[7px] h-4 bg-amber-500/10 text-amber-600 border-none px-1.5 uppercase font-black text-left">Physical</Badge>
-                                    <p className="text-[10px] text-muted-foreground line-clamp-2 text-left">{needs.physicalNeeds}</p>
-                                </div>
-                            )}
-                            {needs.financialNeeds && (
-                                <div className="space-y-1 text-left">
-                                    <Badge variant="secondary" className="text-[7px] h-4 bg-green-500/10 text-green-600 border-none px-1.5 uppercase font-black text-left">Financial</Badge>
-                                    <p className="text-[10px] text-muted-foreground line-clamp-2 text-left">{needs.financialNeeds}</p>
-                                </div>
-                            )}
-                            {needs.socialNeeds && (
-                                <div className="space-y-1 text-left">
-                                    <Badge variant="secondary" className="text-[7px] h-4 bg-indigo-500/10 text-indigo-600 border-none px-1.5 uppercase font-black text-left">Social</Badge>
-                                    <p className="text-[10px] text-muted-foreground line-clamp-2 text-left">{needs.socialNeeds}</p>
-                                </div>
-                            )}
-                        </div>
-
-                        {needs.followUpPlan && (
-                            <div className="pt-2 border-t border-primary/10 text-left">
-                                <p className="text-[8px] font-black uppercase text-primary/60 mb-1 flex items-center gap-1.5 text-left">
-                                    <Target className="h-2.5 w-2.5 text-left" /> Strategy
-                                </p>
-                                <p className="text-[10px] text-muted-foreground leading-relaxed italic text-left">{needs.followUpPlan}</p>
+                <Separator className="opacity-20" />
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Kingdom Placement</p>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-primary hover:bg-primary/10" onClick={() => onOpenAssignDialog(soul)}><Edit className="h-4 w-4" /></Button>
+                    </div>
+                    <div className="space-y-3">
+                        <div className="flex items-center gap-3 p-2 rounded-xl bg-primary/5 border border-primary/10">
+                            <HeartHandshake className="h-4 w-4 text-primary shrink-0" />
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[8px] font-black uppercase text-muted-foreground/60 tracking-widest">Fellowship</p>
+                                <p className="text-[11px] sm:text-xs font-bold truncate capitalize">{soul.fellowshipName || 'No Fellowship'}</p>
                             </div>
+                        </div>
+                        <div className="flex items-center gap-3 p-2 rounded-xl bg-blue-500/5 border border-blue-500/10">
+                            <Users className="h-4 w-4 text-blue-500 shrink-0" />
+                            <div className="min-w-0 flex-1">
+                                <p className="text-[8px] font-black uppercase text-muted-foreground/60 tracking-widest">Association</p>
+                                <p className="text-[11px] sm:text-xs font-bold truncate capitalize">{soul.associationName || 'No Association'}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <Separator className="opacity-20" />
+                <div className="space-y-4">
+                    <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Spiritual Milestones</p>
+                    <div className="grid grid-cols-2 gap-2">
+                        {[{ label: 'Church', val: soul.attendingChurch, icon: Church }, { label: 'Word Study', val: soul.inBibleStudy, icon: BookOpen }, { label: 'Prayer', val: soul.attendingPrayer, icon: Zap }, { label: 'Service', val: soul.inServiceDepartment, icon: ShieldCheck }].map(milestone => (
+                        <div key={milestone.label} className={cn("flex items-center gap-2 p-2 rounded-xl border transition-all", milestone.val ? "bg-primary/10 border-primary/20 text-primary" : "bg-muted/10 border-transparent text-muted-foreground/40")}>
+                            <milestone.icon className="h-3 w-3" />
+                            <span className="text-[10px] font-black uppercase tracking-tight">{milestone.label}</span>
+                        </div>))}
+                    </div>
+                </div>
+                <Separator className="opacity-20" />
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest flex items-center gap-2">
+                            <History className="h-3.5 w-3.5" /> Interaction History
+                        </p>
+                        <Button variant="ghost" className="h-6 text-[8px] font-black uppercase text-primary hover:bg-primary/5" onClick={() => onViewHistory(soul)}>View All</Button>
+                    </div>
+                    <div className="space-y-4 pl-1">
+                        {sortedHistory.length > 0 ? sortedHistory.slice(0, 3).map((log, index) => { 
+                            const logDate = safeToDate(log.date); 
+                            return (
+                                <div key={index} className="relative">
+                                    <div className="pl-4 border-l-4 border-primary/20 space-y-4">
+                                        <p className="text-[8px] font-black uppercase text-muted-foreground/60 tracking-widest mb-1">{logDate ? format(logDate, "MMM d, yyyy") : 'Date not available'}{log.memberName && <span className="ml-2 text-primary/40">• By {typeof log.memberName === 'string' ? log.memberName.split(' ')[0] : 'Member'}</span>}</p>
+                                        <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2 italic">&ldquo;{log.note || 'Interaction logged.'}&rdquo;</p>
+                                    </div>
+                                </div>
+                            ); 
+                        }) : (
+                            <div className="py-4 text-center border border-dashed rounded-xl bg-muted/5"><p className="text-sm text-muted-foreground/40 italic">No interactions recorded.</p></div>
                         )}
                     </div>
-                ) : (
-                    <div className="py-4 text-center text-left">
-                        <Button variant="outline" size="sm" className="h-8 rounded-xl text-[9px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/5 text-left" onClick={() => onAssess(soul)}>
+                </div>
+                
+                <div className="space-y-3 p-5 bg-muted/20 rounded-[2rem] border-2 border-dashed border-primary/10 shadow-inner">
+                  {needs ? (
+                    <React.Fragment>
+                      <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1">
+                            <ClipboardList className="h-4 w-4 text-primary" />
+                            <p className="text-[9px] font-black uppercase text-primary/60 tracking-widest">Assessed Needs</p>
+                          </div>
+                          <Button variant="ghost" size="icon" className="h-4 w-4 rounded-full text-primary hover:bg-primary/10" onClick={() => onAssess(soul)}>
+                              <Edit className="h-4 w-4" />
+                          </Button>
+                      </div>
+                      {needs.generalImpression && <p className="text-xs text-muted-foreground italic leading-relaxed text-balance">&ldquo;{needs.generalImpression}&rdquo;</p>}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {needs.emotionalNeeds && (
+                              <div className="space-y-1">
+                                  <Badge variant="secondary" className="text-[7px] h-4 bg-red-500/10 text-red-600 border-none px-1.5 uppercase font-black">Emotional</Badge>
+                                  <p className="text-[10px] text-muted-foreground line-clamp-2">{needs.emotionalNeeds}</p>
+                              </div>
+                          )}
+                          {needs.physicalNeeds && (
+                              <div className="space-y-1">
+                                  <Badge variant="secondary" className="text-[7px] h-4 bg-amber-500/10 text-amber-600 border-none px-1.5 uppercase font-black">Physical</Badge>
+                                  <p className="text-[10px] text-muted-foreground line-clamp-2">{needs.physicalNeeds}</p>
+                              </div>
+                          )}
+                          {needs.financialNeeds && (
+                              <div className="space-y-1">
+                                  <Badge variant="secondary" className="text-[7px] h-4 bg-green-500/10 text-green-600 border-none px-1.5 uppercase font-black">Financial</Badge>
+                                  <p className="text-[10px] text-muted-foreground line-clamp-2">{needs.financialNeeds}</p>
+                              </div>
+                          )}
+                          {needs.socialNeeds && (
+                              <div className="space-y-1">
+                                  <Badge variant="secondary" className="text-[7px] h-4 bg-indigo-500/10 text-indigo-600 border-none px-1.5 uppercase font-black">Social</Badge>
+                                  <p className="text-[10px] text-muted-foreground line-clamp-2">{needs.socialNeeds}</p>
+                              </div>
+                          )}
+                      </div>
+                      {needs.followUpPlan && (
+                          <div className="pt-2 border-t border-primary/10">
+                              <p className="text-[8px] font-black uppercase text-primary/60 mb-1 flex items-center gap-1.5">
+                                  <Target className="h-2.5 w-2.5" /> Strategy
+                              </p>
+                              <p className="text-[10px] text-muted-foreground leading-relaxed italic">{needs.followUpPlan}</p>
+                          </div>
+                      )}
+                    </React.Fragment>
+                  ) : (
+                    <div className="py-4 text-center">
+                        <Button variant="outline" size="sm" className="h-8 rounded-xl text-[9px] font-black uppercase tracking-widest border-primary/20 text-primary hover:bg-primary/5" onClick={() => onAssess(soul)}>
                             BEGIN ASSESSMENT
                         </Button>
                     </div>
-                )}
-            </div>
+                  )}
+                </div>
+                <div className="pt-2 space-y-3"><Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-primary/20 text-center" onClick={() => onFollowUp(soul)}>LOG FOLLOW-UP</Button><Button variant="ghost" className="w-full h-11 text-destructive font-bold uppercase tracking-widest text-[10px]" onClick={() => onDelete(soul)}><Trash2 className="mr-2 h-4 w-4" /> DELETE RECORD</Button></div>
+            </CardContent>
+        </Card>
+        
+        <IntercessionHubDialog isOpen={isPrayerDialogOpen} onOpenChange={setIsPrayerDialogOpen} soul={soul} onComplete={(msg) => { setCustomMessageText(msg); setIsPrayerDialogOpen(false); setTimeout(() => setIsCommChannelDialogOpen(true), 100); }} />
+        <MessageHubDialog isOpen={isCommChannelDialogOpen} onOpenChange={setIsCommChannelDialogOpen} soul={soul} onChannelSelect={(c) => handleCommChoice(c)} />
+        <ShareWordDialog isOpen={isStudyWordOpen} onOpenChange={setIsStudyWordOpen} soul={soul} onSelectVerse={(v) => { setCustomMessageText(v); setIsStudyWordOpen(false); setTimeout(() => setIsCommChannelDialogOpen(true), 100); }} />
 
-            <div className="pt-2 text-left space-y-3">
-                <Button className="w-full h-14 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-primary/20 text-left" onClick={() => onFollowUp(soul)}>
-                    LOG FOLLOW-UP
-                </Button>
-                <Button variant="ghost" className="w-full h-11 text-destructive font-bold uppercase tracking-widest text-[10px]" onClick={() => onDelete(soul)}>
-                    <Trash2 className="mr-2 h-4 w-4" /> DELETE RECORD
-                </Button>
-            </div>
-        </CardContent>
-      </Card>
-
-      <IntercessionHubDialog isOpen={isPrayerCustomizationOpen} onOpenChange={setIsPrayerCustomizationOpen} soul={soul} onComplete={(msg) => { setCustomMessageText(msg); setIsPrayerCustomizationOpen(false); setTimeout(() => setIsCommChannelDialogOpen(true), 150); }} />
-      <MessageHubDialog isOpen={isCommChannelDialogOpen} onOpenChange={setIsCommChannelDialogOpen} soul={soul} onChannelSelect={(c) => handleCommChoice(c)} />
-      <ShareWordDialog isOpen={isStudyWordOpen} onOpenChange={setIsStudyWordOpen} soul={soul} onSelectVerse={(v) => { setCustomMessageText(v); setIsStudyWordOpen(false); setTimeout(() => setIsCommChannelDialogOpen(true), 100); }} />
-
-      <Dialog open={isHelpNeedDialogOpen} onOpenChange={setIsHelpNeedDialogOpen}>
-        <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl text-left">
-          <div className="p-8 border-b bg-muted/10 text-left">
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Support Provided</DialogTitle>
-              <DialogDescription className="text-sm font-medium text-left">Describe how you supported {soul.firstName}.</DialogDescription>
-            </DialogHeader>
-          </div>
-          <div className="p-8 space-y-6 text-left">
-            <div className="space-y-2 text-left">
-                <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">Support Details</Label>
-                <Textarea 
-                    placeholder="e.g. Provided food items, helped with bill..." 
-                    onChange={e => setCustomMessageText(e.target.value)} 
-                    className="min-h-[120px] rounded-2xl bg-muted/20 border-none shadow-inner text-left"
-                />
-            </div>
-            <Button onClick={() => handleHelpNeedConfirm(customMessageText)} className="w-full h-12 rounded-xl font-bold text-left">Confirm Service</Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={isShareTargetDialogOpen} onOpenChange={setIsShareTargetDialogOpen}>
-        <DialogContent className="sm:max-w-[340px] rounded-[2.5rem] p-8 border-none shadow-2xl text-left">
-          <DialogHeader className="text-center space-y-2 text-left">
-              <div className="h-14 w-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-2 text-left">
-                  <Share className="h-7 w-7 text-primary" />
-              </div>
-            <DialogTitle className="text-2xl font-black font-headline tracking-tight uppercase text-center">Share Details</DialogTitle>
-            <DialogDescription className="text-sm font-medium text-center">Where would you like to share {soul.firstName}'s info?</DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col gap-3 pt-6 text-left">
-            <Button onClick={handleShareToWhatsApp} className="h-14 rounded-2xl gap-3 font-black uppercase tracking-[0.1em] shadow-lg shadow-primary/20">
-              <WhatsAppIcon className="h-5 w-5" /> WhatsApp External
-            </Button>
-            <Button onClick={() => { setIsShareTargetDialogOpen(false); setTimeout(() => setIsPartnerSelectionDialogOpen(true), 100); }} variant="outline" className="h-14 rounded-2xl gap-3 font-black uppercase tracking-[0.1em] border-2 border-primary/20 text-primary hover:bg-primary/5">
-              <HeartHandshake className="h-5 w-5" /> Partner on App
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={isPartnerSelectionDialogOpen} onOpenChange={setIsPartnerSelectionDialogOpen}>
-          <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl text-left">
-              <div className="p-8 border-b bg-muted/10 text-left">
-                  <DialogHeader className="text-left text-left">
-                      <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Select Partner</DialogTitle>
-                      <DialogDescription className="text-sm font-medium text-left">Which partner should receive these details?</DialogDescription>
-                  </DialogHeader>
-              </div>
-              <div className="p-6 text-left">
-              <ScrollArea className="h-64 text-left">
-                  <div className="space-y-2 text-left">
-                      {uniquePartners.map(p => (
-                          <Button 
-                              key={p.userId} 
-                              variant="ghost" 
-                              className="w-full justify-start h-14 rounded-xl gap-4 hover:bg-primary/5 group flex items-center"
-                              onClick={() => handleShareToPartner(p)}
-                          >
-                              <Avatar className="h-8 w-8 border shrink-0">
-                                  <AvatarImage src={p.photoURL} />
-                                  <AvatarFallback className="font-bold text-[10px]"> {p.firstName?.charAt(0)}</AvatarFallback>
-                              </Avatar>
-                              <span className="font-bold text-sm group-hover:text-primary transition-colors text-left">{p.firstName} {p.lastName}</span>
-                          </Button>
-                      ))}
-                      {uniquePartners.length === 0 && (
-                          <p className="text-center text-xs text-muted-foreground py-12">No partners found. Connect with some in Settings!</p>
-                      )}
-                  </div>
-              </ScrollArea>
-              </div>
-          </DialogContent>
-      </Dialog>
-    </div>
+        <Dialog open={isHelpNeedDialogOpen} onOpenChange={setIsHelpNeedDialogOpen}>
+            <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl text-left">
+                <div className="p-8 border-b bg-muted/10">
+                    <DialogHeader>
+                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Support Provided</DialogTitle>
+                        <DialogDescription className="text-sm font-medium">Describe how you supported {soul?.firstName}.</DialogDescription>
+                    </DialogHeader>
+                </div>
+                <div className="p-8 space-y-6">
+                    <div className="space-y-2">
+                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Support Details</Label>
+                        <Textarea 
+                            placeholder="e.g. Provided food items, helped with bill..." 
+                            onChange={e => setCustomMessageText(e.target.value)}
+                            className="min-h-[120px] rounded-2xl bg-muted/20 border-none shadow-inner"
+                        />
+                    </div>
+                    <Button onClick={() => handleHelpNeedConfirm(customMessageText)} className="w-full h-14 rounded-2xl font-black shadow-lg uppercase tracking-widest">CONFIRM SERVICE</Button>
+                </div>
+            </DialogContent>
+        </Dialog>
+    </React.Fragment>
   );
 }
 
