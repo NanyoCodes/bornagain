@@ -295,10 +295,10 @@ function LandingContent() {
               <Badge className="bg-primary text-primary-foreground mb-6 px-6 py-2 rounded-full font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl text-center">
                 ARE YOU BORN AGAIN?
               </Badge>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black font-headline text-white leading-[1] tracking-tighter text-balance text-center">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black font-headline text-white leading-tight tracking-tighter text-balance text-center">
                 Witness the <br/><span className="text-primary">Greatness of God.</span>
               </h1>
-              <p className="mt-8 text-sm sm:text-lg text-white/60 font-medium max-w-2xl mx-auto italic leading-relaxed text-pretty text-center">
+              <p className="mt-8 text-sm sm:text-base text-white/60 font-medium max-w-xl mx-auto italic leading-relaxed text-pretty text-center">
                 The global sanctuary to share testimonies, win souls, and coordinate the Kingdom workforce.
               </p>
 
@@ -358,7 +358,7 @@ function LandingContent() {
         </section>
 
         <section className="py-24 relative overflow-hidden bg-muted/30 text-left">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(249,116,22,0.05),transparent_50%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(249,116,22,0.05),transparent_50%)]" />
             <div className="max-w-7xl mx-auto px-6 relative z-10 text-left">
                 <div className="text-center mb-20 space-y-4">
                   <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full text-center">CORE ECOSYSTEM</Badge>
