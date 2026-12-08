@@ -176,62 +176,6 @@ const featureSet = [
   }
 ];
 
-const detailedFeatures = [
-    {
-        title: "The Daily Altar",
-        description: "Maintain your spiritual stamina through personalized discipline tracking. Log your prayers, Word study, and fellowship attendance.",
-        icon: Zap,
-        stats: "Daily Habit Tracking",
-        color: "text-amber-500",
-        link: "/growth"
-    },
-    {
-        title: "Accountability Alliance",
-        description: "Iron sharpens iron. Connect with spiritual partners to monitor progress, send nudges, and enter the Kingdom Arena.",
-        icon: HeartHandshake,
-        stats: "Peer-to-Peer Growth",
-        color: "text-indigo-500",
-        link: "/accountability"
-    },
-    {
-        title: "Territory Watch",
-        description: "Map out spiritual and physical needs in your region. Report challenges and collaborate for solutions.",
-        icon: Globe,
-        stats: "Regional Impact Mapping",
-        color: "text-primary",
-        link: "/territories"
-    },
-    {
-        title: "Kingdom Arena",
-        description: "Engage in Word-based crusades and biblical trivia. Sharpen your knowledge through gamified challenges.",
-        icon: Gamepad2,
-        stats: "Interactive Scripture",
-        color: "text-purple-500",
-        link: "/games"
-    }
-];
-
-const resourceCenters = [
-    {
-        title: "Meals Center",
-        description: "Coordinate physical provision for converts and brethren through verified Kingdom vendors.",
-        icon: Utensils,
-        color: "text-blue-500",
-        bg: "bg-blue-500/10",
-        link: "/marketplace",
-        action: "Enter Provision Hub"
-    },
-    {
-        title: "Kindness Center",
-        description: "Send Bibles, spiritual care packages, and tokens of love to nurture those in the new birth journey.",
-        icon: Gift,
-        color: "text-indigo-600",
-        bg: "bg-indigo-600/10",
-        link: "/marketplace/gifts",
-        action: "Enter Kindness Hub"
-    }
-];
-
 function LandingContent() {
   const router = useRouter();
   const { user, loading: authLoading } = useUser();
@@ -270,6 +214,7 @@ function LandingContent() {
                     alt="BornAgain" 
                     fill 
                     priority
+                    fetchPriority="high"
                     className="object-contain" 
                 />
               </div>
@@ -296,10 +241,10 @@ function LandingContent() {
               <Badge className="bg-primary text-primary-foreground mb-6 px-6 py-2 rounded-full font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl text-center">
                 ARE YOU BORN AGAIN?
               </Badge>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-headline text-white leading-tight tracking-tighter text-balance text-center">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-headline text-white leading-tight tracking-tighter text-balance text-center">
                 Witness the <br/><span className="text-primary">Greatness of God.</span>
               </h1>
-              <p className="mt-8 text-sm sm:text-base text-white/60 font-medium max-w-xl mx-auto italic leading-relaxed text-pretty text-center">
+              <p className="mt-8 text-sm sm:text-base lg:text-lg text-white/60 font-medium max-w-xl mx-auto italic leading-relaxed text-pretty text-center">
                 The global sanctuary to share testimonies, win souls, and coordinate the Kingdom workforce.
               </p>
 
@@ -561,7 +506,7 @@ function LandingContent() {
             <div className="max-w-7xl mx-auto px-6 relative z-10 text-left">
                 <div className="flex flex-col lg:flex-row gap-16 items-center text-left">
                     <div className="flex-1 space-y-10 text-left">
-                        <div className="space-y-6 text-left">
+                        <div className="space-y-6 text-left text-left text-left">
                             <Badge className="bg-emerald-500/10 text-emerald-600 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] text-left">GLOBAL CITIZENRY</Badge>
                             <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter text-left">Peoples <br/>& <span className="text-emerald-600">Culture.</span></h2>
                             <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance text-left">
@@ -661,7 +606,7 @@ function LandingContent() {
                         </div>
                     </div>
 
-                    <div className="space-y-6 text-left">
+                    <div className="space-y-6 text-left text-left text-left">
                         {loadingTestimonies ? (
                             <div className="flex justify-center py-12 text-left"><Loader2 className="h-12 w-12 animate-spin text-primary opacity-20 text-left" /></div>
                         ) : (
@@ -701,7 +646,7 @@ function LandingContent() {
             </div>
         </section>
 
-        <section className="py-32 bg-primary text-primary-foreground relative overflow-hidden text-left">
+        <section className="py-32 bg-primary text-primary-foreground relative overflow-hidden text-left text-left">
           <div className="absolute inset-0 opacity-10 pointer-events-none text-left">
             <div className="absolute inset-0 grid grid-cols-6 gap-8 rotate-12 -translate-y-1/4 text-left">
               {[...Array(24)].map((_, i) => <Globe key={i} className="h-32 w-32 text-left" />)}
@@ -783,7 +728,7 @@ function LandingContent() {
                 </DialogHeader>
             </div>
             <div className="aspect-video w-full bg-zinc-900 flex items-center justify-center relative text-left">
-                <div className="text-center space-y-4 sm:space-y-8 p-6 sm:p-16 text-left text-center">
+                <div className="text-center space-y-4 sm:space-y-8 p-6 sm:p-16 text-center text-left">
                     <div className="h-16 w-16 sm:h-28 sm:w-28 rounded-full bg-primary/10 flex items-center justify-center mx-auto border-2 border-primary/20 animate-pulse text-left text-center">
                         <Video className="h-6 w-6 sm:h-12 sm:w-12 text-primary text-center" />
                     </div>
