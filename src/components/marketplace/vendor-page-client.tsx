@@ -885,7 +885,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                         <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto">
                             <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left text-left">
                                 <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left">
-                                    <Edit className="h-4 w-4 text-primary text-left text-left text-left text-left" />
+                                    <Edit className="h-4 w-4 text-primary text-left text-left text-left text-left">Edit</Edit>
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left text-left text-left">Catalog Management</span>
                                 </div>
                                 <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left"> {itemLabel} Details</DrawerTitle>
