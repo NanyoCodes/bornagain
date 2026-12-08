@@ -690,7 +690,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             <Input name="deliveryFee" type="number" step="0.01" defaultValue={item?.deliveryFee || ''} placeholder="0.00" className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left" />
                         </div>
                     </div>
-                    <div className="space-y-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
+                    <div className="space-y-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">Category</Label>
                         <Select name="category" defaultValue={item?.category || (isGiftVendor ? 'Bibles & Literature' : 'Main Course')}>
                             <SelectTrigger className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
@@ -873,11 +873,11 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                         <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto text-left text-left text-left text-left">
                             <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left text-left">
                                 <div className="flex items-center gap-2 mb-2 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                                    <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left" />
-                                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-primary text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
+                                    <PlusCircle className="h-4 w-4 text-primary text-left text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</PlusCircle>
+                                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-primary text-left text-left text-left text-left text-left text-left text-left text-left text-left">Catalog Management</span>
                                 </div>
                                 <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left text-left text-left"> {addLabel}</DrawerTitle>
-                                <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left">Add a new item to your Kingdom catalog.</DrawerDescription>
+                                <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left text-left text-left text-left text-left text-left text-left">Add a new item to your Kingdom catalog.</DrawerDescription>
                             </div>
                             <div className="flex-grow min-h-0 overflow-hidden text-left text-left text-left text-left text-left">{itemForm()}</div>
                         </DrawerContent>
@@ -987,7 +987,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             
                             <div className="flex-1 flex items-center gap-4 pl-5 pr-2 relative z-10 text-left text-left text-left text-left text-left">
                                 <div className="relative text-left text-left text-left text-left text-left text-left">
-                                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg border border-white/10 text-left text-left text-left text-left text-left">
+                                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg border border-white/10 text-left text-left text-left text-left text-left text-left">
                                         <ShoppingBag className="h-5 w-5 text-white/80 text-left text-left text-left text-left text-left text-left" />
                                     </div>
                                     <div className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-primary flex items-center justify-center border-2 border-[#1c1c21] shadow-xl animate-in zoom-in text-center text-left text-left text-left text-left text-left text-left">
