@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -665,7 +666,7 @@ function LandingContent() {
           </div>
         </section>
 
-        {/* NEW: Covenant Love Section */}
+        {/* Covenant Love Section */}
         <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
             <div className="absolute inset-0 opacity-[0.05] pointer-events-none flex items-center justify-center">
                 <Heart className="h-[40rem] w-[40rem] text-primary" />
@@ -719,7 +720,7 @@ function LandingContent() {
             </div>
         </section>
 
-        {/* NEW: Unshakeable Trust Section */}
+        {/* Unshakeable Trust Section */}
         <section className="py-24 bg-background relative overflow-hidden text-left">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -768,7 +769,7 @@ function LandingContent() {
             </div>
         </section>
 
-        {/* NEW: Kingdom Community Section */}
+        {/* Kingdom Community Section */}
         <section className="py-24 bg-muted/30 relative overflow-hidden text-left">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-20 space-y-4">
@@ -814,7 +815,7 @@ function LandingContent() {
             </div>
         </section>
 
-        {/* NEW: Global Kingdom Culture Section */}
+        {/* Global Kingdom Culture Section */}
         <section className="py-24 bg-background relative overflow-hidden text-left">
             <div className="absolute top-0 right-0 p-24 opacity-[0.02] pointer-events-none text-primary">
                 <Globe className="h-96 w-96" />
@@ -862,7 +863,7 @@ function LandingContent() {
             </div>
         </section>
 
-        {/* NEW: History of Evangelism Section */}
+        {/* History of Evangelism Section */}
         <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="flex flex-col items-center gap-12">
