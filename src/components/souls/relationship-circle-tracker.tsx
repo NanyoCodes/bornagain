@@ -11,7 +11,8 @@ import {
     ArrowRight, 
     Target,
     ChevronDown,
-    X
+    X,
+    CheckCircle2
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -60,11 +61,11 @@ function CategorySoulList({ souls, onSelectSoul }: { souls: Soul[], onSelectSoul
                     <Badge variant="outline" className={cn("text-[8px] h-4 px-1 uppercase font-black tracking-tighter shrink-0 text-left bg-background/50")}>{soul.status}</Badge>
                 </div>
                 <p className="text-[9px] sm:text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1 text-left">
-                    Won {wonAt ? format(wonAt, 'PPP') : 'Recently'}
+                    Check {wonAt ? format(wonAt, 'PPP') : 'Recently'}
                 </p>
                 </div>
             </div>
-            <ArrowRight className="h-3.5 w-3.5 sm:h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 text-left" />
+            <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0 text-left" />
           </Button>
         );
       })}
@@ -133,7 +134,7 @@ export function RelationshipCircleTracker({
     if (!mounted) return null;
 
     const dialogContent = selectedCategoryName && (
-        <>
+        <React.Fragment>
             {isMobile ? (
                 <Drawer open={!!selectedCategoryName && !isLogSoulOpen} onOpenChange={(open) => !open && setSelectedCategoryName(null)}>
                     <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left">
@@ -141,7 +142,7 @@ export function RelationshipCircleTracker({
                             <div className="flex items-center justify-between gap-4 text-left text-left">
                                 <div className="min-w-0 text-left text-left">
                                     <div className="flex items-center gap-2 mb-2 text-left text-left text-left">
-                                        <Users className="h-4 w-4 text-primary text-left text-left" />
+                                        <Users className="h-4 w-4 text-primary text-left text-left text-left">Directory</Users>
                                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left text-left text-left">Directory</span>
                                     </div>
                                     <DrawerTitle className="text-xl sm:text-2xl font-black font-headline uppercase leading-tight text-left text-left text-left">{selectedCategoryName} Circle</DrawerTitle>
@@ -172,7 +173,7 @@ export function RelationshipCircleTracker({
                 </Drawer>
             ) : (
                 <Dialog open={!!selectedCategoryName && !isLogSoulOpen} onOpenChange={(open) => !open && setSelectedCategoryName(null)}>
-                    <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left">
+                    <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left">
                         <div className="p-8 border-b bg-muted/10 text-left text-left text-left text-left">
                             <div className="flex items-center justify-between gap-4 text-left text-left text-left text-left">
                                 <div className="min-w-0 text-left text-left">
@@ -202,51 +203,53 @@ export function RelationshipCircleTracker({
                     </DialogContent>
                 </Dialog>
             )}
-        </>
+        </React.Fragment>
     );
 
     const logSoulView = isLogSoulOpen && (
-        isMobile ? (
-            <Drawer open={isLogSoulOpen} onOpenChange={setIsLogSoulOpen}>
-                <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-                    <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left">
-                        <DrawerHeader className="text-left p-0 text-left text-left text-left">
-                            <DrawerTitle className="text-2xl font-black font-headline text-left text-left text-left">Log {selectedCategoryName} Soul</DrawerTitle>
-                            <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left">Record a new life won in your {selectedCategoryName?.toLowerCase()} circle.</DrawerDescription>
-                        </DrawerHeader>
-                    </div>
-                    <ScrollArea className="flex-grow overflow-y-auto p-8 text-left text-left">
-                        <LogSoulForm 
-                            onSoulLogged={() => setIsLogSoulOpen(false)} 
-                            fellowships={fellowships} 
-                            campaigns={campaigns}
-                            defaultRelationship={relationshipType}
-                        />
-                    </ScrollArea>
-                </DrawerContent>
-            </Drawer>
-        ) : (
-            <Dialog open={isLogSoulOpen} onOpenChange={setIsLogSoulOpen}>
-                <DialogContent className="sm:max-w-lg text-left text-left text-left">
-                    <DialogHeader className="text-left text-left text-left">
-                        <DialogTitle className="text-left text-left text-left">Log {selectedCategoryName} Soul</DialogTitle>
-                        <DialogDescription className="text-left text-left text-left">Record a new life won in your {selectedCategoryName?.toLowerCase()} circle.</DialogDescription>
-                    </DialogHeader>
-                    <div className="max-h-[70vh] overflow-y-auto pr-2 text-left text-left text-left">
-                        <LogSoulForm 
-                            onSoulLogged={() => setIsLogSoulOpen(false)} 
-                            fellowships={fellowships} 
-                            campaigns={campaigns}
-                            defaultRelationship={relationshipType}
-                        />
-                    </div>
-                </DialogContent>
-            </Dialog>
-        )
+        <React.Fragment>
+            {isMobile ? (
+                <Drawer open={isLogSoulOpen} onOpenChange={setIsLogSoulOpen}>
+                    <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
+                        <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left text-left">
+                            <DrawerHeader className="text-left p-0 text-left text-left text-left">
+                                <DrawerTitle className="text-2xl font-black font-headline text-left text-left text-left">Log {selectedCategoryName} Soul</DrawerTitle>
+                                <DrawerDescription className="text-sm font-medium mt-1 text-left text-left text-left">Record a new life won in your {selectedCategoryName?.toLowerCase()} circle.</DrawerDescription>
+                            </DrawerHeader>
+                        </div>
+                        <ScrollArea className="flex-grow overflow-y-auto p-8 text-left text-left">
+                            <LogSoulForm 
+                                onSoulLogged={() => setIsLogSoulOpen(false)} 
+                                fellowships={fellowships} 
+                                campaigns={campaigns}
+                                defaultRelationship={relationshipType}
+                            />
+                        </ScrollArea>
+                    </DrawerContent>
+                </Drawer>
+            ) : (
+                <Dialog open={isLogSoulOpen} onOpenChange={setIsLogSoulOpen}>
+                    <DialogContent className="sm:max-w-lg text-left text-left text-left">
+                        <DialogHeader className="text-left text-left text-left">
+                            <DialogTitle className="text-left text-left text-left">Log {selectedCategoryName} Soul</DialogTitle>
+                            <DialogDescription className="text-sm font-medium text-left text-left text-left">Record a new life won in your {selectedCategoryName?.toLowerCase()} circle.</DialogDescription>
+                        </DialogHeader>
+                        <div className="max-h-[70vh] overflow-y-auto pr-2 text-left text-left text-left">
+                            <LogSoulForm 
+                                onSoulLogged={() => setIsLogSoulOpen(false)} 
+                                fellowships={fellowships} 
+                                campaigns={campaigns}
+                                defaultRelationship={relationshipType}
+                            />
+                        </div>
+                    </DialogContent>
+                </Dialog>
+            )}
+        </React.Fragment>
     );
 
     return (
-        <>
+        <React.Fragment>
             <Card className={cn("overflow-hidden border-none shadow-sm bg-card/50 backdrop-blur-sm text-left text-left", className)}>
                 <CardHeader className="pb-3 text-left text-left">
                     <CardTitle className="text-lg flex items-center gap-2 text-left text-left">
@@ -295,6 +298,6 @@ export function RelationshipCircleTracker({
             {dialogContent}
             {logSoulView}
             <ViewHistoryDialogLazy soul={detailedSoul} isOpen={!!detailedSoul} onOpenChange={(open) => !open && setDetailedSoul(null)} />
-        </>
+        </React.Fragment>
     );
 }

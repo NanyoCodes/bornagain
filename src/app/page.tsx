@@ -252,7 +252,7 @@ function LandingContent() {
 
   if (authLoading || user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-left">
+      <div className="min-h-screen flex items-center justify-center bg-background text-left text-left">
         <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     );
@@ -264,9 +264,9 @@ function LandingContent() {
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity text-left">
             {logo && (
-              <Avatar className="h-10 w-10 sm:h-11 sm:w-11 border-2 border-primary/20 shadow-sm transition-transform hover:scale-105 active:scale-95 text-left">
-                <AvatarImage src={logo.imageUrl} alt="BornAgain" className="object-cover text-left" />
-                <AvatarFallback className="font-black font-serif text-left">B</AvatarFallback>
+              <Avatar className="h-10 w-10 sm:h-11 sm:w-11 border-2 border-primary/20 shadow-sm transition-transform hover:scale-105 active:scale-95">
+                <AvatarImage src={logo.imageUrl} alt="BornAgain" className="object-cover" />
+                <AvatarFallback className="font-black font-serif">B</AvatarFallback>
               </Avatar>
             )}
           </Link>
@@ -295,7 +295,7 @@ function LandingContent() {
               <h1 className="text-5xl sm:text-7xl md:text-9xl font-black font-headline text-white leading-[0.9] tracking-tighter text-balance text-center">
                 Witness the <br/><span className="text-primary">Greatness of God.</span>
               </h1>
-              <p className="mt-8 text-sm sm:text-xl text-white/60 font-medium max-w-2xl mx-auto italic leading-relaxed text-pretty text-center">
+              <p className="mt-8 text-sm sm:text-xl text-white/60 font-medium max-w-2xl mx-auto italic leading-relaxed text-pretty text-center text-left">
                 The global sanctuary to share testimonies, win souls, and coordinate the Kingdom workforce.
               </p>
 
@@ -319,7 +319,7 @@ function LandingContent() {
                         <Sparkles className="h-5 w-5 text-primary animate-pulse" />
                         <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em]">Kingdom Revelation</span>
                     </div>
-                    <h2 className="text-3xl sm:text-5xl font-black font-headline uppercase tracking-tighter leading-none text-center">A New <span className="text-primary">Creation Identity.</span></h2>
+                    <h2 className="text-3xl sm:text-5xl font-black font-headline uppercase tracking-tighter leading-none text-center text-left">A New <span className="text-primary">Creation Identity.</span></h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
@@ -362,7 +362,7 @@ function LandingContent() {
                 <div className="text-center mb-20 space-y-4">
                   <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full text-center">CORE ECOSYSTEM</Badge>
                   <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase tracking-tighter leading-none text-center">The Tactical <span className="text-primary">Sanctuary.</span></h2>
-                  <p className="text-muted-foreground text-lg max-w-2xl mx-auto italic font-medium text-center">Equipping the Body for professional mission intervention.</p>
+                  <p className="text-muted-foreground text-lg max-w-2xl mx-auto italic font-medium text-center text-left">Equipping the Body for professional mission intervention.</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
@@ -382,7 +382,7 @@ function LandingContent() {
                                     </div>
                                     <h3 className="text-xl font-black uppercase tracking-tight leading-tight mt-6 group-hover:text-primary transition-colors text-center">{feature.title}</h3>
                                 </CardHeader>
-                                <CardContent className="p-8 pb-8 flex-grow text-center">
+                                <CardContent className="p-8 pb-8 flex-grow text-center text-left">
                                     <p className="text-sm text-muted-foreground leading-relaxed font-medium text-center">{feature.description}</p>
                                 </CardContent>
                                 <CardFooter className="px-8 pb-8 mt-auto justify-center">
@@ -464,7 +464,7 @@ function LandingContent() {
                                 </div>
                                 <div className="space-y-1 text-left">
                                     <h4 className="text-lg font-black uppercase tracking-tight text-left">Preserving Identity</h4>
-                                    <p className="text-sm text-zinc-500 font-medium leading-relaxed text-left">
+                                    <p className="text-sm text-zinc-500 font-medium leading-relaxed text-left text-left">
                                         For 2000 years, the testimony of the new creation has been the engine of global transformation. BornAgain Global is the modern ledger for these miracles.
                                     </p>
                                 </div>
@@ -475,7 +475,7 @@ function LandingContent() {
                                 </div>
                                 <div className="space-y-1 text-left">
                                     <h4 className="text-lg font-black uppercase tracking-tight text-left">Unified Workforce</h4>
-                                    <p className="text-sm text-zinc-500 font-medium leading-relaxed text-left">
+                                    <p className="text-sm text-zinc-500 font-medium leading-relaxed text-left text-left">
                                         The early church thrived because they were organized. We provide the digital structure for modern-day apostles, teachers, and evangelists.
                                     </p>
                                 </div>
@@ -494,7 +494,7 @@ function LandingContent() {
                                 transition={{ delay: idx * 0.1 }}
                                 className="relative flex flex-col sm:flex-row items-center gap-6 group text-left"
                             >
-                                <div className="h-16 w-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-2xl shrink-0 group-hover:border-primary/40 transition-colors relative z-10">
+                                <div className="h-16 w-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-2xl shrink-0 group-hover:border-primary/40 transition-colors relative z-10 text-left">
                                     <event.icon className={cn("h-6 w-6", event.color)} />
                                 </div>
                                 <div className="flex-1 space-y-2 text-center sm:text-left text-left">
@@ -507,6 +507,107 @@ function LandingContent() {
                                 </div>
                             </motion.div>
                         ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Covenant Love Section */}
+        <section className="py-24 bg-background relative overflow-hidden text-left">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(249,116,22,0.03),transparent_60%)]" />
+            <div className="max-w-7xl mx-auto px-6 relative z-10 text-left">
+                <div className="flex flex-col lg:flex-row items-center gap-16 text-left">
+                    <div className="flex-1 space-y-8 text-left">
+                        <Badge className="bg-rose-500/10 text-rose-500 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] text-left">THE COVENANT HEART</Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter text-left">Sacrificial <span className="text-rose-600">Love.</span></h2>
+                        <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance text-left">
+                            Follow-up is not a task; it is the ultimate expression of Covenant Love. We provide the tools to ensure that when a soul enters the light, they are never left alone.
+                        </p>
+                        <div className="flex items-start gap-4 p-6 rounded-3xl bg-rose-500/5 border-2 border-dashed border-rose-500/20 shadow-inner text-left">
+                            <Quote className="h-8 w-8 text-rose-600 shrink-0 opacity-40 text-left" />
+                            <p className="text-sm text-rose-800 font-medium leading-relaxed italic text-left">
+                                "By this everyone will know that you are my disciples, if you love one another." — John 13:35
+                            </p>
+                        </div>
+                    </div>
+                    <div className="flex-1 grid grid-cols-2 gap-4 text-left">
+                        <div className="space-y-4 pt-12 text-left">
+                            <div className="aspect-[3/4] bg-primary/10 rounded-[2.5rem] border-2 border-dashed border-primary/20 flex items-center justify-center p-8 text-center group hover:bg-primary/20 transition-all text-left">
+                                <div className="space-y-2 text-left">
+                                    <HandHeart className="h-10 w-10 text-primary mx-auto mb-2 text-left" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-center">Nurturing Touch</p>
+                                </div>
+                            </div>
+                            <div className="aspect-square bg-muted/10 rounded-[2.5rem] border border-muted-foreground/10 flex items-center justify-center p-8 text-center text-left">
+                                <div className="space-y-2 text-left">
+                                    <Users className="h-10 w-10 text-muted-foreground mx-auto mb-2 text-left" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-muted-foreground text-center">Shared Burden</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="space-y-4 text-left">
+                            <div className="aspect-square bg-muted/10 rounded-[2.5rem] border border-muted-foreground/10 flex items-center justify-center p-8 text-center text-left">
+                                <div className="space-y-2 text-left">
+                                    <HeartHandshake className="h-10 w-10 text-muted-foreground mx-auto mb-2 text-left" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-muted-foreground text-center">Unity Bond</p>
+                                </div>
+                            </div>
+                            <div className="aspect-[3/4] bg-indigo-500/10 rounded-[2.5rem] border-2 border-dashed border-indigo-500/20 flex items-center justify-center p-8 text-center group hover:bg-indigo-500/20 transition-all text-left">
+                                <div className="space-y-2 text-left">
+                                    <ShieldCheck className="h-10 w-10 text-indigo-400 mx-auto mb-2 text-left" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-indigo-500 text-center">Eternal Safety</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Unshakeable Trust Section */}
+        <section className="py-24 bg-muted/30 relative overflow-hidden text-left">
+            <div className="max-w-7xl mx-auto px-6 text-left">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center text-left">
+                    <div className="order-2 lg:order-1 relative text-left">
+                        <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl opacity-20 -z-10 text-left" />
+                        <Card className="rounded-[3rem] border-none shadow-2xl bg-zinc-950 overflow-hidden p-10 sm:p-16 space-y-8 text-left">
+                             <div className="flex items-center gap-3 text-left">
+                                <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20 text-left">
+                                    <ShieldCheck className="h-7 w-7 text-white text-left" />
+                                </div>
+                                <div className="space-y-0.5 text-left">
+                                    <h4 className="text-lg font-black text-white uppercase tracking-tight text-left">The Trust Protocol</h4>
+                                    <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.3em] text-left text-left">Kingdom Standard Security</p>
+                                </div>
+                             </div>
+                             <ul className="space-y-6 text-left">
+                                {[
+                                    { t: "Identity Integrity", d: "Verified accounts ensure that every testimony and record is truthful.", i: User },
+                                    { t: "Privacy Sanctuary", d: "Your private logs and struggles remain confidential by choice.", i: Lock },
+                                    { t: "Global Credibility", d: "Strategic mobilization requires data you can rely on for the mission.", i: Globe }
+                                ].map((p, i) => (
+                                    <li key={i} className="flex gap-4 items-start group text-left">
+                                        <div className="h-8 w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors text-left">
+                                            <p.i className="h-4 w-4 text-primary text-left" />
+                                        </div>
+                                        <div className="space-y-1 text-left">
+                                            <p className="font-bold text-zinc-200 text-sm uppercase tracking-widest text-left">{p.t}</p>
+                                            <p className="text-xs text-zinc-500 font-medium leading-relaxed text-left">{p.d}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                             </ul>
+                        </Card>
+                    </div>
+                    <div className="order-1 lg:order-2 space-y-8 text-left">
+                        <Badge className="bg-indigo-500/10 text-indigo-500 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] text-left">DIVINE INTEGRITY</Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter text-left">Unshakeable <br/><span className="text-indigo-600">Trust.</span></h2>
+                        <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance text-left">
+                            In a digital world, trust is our most valuable spiritual currency. BornAgain Global is engineered with high-fidelity security rules to protect your identity while magnifying the Glory of God.
+                        </p>
+                        <Button asChild variant="outline" className="h-12 rounded-xl font-black uppercase tracking-widest text-[10px] border-indigo-500/20 text-indigo-600 hover:bg-indigo-500/5 text-left">
+                            <Link href="/privacy-policy" className="text-left">OUR SECURITY COVENANT</Link>
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -631,231 +732,47 @@ function LandingContent() {
             </div>
         </section>
 
-        {/* Provision Hub Quick Links */}
-        <section className="py-24 bg-background px-4 sm:px-0 text-left">
-          <div className="max-w-7xl auto px-6 text-left">
-            <div className="flex items-center gap-3 mb-12 justify-center sm:justify-start text-left">
-              <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 shadow-inner text-left">
-                  <Store className="h-6 w-6 text-blue-500 text-left" />
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-black font-headline uppercase tracking-tight text-left">Provision & Care Services</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left">
-                {resourceCenters.map((center, i) => (
-                    <Card key={i} className="rounded-[3rem] bg-[#111116] text-white overflow-hidden border-2 border-white/5 shadow-2xl relative group text-left">
-                        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-left" />
-                        <CardHeader className="p-10 relative z-10 text-left">
-                            <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mb-6 border border-white/10 text-left", center.bg)}>
-                                <center.icon className={cn("h-6 w-6 text-left", center.color)} />
-                            </div>
-                            <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight text-left">{center.title}</CardTitle>
-                            <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed text-left text-left">
-                                {center.description}
-                            </CardDescription>
-                        </CardHeader>
-                        <CardFooter className="p-0 border-t border-white/5 relative z-10 text-left">
-                            <Button asChild variant="ghost" className="w-full h-16 rounded-none text-primary hover:bg-white/5 font-black uppercase tracking-widest text-[11px] text-center text-left">
-                                <Link href={center.link} className="flex items-center justify-center gap-2 text-left">
-                                    {center.action} <ChevronRight className="h-4 w-4 text-left" />
-                                </Link>
-                            </Button>
-                        </CardFooter>
-                    </Card>
-                ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Covenant Love Section */}
-        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
-            <div className="absolute inset-0 opacity-[0.05] pointer-events-none flex items-center justify-center">
-                <Heart className="h-[40rem] w-[40rem] text-primary" />
-            </div>
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="flex flex-col lg:flex-row items-center gap-16">
-                    <div className="flex-1 space-y-8">
-                        <Badge className="bg-rose-500 text-white font-black px-4 py-1.5 rounded-full uppercase tracking-[0.2em] text-[10px]">THE COVENANT HEART</Badge>
-                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter">Sacrificial <span className="text-primary">Love.</span></h2>
-                        <p className="text-zinc-400 text-lg sm:text-xl leading-relaxed font-medium italic text-balance">
-                            Follow-up is not a task; it is the ultimate expression of Covenant Love. We provide the tools to ensure that when a soul enters the light, they are never left alone.
-                        </p>
-                        <div className="flex items-start gap-4 p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md">
-                            <Quote className="h-8 w-8 text-primary shrink-0 opacity-40" />
-                            <p className="text-sm text-zinc-300 font-medium leading-relaxed italic">
-                                "By this everyone will know that you are my disciples, if you love one another." — John 13:35
-                            </p>
-                        </div>
-                    </div>
-                    <div className="flex-1 grid grid-cols-2 gap-4">
-                        <div className="space-y-4 pt-12">
-                            <div className="aspect-[3/4] bg-primary/10 rounded-[2.5rem] border-2 border-dashed border-primary/20 flex items-center justify-center p-8 text-center group hover:bg-primary/20 transition-all">
-                                <div className="space-y-2">
-                                    <HandHeart className="h-10 w-10 text-primary mx-auto mb-2" />
-                                    <p className="text-xs font-black uppercase tracking-widest">Nurturing Touch</p>
-                                </div>
-                            </div>
-                            <div className="aspect-square bg-muted/10 rounded-[2.5rem] border border-white/5 flex items-center justify-center p-8 text-center">
-                                <div className="space-y-2">
-                                    <Users className="h-10 w-10 text-zinc-400 mx-auto mb-2" />
-                                    <p className="text-xs font-black uppercase tracking-widest text-zinc-500">Shared Burden</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="space-y-4">
-                            <div className="aspect-square bg-muted/10 rounded-[2.5rem] border border-white/5 flex items-center justify-center p-8 text-center">
-                                <div className="space-y-2">
-                                    <HeartHandshake className="h-10 w-10 text-zinc-400 mx-auto mb-2" />
-                                    <p className="text-xs font-black uppercase tracking-widest text-zinc-500">Unity Bond</p>
-                                </div>
-                            </div>
-                            <div className="aspect-[3/4] bg-indigo-500/10 rounded-[2.5rem] border-2 border-dashed border-indigo-500/20 flex items-center justify-center p-8 text-center group hover:bg-indigo-500/20 transition-all">
-                                <div className="space-y-2">
-                                    <ShieldCheck className="h-10 w-10 text-indigo-400 mx-auto mb-2" />
-                                    <p className="text-xs font-black uppercase tracking-widest text-indigo-500">Eternal Safety</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        {/* Unshakeable Trust Section */}
-        <section className="py-24 bg-background relative overflow-hidden text-left">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="order-2 lg:order-1 relative">
-                        <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl opacity-20 -z-10" />
-                        <Card className="rounded-[3rem] border-none shadow-2xl bg-zinc-950 overflow-hidden p-10 sm:p-16 space-y-8">
-                             <div className="flex items-center gap-3">
-                                <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20">
-                                    <ShieldCheck className="h-7 w-7 text-white" />
-                                </div>
-                                <div className="space-y-0.5">
-                                    <h4 className="text-lg font-black text-white uppercase tracking-tight">The Trust Protocol</h4>
-                                    <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.3em]">Kingdom Standard Security</p>
-                                </div>
-                             </div>
-                             <ul className="space-y-6">
-                                {[
-                                    { t: "Identity Integrity", d: "Verified accounts ensure that every testimony and record is truthful.", i: User },
-                                    { t: "Privacy Sanctuary", d: "Your private logs and struggles remain confidential by choice.", i: Lock },
-                                    { t: "Global Credibility", d: "Strategic mobilization requires data you can rely on for the mission.", i: Globe }
-                                ].map((p, i) => (
-                                    <li key={i} className="flex gap-4 items-start group">
-                                        <div className="h-8 w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
-                                            <p.i className="h-4 w-4 text-primary" />
-                                        </div>
-                                        <div className="space-y-1">
-                                            <p className="font-bold text-zinc-200 text-sm uppercase tracking-widest">{p.t}</p>
-                                            <p className="text-xs text-zinc-500 font-medium leading-relaxed">{p.d}</p>
-                                        </div>
-                                    </li>
-                                ))}
-                             </ul>
-                        </Card>
-                    </div>
-                    <div className="order-1 lg:order-2 space-y-8">
-                        <Badge className="bg-indigo-500/10 text-indigo-500 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">DIVINE INTEGRITY</Badge>
-                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter">Unshakeable <br/><span className="text-indigo-600">Trust.</span></h2>
-                        <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance">
-                            In a digital world, trust is our most valuable spiritual currency. BornAgain Global is engineered with high-fidelity security rules to protect your identity while magnifying the Glory of God.
-                        </p>
-                        <Button asChild variant="outline" className="h-12 rounded-xl font-black uppercase tracking-widest text-[10px] border-indigo-500/20 text-indigo-600 hover:bg-indigo-500/5">
-                            <Link href="/privacy-policy">OUR SECURITY COVENANT</Link>
-                        </Button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        {/* Kingdom Community Section */}
-        <section className="py-24 bg-muted/30 relative overflow-hidden text-left">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="text-center mb-20 space-y-4">
-                    <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full">SYNERGY OF THE SAINTS</Badge>
-                    <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase tracking-tighter leading-none">The Alliance <br/><span className="text-primary">of Unity.</span></h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <Card className="rounded-[3rem] border-none shadow-xl bg-card overflow-hidden group hover:scale-[1.02] transition-all duration-500 border-l-8 border-l-blue-500">
-                        <CardHeader className="p-10 pb-4">
-                            <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 border border-blue-500/20">
-                                <Users className="h-7 w-7 text-blue-500" />
-                            </div>
-                            <CardTitle className="text-2xl font-black uppercase tracking-tight">Community Hubs</CardTitle>
-                            <CardDescription className="text-sm font-medium mt-2 leading-relaxed">
-                                Fellowship groups and associations coordinate shared follow-up, ensuring no convert is left without a family.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardFooter className="p-10 pt-0">
-                            <Button asChild variant="link" className="p-0 text-blue-500 font-black uppercase tracking-widest text-[10px] group/btn">
-                                <Link href="/fellowships" className="flex items-center">EXPLORE HUBS <ChevronRight className="ml-1 h-3 w-3 group-hover/btn:translate-x-1 transition-transform" /></Link>
-                            </Button>
-                        </CardFooter>
-                    </Card>
-
-                    <Card className="rounded-[3rem] border-none shadow-xl bg-card overflow-hidden group hover:scale-[1.02] transition-all duration-500 border-l-8 border-l-indigo-500">
-                        <CardHeader className="p-10 pb-4">
-                            <div className="h-14 w-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-6 border border-indigo-500/20">
-                                <HeartHandshake className="h-7 w-7 text-indigo-500" />
-                            </div>
-                            <CardTitle className="text-2xl font-black uppercase tracking-tight">Strategic Alliance</CardTitle>
-                            <CardDescription className="text-sm font-medium mt-2 leading-relaxed">
-                                Connect with spiritual partners for high-fidelity accountability. Iron sharpens iron in the pursuit of the Great Commission.
-                            </CardDescription>
-                        </CardHeader>
-                        <CardFooter className="p-10 pt-0">
-                            <Button asChild variant="link" className="p-0 text-indigo-500 font-black uppercase tracking-widest text-[10px] group/btn">
-                                <Link href="/accountability" className="flex items-center">FIND A PARTNER <ChevronRight className="ml-1 h-3 w-3 group-hover/btn:translate-x-1 transition-transform" /></Link>
-                            </Button>
-                        </CardFooter>
-                    </Card>
-                </div>
-            </div>
-        </section>
-
         {/* Global Kingdom Culture Section */}
         <section className="py-24 bg-background relative overflow-hidden text-left">
-            <div className="absolute top-0 right-0 p-24 opacity-[0.02] pointer-events-none text-primary">
-                <Globe className="h-96 w-96" />
+            <div className="absolute top-0 right-0 p-24 opacity-[0.02] pointer-events-none text-primary text-left">
+                <Globe className="h-96 w-96 text-left" />
             </div>
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="flex flex-col lg:flex-row gap-16 items-center">
-                    <div className="flex-1 space-y-10">
-                        <div className="space-y-6">
-                            <Badge className="bg-emerald-500/10 text-emerald-600 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">GLOBAL CITIZENRY</Badge>
-                            <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter">Peoples <br/>& <span className="text-emerald-600">Culture.</span></h2>
-                            <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance">
+            <div className="max-w-7xl mx-auto px-6 relative z-10 text-left text-left">
+                <div className="flex flex-col lg:flex-row gap-16 items-center text-left text-left">
+                    <div className="flex-1 space-y-10 text-left">
+                        <div className="space-y-6 text-left text-left">
+                            <Badge className="bg-emerald-500/10 text-emerald-600 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px] text-left">GLOBAL CITIZENRY</Badge>
+                            <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter text-left">Peoples <br/>& <span className="text-emerald-600">Culture.</span></h2>
+                            <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance text-left">
                                 BornAgain Global is the digital meeting point for every nation, tribe, and tongue. We celebrate the unique cultural expressions of the Body of Christ while remaining unified under one Lord.
                             </p>
                         </div>
                         
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="p-6 rounded-[2rem] bg-muted/20 space-y-2 border border-dashed">
-                                <Flag className="h-6 w-6 text-primary opacity-40 mb-2" />
-                                <h4 className="font-black uppercase tracking-widest text-[10px]">National Stations</h4>
-                                <p className="text-[10px] text-muted-foreground leading-relaxed font-medium">Localized hubs to address specific territorial needs.</p>
+                        <div className="grid grid-cols-2 gap-4 text-left">
+                            <div className="p-6 rounded-[2rem] bg-muted/20 space-y-2 border border-dashed text-left">
+                                <Flag className="h-6 w-6 text-primary opacity-40 mb-2 text-left" />
+                                <h4 className="font-black uppercase tracking-widest text-[10px] text-left">National Stations</h4>
+                                <p className="text-[10px] text-muted-foreground leading-relaxed font-medium text-left">Localized hubs to address specific territorial needs.</p>
                             </div>
-                            <div className="p-6 rounded-[2rem] bg-muted/20 space-y-2 border border-dashed">
-                                <Palette className="h-6 w-6 text-primary opacity-40 mb-2" />
-                                <h4 className="font-black uppercase tracking-widest text-[10px]">Kingdom Art</h4>
-                                <p className="text-[10px] text-muted-foreground leading-relaxed font-medium">Creative expressions of faith from across the globe.</p>
+                            <div className="p-6 rounded-[2rem] bg-muted/20 space-y-2 border border-dashed text-left">
+                                <Palette className="h-6 w-6 text-primary opacity-40 mb-2 text-left" />
+                                <h4 className="font-black uppercase tracking-widest text-[10px] text-left">Kingdom Art</h4>
+                                <p className="text-[10px] text-muted-foreground leading-relaxed font-medium text-left">Creative expressions of faith from across the globe.</p>
                             </div>
                         </div>
                     </div>
                     <div className="flex-1 w-full max-w-lg">
-                        <div className="relative aspect-square rounded-[3rem] overflow-hidden shadow-2xl border-4 border-background">
+                        <div className="relative aspect-square rounded-[3rem] overflow-hidden shadow-2xl border-4 border-background text-left">
                             <Image 
-                                src="https://picsum.photos/seed/cultures/800/800" 
+                                src="https://i.postimg.cc/KYfp4GHc/images-(7).jpg" 
                                 alt="Global Cultures" 
                                 fill 
-                                className="object-cover" 
-                                data-ai-hint="global diversity"
+                                className="object-cover text-left" 
+                                unoptimized
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 to-transparent flex flex-col justify-end p-10">
-                                <p className="text-white font-black text-2xl uppercase tracking-tighter leading-none">Unified in <br/>Diversity.</p>
-                                <p className="text-emerald-100 text-xs font-medium mt-2 italic">A global movement with a local heartbeat.</p>
+                            <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 to-transparent flex flex-col justify-end p-10 text-left">
+                                <p className="text-white font-black text-2xl uppercase tracking-tighter leading-none text-left">Unified in <br/>Diversity.</p>
+                                <p className="text-emerald-100 text-xs font-medium mt-2 italic text-left">A global movement with a local heartbeat.</p>
                             </div>
                         </div>
                     </div>
@@ -865,69 +782,104 @@ function LandingContent() {
 
         {/* History of Evangelism Section */}
         <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="flex flex-col items-center gap-12">
-                    <div className="text-center space-y-4 max-w-3xl">
-                        <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full">GREAT COMMISSION LEGACY</Badge>
-                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase tracking-tighter leading-none">The Engine of <br/><span className="text-primary">Transformation.</span></h2>
-                        <p className="text-zinc-400 text-lg leading-relaxed font-medium italic text-balance mx-auto">
+            <div className="max-w-7xl mx-auto px-6 relative z-10 text-left">
+                <div className="flex flex-col items-center gap-12 text-left">
+                    <div className="text-center space-y-4 max-w-3xl text-left">
+                        <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full text-center text-left">GREAT COMMISSION LEGACY</Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase tracking-tighter leading-none text-center text-left">The Engine of <br/><span className="text-primary">Transformation.</span></h2>
+                        <p className="text-zinc-400 text-lg leading-relaxed font-medium italic text-balance mx-auto text-center text-left">
                             Soul-winning has always been the heartbeat of the Kingdom. From the early house churches to modern-day revivals, the proclamation of Jesus Christ remains the only solution for humanity.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full text-left">
                         {[
                             { t: "Apostolic Zeal", d: "Early believers spread the Word with irrefutable miracle evidence.", i: Flame },
                             { t: "Modern Revival", d: "Continuing the work of great soul-winners throughout history.", i: Sparkles },
                             { t: "The Final Harvest", d: "Organizing the global workforce for the final move of God.", i: Target }
                         ].map((h, i) => (
-                            <Card key={i} className="rounded-[2.5rem] bg-white/5 border border-white/10 shadow-2xl flex flex-col items-center text-center p-8 sm:p-12 hover:bg-white/10 transition-all duration-500">
-                                <div className="h-16 w-16 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20 mb-6">
-                                    <h.i className="h-8 w-8 text-white" />
+                            <Card key={i} className="rounded-[2.5rem] bg-white/5 border border-white/10 shadow-2xl flex flex-col items-center text-center p-8 sm:p-12 hover:bg-white/10 transition-all duration-500 text-left">
+                                <div className="h-16 w-16 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20 mb-6 text-left">
+                                    <h.i className="h-8 w-8 text-white text-left" />
                                 </div>
-                                <h3 className="text-xl font-black uppercase tracking-tight mb-3">{h.t}</h3>
-                                <p className="text-sm text-zinc-500 font-medium leading-relaxed italic">{h.d}</p>
+                                <h3 className="text-xl font-black uppercase tracking-tight mb-3 text-left">{h.t}</h3>
+                                <p className="text-sm text-zinc-500 font-medium leading-relaxed italic text-left">{h.d}</p>
                             </Card>
                         ))}
                     </div>
                     
-                    <div className="pt-12 text-center w-full">
-                        <div className="h-px bg-white/10 w-full mb-12" />
-                        <blockquote className="max-w-2xl mx-auto space-y-6">
-                            <Quote className="h-10 w-10 text-primary opacity-30 mx-auto" />
-                            <p className="text-2xl sm:text-4xl font-black uppercase tracking-tighter leading-tight italic">
+                    <div className="pt-12 text-center w-full text-left">
+                        <div className="h-px bg-white/10 w-full mb-12 text-left" />
+                        <blockquote className="max-w-2xl mx-auto space-y-6 text-left">
+                            <Quote className="h-10 w-10 text-primary opacity-30 mx-auto text-left text-center" />
+                            <p className="text-2xl sm:text-4xl font-black uppercase tracking-tighter leading-tight italic text-center">
                                 "The harvest is plentiful, but the laborers are few."
                             </p>
-                            <cite className="block text-[10px] font-bold text-primary uppercase tracking-[0.4em] not-italic">— Matthew 9:37</cite>
+                            <cite className="block text-[10px] font-bold text-primary uppercase tracking-[0.4em] not-italic text-center">— Matthew 9:37</cite>
                         </blockquote>
                     </div>
                 </div>
             </div>
         </section>
 
+        {/* Provision Hub Quick Links */}
+        <section className="py-24 bg-background px-4 sm:px-0 text-left">
+          <div className="max-w-7xl mx-auto px-6 text-left text-left">
+            <div className="flex items-center gap-3 mb-12 justify-center sm:justify-start text-left text-left">
+              <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 shadow-inner text-left text-left">
+                  <Store className="h-6 w-6 text-blue-500 text-left" />
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black font-headline uppercase tracking-tight text-left text-left">Provision & Care Services</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left text-left">
+                {resourceCenters.map((center, i) => (
+                    <Card key={i} className="rounded-[3rem] bg-[#111116] text-white overflow-hidden border-2 border-white/5 shadow-2xl relative group text-left text-left">
+                        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-left text-left" />
+                        <CardHeader className="p-10 relative z-10 text-left text-left">
+                            <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center mb-6 border border-white/10 text-left text-left", center.bg)}>
+                                <center.icon className={cn("h-6 w-6 text-left text-left", center.color)} />
+                            </div>
+                            <CardTitle className="text-2xl font-black uppercase tracking-tight leading-tight text-left text-left">{center.title}</CardTitle>
+                            <CardDescription className="text-zinc-400 text-sm font-medium mt-2 leading-relaxed text-left text-left text-left">
+                                {center.description}
+                            </CardDescription>
+                        </CardHeader>
+                        <CardFooter className="p-0 border-t border-white/5 relative z-10 text-left text-left">
+                            <Button asChild variant="ghost" className="w-full h-16 rounded-none text-primary hover:bg-white/5 font-black uppercase tracking-widest text-[11px] text-center text-left text-left">
+                                <Link href={center.link} className="flex items-center justify-center gap-2 text-left text-left">
+                                    {center.action} <ChevronRight className="h-4 w-4 text-left text-left" />
+                                </Link>
+                            </Button>
+                        </CardFooter>
+                    </Card>
+                ))}
+            </div>
+          </div>
+        </section>
+
         {/* Global Miracle Feed Section */}
         <section className="py-24 relative overflow-hidden bg-muted/30 text-left">
-          <div className="max-w-7xl mx-auto px-6 text-left">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center text-left">
-              <div className="space-y-10 text-center lg:text-left text-left">
-                <div className="space-y-6 text-left text-left">
-                  <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-widest text-[10px] px-4 py-1 mx-auto lg:mx-0 text-center">The Proclamation Altar</Badge>
-                  <h2 className="text-4xl sm:text-7xl font-black font-headline leading-tight uppercase tracking-tighter text-balance text-left text-center sm:text-left">Witness the <br/><span className="text-primary">Glory Hub.</span></h2>
-                  <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed italic font-medium max-md mx-auto lg:mx-0 text-center sm:text-left text-left">
+          <div className="max-w-7xl mx-auto px-6 text-left text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center text-left text-left">
+              <div className="space-y-10 text-center lg:text-left text-left text-left">
+                <div className="space-y-6 text-left text-left text-left text-left">
+                  <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-widest text-[10px] px-4 py-1 mx-auto lg:mx-0 text-center text-left">The Proclamation Altar</Badge>
+                  <h2 className="text-4xl sm:text-7xl font-black font-headline leading-tight uppercase tracking-tighter text-balance text-left text-center sm:text-left text-left">Witness the <br/><span className="text-primary">Glory Hub.</span></h2>
+                  <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed italic font-medium max-md mx-auto lg:mx-0 text-center sm:text-left text-left text-left">
                     Read how believers worldwide are experiencing the manifest power of God.
                   </p>
                 </div>
                 
-                <div className="flex justify-center lg:justify-start text-left">
-                    <Button asChild size="lg" variant="outline" className="w-full sm:auto h-14 rounded-full font-black border-primary/20 text-primary hover:bg-primary/5 px-12 uppercase tracking-widest shadow-xl text-left">
-                        <Link href="/testimonies" className="text-left">VIEW GLOBAL FEED</Link>
+                <div className="flex justify-center lg:justify-start text-left text-left">
+                    <Button asChild size="lg" variant="outline" className="w-full sm:auto h-14 rounded-full font-black border-primary/20 text-primary hover:bg-primary/5 px-12 uppercase tracking-widest shadow-xl text-left text-left">
+                        <Link href="/testimonies" className="text-left text-left">VIEW GLOBAL FEED</Link>
                     </Button>
                 </div>
               </div>
 
-              <div className="space-y-6 text-left">
+              <div className="space-y-6 text-left text-left">
                 {loadingTestimonies ? (
-                  <div className="flex justify-center py-12 text-left"><Loader2 className="h-12 w-12 animate-spin text-primary opacity-20 text-left" /></div>
+                  <div className="flex justify-center py-12 text-left text-left"><Loader2 className="h-12 w-12 animate-spin text-primary opacity-20 text-left text-left" /></div>
                 ) : (
                   testimonies?.map((t, idx) => (
                     <motion.div 
@@ -936,22 +888,22 @@ function LandingContent() {
                         whileInView={{ opacity: 1, x: 0 }} 
                         viewport={{ once: true }} 
                         transition={{ delay: idx * 0.1 }}
-                        className="text-left"
+                        className="text-left text-left"
                     >
-                        <Card className="rounded-[2.5rem] border-none shadow-xl bg-card/80 backdrop-blur-sm group hover:bg-primary/[0.02] transition-colors overflow-hidden border-l-4 border-l-primary/20 text-left">
-                            <CardContent className="p-8 flex gap-6 text-left">
-                                <Quote className="h-10 w-10 text-primary opacity-10 shrink-0 mt-1 text-left" />
-                                <div className="min-w-0 flex-1 text-left">
-                                    <p className="text-sm sm:text-lg italic text-muted-foreground line-clamp-3 leading-relaxed mb-6 font-medium text-left">
+                        <Card className="rounded-[2.5rem] border-none shadow-xl bg-card/80 backdrop-blur-sm group hover:bg-primary/[0.02] transition-colors overflow-hidden border-l-4 border-l-primary/20 text-left text-left">
+                            <CardContent className="p-8 flex gap-6 text-left text-left">
+                                <Quote className="h-10 w-10 text-primary opacity-10 shrink-0 mt-1 text-left text-left" />
+                                <div className="min-w-0 flex-1 text-left text-left">
+                                    <p className="text-sm sm:text-lg italic text-muted-foreground line-clamp-3 leading-relaxed mb-6 font-medium text-left text-left">
                                         "{t.content}"
                                     </p>
-                                    <div className="flex items-center gap-4 text-left">
-                                        <Avatar className="h-12 w-12 border-2 border-background shadow-md shrink-0 text-left">
-                                            <AvatarFallback className="text-[10px] font-bold bg-primary/10 text-primary uppercase text-center flex items-center justify-center h-full w-full text-left"> {t.authorFirstName?.charAt(0)}{t.authorLastName?.charAt(0)}</AvatarFallback>
+                                    <div className="flex items-center gap-4 text-left text-left">
+                                        <Avatar className="h-12 w-12 border-2 border-background shadow-md shrink-0 text-left text-left">
+                                            <AvatarFallback className="text-[10px] font-bold bg-primary/10 text-primary uppercase text-center flex items-center justify-center h-full w-full text-left text-left"> {t.authorFirstName?.charAt(0)}{t.authorLastName?.charAt(0)}</AvatarFallback>
                                         </Avatar>
-                                        <div className="min-w-0 flex-1 text-left">
-                                            <p className="text-[11px] font-black uppercase tracking-tight truncate text-left">{t.authorFirstName} {t.authorLastName?.charAt(0)}.</p>
-                                            <p className="text-[9px] font-bold text-primary uppercase tracking-widest truncate text-left">{t.category}</p>
+                                        <div className="min-w-0 flex-1 text-left text-left">
+                                            <p className="text-[11px] font-black uppercase tracking-tight truncate text-left text-left">{t.authorFirstName} {t.authorLastName?.charAt(0)}.</p>
+                                            <p className="text-[9px] font-bold text-primary uppercase tracking-widest truncate text-left text-left">{t.category}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -974,13 +926,13 @@ function LandingContent() {
           </div>
           <div className="max-w-7xl mx-auto px-6 text-center relative z-10 text-left">
             <div className="max-w-4xl mx-auto space-y-12 text-left">
-              <h2 className="text-5xl sm:text-8xl font-black font-headline leading-[0.8] uppercase tracking-tighter text-balance text-center"> Ready to join the <br/>Kingdom Network? </h2>
-              <p className="text-xl sm:text-3xl text-primary-foreground/90 font-medium leading-relaxed italic text-pretty text-center text-left"> 
+              <h2 className="text-5xl sm:text-8xl font-black font-headline leading-[0.8] uppercase tracking-tighter text-balance text-center text-left"> Ready to join the <br/>Kingdom Network? </h2>
+              <p className="text-xl sm:text-3xl text-primary-foreground/90 font-medium leading-relaxed italic text-pretty text-center text-left text-left"> 
                 Whether you are a personal mobilizer, a church leader, or a corporate partner, BornAgain Global is your tactical sanctuary for the harvest.
               </p>
-              <div className="flex flex-col sm:flex-row justify-center items-center gap-6 pt-6 text-left text-left">
-                <Button asChild size="lg" className="h-20 px-16 text-xl font-black bg-white text-primary hover:bg-zinc-100 rounded-3xl shadow-2xl uppercase tracking-widest group w-full sm:w-auto text-center text-left">
-                  <Link href="/signup" className="flex items-center gap-3 justify-center text-center text-left">JOIN NOW <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-2 text-left" /></Link>
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-6 pt-6 text-left text-left text-left">
+                <Button asChild size="lg" className="h-20 px-16 text-xl font-black bg-white text-primary hover:bg-zinc-100 rounded-3xl shadow-2xl uppercase tracking-widest group w-full sm:w-auto text-center text-left text-left">
+                  <Link href="/signup" className="flex items-center gap-3 justify-center text-center text-left text-left">JOIN NOW <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-2 text-left" /></Link>
                 </Button>
               </div>
             </div>
@@ -1027,7 +979,7 @@ function LandingContent() {
             </div>
           </div>
           <div className="h-px w-full bg-muted opacity-50 mb-12 text-left" />
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 text-left">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 text-left">
             <p className="text-left">© {new Date().getFullYear()} BORN AGAIN GLOBAL. BUILT FOR THE GREAT COMMISSION.</p>
             <div className="flex items-center gap-6 text-left">
                 <Link href="/guide" className="hover:text-primary transition-colors text-left">Documentation</Link>

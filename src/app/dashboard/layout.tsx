@@ -18,7 +18,7 @@ export default function LegacyDashboardRedirectLayout({ children }: { children: 
       const searchParams = typeof window !== 'undefined' ? window.location.search : '';
       setIsRedirecting(true);
       
-      const parts = pathname.split('/').filter(Boolean);
+      const parts = (pathname || '').split('/').filter(Boolean);
       // parts[0] is 'dashboard'
       const hubPath = parts.slice(1).join('/');
       const targetPath = hubPath ? `/${hubPath}` : '/testimonies';
