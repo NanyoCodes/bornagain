@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useRef } from 'react';
@@ -51,7 +52,8 @@ import {
     Target,
     LogOut,
     Heart,
-    MapPin
+    MapPin,
+    Clock
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -257,7 +259,7 @@ function FullDevotionalDialog({
                                 <MessageSquare className="h-6 w-6 text-primary shrink-0" />
                                 {devotional.title}
                             </SheetTitle>
-                            <SheetDescription className="text-sm font-medium mt-1">Word for {format(parseISO(devotional.scheduledDate), 'PPPP')}</SheetDescription>
+                            <SheetDescription className="text-sm font-medium mt-1 text-left">Word for {format(parseISO(devotional.scheduledDate), 'PPPP')}</SheetDescription>
                         </SheetHeader>
                     </div>
                     <ScrollArea className="flex-grow">
@@ -286,7 +288,7 @@ function FullDevotionalDialog({
                         <DialogDescription className="text-sm font-medium mt-1">Daily Word • {format(parseISO(devotional.scheduledDate), 'PPPP')}</DialogDescription>
                     </DialogHeader>
                 </div>
-                <div className="flex-1 min-h-0">
+                <div className="flex-1 min-h-0 text-left">
                   <ScrollArea className="h-full">
                       <div className="p-8">
                           {content}
@@ -294,7 +296,7 @@ function FullDevotionalDialog({
                   </ScrollArea>
                 </div>
                 <div className="p-6 border-t bg-muted/5 flex justify-end gap-3 shrink-0">
-                    <Button variant="outline" onClick={() => setIsOpen(false)} className="rounded-full px-8 font-bold">Close Word</Button>
+                    <Button variant="outline" onClick={() => setIsOpen(false)} className="rounded-full px-8 font-bold text-left">Close Word</Button>
                 </div>
             </DialogContent>
         </Dialog>
@@ -303,7 +305,6 @@ function FullDevotionalDialog({
 
 export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: string }) {
     const router = useRouter();
-    const params = useParams();
     const firestore = useFirestore();
     const { user } = useUser();
     const { userProfile, loading: profileLoading } = useUserProfile();
@@ -448,11 +449,11 @@ export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: s
                                     isSelected ? "bg-primary/5 border-primary/40 ring-1 ring-primary/20" : "bg-card hover:bg-muted/30 hover:border-primary/10"
                                 )}
                             >
-                                <div className="flex justify-between items-center mb-1">
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-primary/70">{format(parseISO(devo.scheduledDate), 'EEEE, MMM d')}</span>
+                                <div className="flex justify-between items-center mb-1 text-left">
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-primary/70 text-left">{format(parseISO(devo.scheduledDate), 'EEEE, MMM d')}</span>
                                     {isSameDay(parseISO(devo.scheduledDate), new Date()) && <Badge className="bg-white text-primary h-4 px-1.5 font-black uppercase text-[7px] tracking-widest animate-pulse border-none">Today</Badge>}
                                 </div>
-                                <p className="font-bold text-sm truncate pr-6">{devo.title}</p>
+                                <p className="font-bold text-sm truncate pr-6 text-left">{devo.title}</p>
                                 <ChevronRight className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                             </button>
                         );
@@ -482,95 +483,95 @@ export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: s
                 <div className="lg:col-span-2 space-y-8">
                     <Card className="rounded-none sm:rounded-[2.5rem] bg-primary text-primary-foreground overflow-hidden border-none shadow-xl border-b-8 border-b-white/10">
                         <CardHeader className="p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-                            <div className="space-y-1.5 flex-1 min-w-0">
-                                <div className="flex items-center gap-2 mb-1 opacity-80"><BookOpen className="h-4 w-4" /><span className="text-[10px] font-black uppercase tracking-widest">DEVOTIONAL</span></div>
-                                <CardTitle className="text-2xl sm:text-3xl font-black font-headline uppercase leading-tight truncate">{activeDevotional?.title || 'No Word Today'}</CardTitle>
-                                <p className="text-[10px] font-bold uppercase opacity-70 mt-2">{format(viewDate, 'EEEE, MMMM d')}</p>
+                            <div className="space-y-1.5 flex-1 min-w-0 text-left">
+                                <div className="flex items-center gap-2 mb-1 opacity-80 text-left text-left"><BookOpen className="h-4 w-4" /><span className="text-[10px] font-black uppercase tracking-widest text-left">DEVOTIONAL</span></div>
+                                <CardTitle className="text-2xl sm:text-3xl font-black font-headline uppercase leading-tight truncate text-left">{activeDevotional?.title || 'No Word Today'}</CardTitle>
+                                <p className="text-[10px] font-bold uppercase opacity-70 mt-2 text-left">{format(viewDate, 'EEEE, MMMM d')}</p>
                             </div>
                             {isOrganizer && <Button variant="outline" size="icon" className="h-12 w-12 rounded-2xl bg-white/10 border-white/20 text-white" onClick={() => setIsDevotionalDialogOpen(true)}><Edit className="h-5 w-5" /></Button>}
                         </CardHeader>
-                        <CardContent className="px-6 sm:p-10 pb-10">
+                        <CardContent className="px-6 sm:p-10 pb-10 text-left">
                             {activeDevotional ? (
-                                <div className="space-y-6">
-                                    <div className="bg-black/20 rounded-[2rem] p-6 sm:p-10 border border-white/10 relative overflow-hidden">
+                                <div className="space-y-6 text-left">
+                                    <div className="bg-black/20 rounded-[2rem] p-6 sm:p-10 border border-white/10 relative overflow-hidden text-left">
                                         <Quote className="absolute top-4 right-6 h-10 w-10 opacity-5" />
                                         <p className="text-lg sm:text-xl font-serif italic leading-relaxed text-justify">{activeDevotional.text}</p>
                                         <p className="text-xs font-black uppercase text-right mt-6 tracking-widest opacity-80">— {activeDevotional.scripture}</p>
                                     </div>
-                                    {activeDevotional.prayer && <div className="bg-white/10 rounded-2xl p-6 border border-dashed border-white/20"><p className="text-sm italic">&ldquo;{activeDevotional.prayer}&rdquo;</p></div>}
-                                    <div className="flex items-center gap-3 pt-4">
-                                        <Button onClick={(e) => handleReaction('amen', e)} disabled={isProcessingReaction !== null} variant="outline" size="sm" className={cn("rounded-full h-8 gap-2 bg-white/5 border-white/10 text-white", (activeDevotional.supporters || []).includes(user?.uid || '') && "bg-white/20")}>{isProcessingReaction === 'amen' ? <Loader2 className="h-3 w-3 animate-spin" /> : <HandHeart className="h-3.5 w-3.5" />} AMEN</Button>
+                                    {activeDevotional.prayer && <div className="bg-white/10 rounded-2xl p-6 border border-dashed border-white/20 text-left"><p className="text-sm italic">&ldquo;{activeDevotional.prayer}&rdquo;</p></div>}
+                                    <div className="flex items-center gap-3 pt-4 text-left">
+                                        <Button onClick={(e) => handleReaction('amen', e)} disabled={isProcessingReaction !== null} variant="outline" size="sm" className={cn("rounded-full h-8 gap-2 bg-white/5 border-white/10 text-white", (activeDevotional.supporters || []).includes(user?.uid || '') && "bg-white/20")}>{isProcessingReaction === 'amen' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <HandHeart className="h-3.5 w-3.5" />} AMEN</Button>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="text-center py-12 bg-white/5 rounded-3xl border-2 border-dashed border-white/10">
+                                <div className="text-center py-12 bg-white/5 rounded-3xl border-2 border-dashed border-white/10 text-left">
                                     <p className="text-sm opacity-50 italic text-center">No spiritual guidance arranged for this date.</p>
-                                    {isOrganizer && <Button variant="secondary" className="mt-6 h-11 px-8 rounded-xl font-black uppercase" onClick={() => setIsDevotionalDialogOpen(true)}>PUBLISH WORD</Button>}
+                                    {isOrganizer && <Button variant="secondary" className="mt-6 h-11 px-8 rounded-xl font-black uppercase text-center mx-auto" onClick={() => setIsDevotionalDialogOpen(true)}>PUBLISH WORD</Button>}
                                 </div>
                             )}
                         </CardContent>
                     </Card>
 
-                    <Card className="rounded-none sm:rounded-[2.5rem] border-none shadow-sm bg-background border overflow-hidden">
-                        <CardHeader className="p-8 border-b bg-muted/5">
+                    <Card className="rounded-none sm:rounded-[2.5rem] border-none shadow-sm bg-background border overflow-hidden text-left">
+                        <CardHeader className="p-8 border-b bg-muted/5 text-left">
                             <CardTitle className="flex items-center justify-between text-base sm:text-lg font-black uppercase">
                                 <span className="flex items-center gap-2"><Users className="h-5 w-5 text-primary" />Directory</span>
                                 <Badge variant="secondary">{(members?.length || 0) + (assignedSouls?.length || 0)}</Badge>
                             </CardTitle>
                         </CardHeader>
-                        <CardContent className="p-0">
+                        <CardContent className="p-0 text-left text-left">
                             {(isMember || isOrganizer) ? (
-                                <Tabs defaultValue="believers">
-                                    <TabsList className="flex w-full bg-muted/10 h-12 p-0 rounded-none border-b">
+                                <Tabs defaultValue="believers" className="text-left text-left">
+                                    <TabsList className="flex w-full bg-muted/10 h-12 p-0 rounded-none border-b text-left">
                                         <TabsTrigger value="believers" className="flex-1 text-xs font-bold h-full rounded-none text-center">Believers ({members?.length || 0})</TabsTrigger>
                                         <TabsTrigger value="souls" className="flex-1 text-xs font-bold h-full rounded-none text-center">Converts ({assignedSouls?.length || 0})</TabsTrigger>
                                     </TabsList>
-                                    <TabsContent value="believers" className="p-6">
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <TabsContent value="believers" className="p-6 text-left">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
                                             {(members || []).map(m => (
-                                                <div key={m.id} className="flex items-center gap-3 p-3 rounded-2xl border bg-muted/5 group">
-                                                    <LiveMemberAvatar userId={m.userId} fallbackInitials={m.firstName?.charAt(0)} className="h-10 w-10 border shadow-sm" />
-                                                    <div className="flex-1 min-w-0">
-                                                        <p className="font-black text-sm uppercase truncate">{m.firstName} {m.lastName}</p>
-                                                        {m.userId === fellowship.organizerId && <span className="text-[8px] font-black uppercase text-primary">Organizer</span>}
+                                                <div key={m.id} className="flex items-center gap-3 p-3 rounded-2xl border bg-muted/5 group text-left">
+                                                    <LiveMemberAvatar userId={m.userId} fallbackInitials={m.firstName?.charAt(0)} className="h-10 w-10 border shadow-sm shrink-0" />
+                                                    <div className="flex-1 min-w-0 text-left">
+                                                        <p className="font-black text-sm uppercase truncate text-left">{m.firstName} {m.lastName}</p>
+                                                        {m.userId === fellowship.organizerId && <span className="text-[8px] font-black uppercase text-primary text-left">Organizer</span>}
                                                     </div>
-                                                    {isOrganizer && m.userId !== user?.uid && <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive opacity-40 hover:opacity-100" onClick={() => setMemberToRemove(m)}><UserMinus className="h-4 w-4" /></Button>}
+                                                    {isOrganizer && m.userId !== user?.uid && <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive opacity-40 hover:opacity-100 text-left" onClick={() => setMemberToRemove(m)}><UserMinus className="h-4 w-4 text-left" /></Button>}
                                                 </div>
                                             ))}
                                         </div>
                                     </TabsContent>
-                                    <TabsContent value="souls" className="p-6">
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <TabsContent value="souls" className="p-6 text-left">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
                                             {(assignedSouls || []).map(s => (
-                                                <div key={s.id} className="flex items-center gap-3 p-3 rounded-2xl border bg-primary/5">
-                                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20"><Heart className="h-5 w-5 text-primary fill-current" /></div>
-                                                    <div className="flex-1 min-w-0">
-                                                        <button onClick={() => setHistorySoulId(s.id)} className="font-black text-sm uppercase truncate hover:text-primary transition-colors text-left w-full">{s.firstName} {s.lastName}</button>
-                                                        <div className="flex items-center gap-2 mt-0.5"><Badge variant="secondary" className="h-4 text-[7px] font-black uppercase">{s.status}</Badge></div>
+                                                <div key={s.id} className="flex items-center gap-3 p-3 rounded-2xl border bg-primary/5 text-left">
+                                                    <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 text-left"><Heart className="h-5 w-5 text-primary fill-current text-left" /></div>
+                                                    <div className="flex-1 min-w-0 text-left">
+                                                        <button onClick={() => setHistorySoulId(s.id)} className="font-black text-sm uppercase truncate hover:text-primary transition-colors text-left w-full text-left">{s.firstName} {s.lastName}</button>
+                                                        <div className="flex items-center gap-2 mt-0.5 text-left"><Badge variant="secondary" className="h-4 text-[7px] font-black uppercase text-left">{s.status}</Badge></div>
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
                                     </TabsContent>
                                 </Tabs>
-                            ) : <div className="p-12 text-center text-muted-foreground italic">Join this group to access the directory.</div>}
+                            ) : <div className="p-12 text-center text-muted-foreground italic text-left">Join this group to access the directory.</div>}
                         </CardContent>
                     </Card>
 
-                    <div ref={commentsAreaRef} className="pt-8">
-                        <Card className="rounded-none sm:rounded-[2rem] border-none shadow-sm overflow-hidden bg-background">
+                    <div ref={commentsAreaRef} className="pt-8 text-left">
+                        <Card className="rounded-none sm:rounded-[2rem] border-none shadow-sm overflow-hidden bg-background text-left">
                             <CommentSectionLazy path={`fellowships/${fellowshipId}/devotionals/${viewDateStr}/comments`} inline />
                         </Card>
                     </div>
                 </div>
 
-                <div className="space-y-8 px-4 sm:px-0">
-                    <Card className="rounded-3xl border shadow-sm bg-background border-b-8 border-b-primary/10">
-                        <CardHeader className="pb-3"><CardTitle className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" />Gathering Details</CardTitle></CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="p-4 rounded-2xl bg-muted/20 border border-dashed"><p className="text-[8px] font-black uppercase text-muted-foreground mb-1">Schedule</p><p className="font-black text-sm">{fellowship.schedule}</p></div>
-                            <div className="p-4 rounded-2xl bg-muted/20 border border-dashed"><p className="text-[8px] font-black uppercase text-muted-foreground mb-1">Area</p><p className="font-black text-sm flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /> {fellowship.location}</p></div>
-                            {(isMember || isOrganizer) && fellowship.streamUrl && <Button asChild className="w-full h-12 font-black rounded-xl shadow-lg text-center"><NextLink href={fellowship.streamUrl} target="_blank"><PlayCircle className="mr-2 h-5 w-5" />JOIN MEETING</NextLink></Button>}
+                <div className="space-y-8 px-4 sm:px-0 text-left">
+                    <Card className="rounded-3xl border shadow-sm bg-background border-b-8 border-b-primary/10 text-left">
+                        <CardHeader className="pb-3 text-left"><CardTitle className="text-[10px] font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2 text-left text-left"><Calendar className="h-4 w-4 text-primary text-left" />Gathering Details</CardTitle></CardHeader>
+                        <CardContent className="space-y-4 text-left">
+                            <div className="p-4 rounded-2xl bg-muted/20 border border-dashed text-left"><p className="text-[8px] font-black uppercase text-muted-foreground mb-1 text-left">Schedule</p><p className="font-black text-sm text-left">{fellowship.schedule}</p></div>
+                            <div className="p-4 rounded-2xl bg-muted/20 border border-dashed text-left"><p className="text-[8px] font-black uppercase text-muted-foreground mb-1 text-left">Area</p><p className="font-black text-sm flex items-center gap-2 text-left"><MapPin className="h-4 w-4 text-primary text-left" /> {fellowship.location}</p></div>
+                            {(isMember || isOrganizer) && fellowship.streamUrl && <Button asChild className="w-full h-12 font-black rounded-xl shadow-lg text-center text-left"><NextLink href={fellowship.streamUrl} target="_blank" className="text-center text-left"><PlayCircle className="mr-2 h-5 w-5 text-left" />JOIN MEETING</NextLink></Button>}
                         </CardContent>
                     </Card>
                 </div>
@@ -578,16 +579,16 @@ export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: s
 
             {isDevotionalDialogOpen && (
                 <Dialog open={isDevotionalDialogOpen} onOpenChange={setIsDevotionalDialogOpen}>
-                    <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] shadow-2xl border-none text-left">
-                        <div className="p-8 border-b bg-muted/10 shrink-0"><DialogHeader><DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Daily Word Hub</DialogTitle><DialogDescription className="text-sm font-medium mt-1">Publish spiritual nourishment for your group.</DialogDescription></DialogHeader></div>
-                        <ScrollArea className="flex-1 min-h-0 p-8">
+                    <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left">
+                        <div className="p-8 border-b bg-muted/10 shrink-0 text-left"><DialogHeader className="text-left text-left text-left"><DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Daily Word Hub</DialogTitle><DialogDescription className="text-sm font-medium mt-1 text-left">Publish spiritual nourishment for your group.</DialogDescription></DialogHeader></div>
+                        <ScrollArea className="flex-1 min-h-0 p-8 text-left">
                             <Form {...form}>
-                                <form onSubmit={form.handleSubmit(handleSaveDevotional)} className="space-y-6">
-                                    <FormField control={form.control} name="scheduledDate" render={({ field }) => (<FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} className="h-12 rounded-xl bg-muted/20 border-none" /></FormControl></FormItem>)} />
-                                    <FormField control={form.control} name="title" render={({ field }) => (<FormItem><FormLabel>Title</FormLabel><FormControl><Input placeholder="e.g., Favor & Grace" {...field} className="h-12 rounded-xl bg-muted/20 border-none font-bold" /></FormControl></FormItem>)} />
-                                    <FormField control={form.control} name="scripture" render={({ field }) => (<FormItem><FormLabel>Scripture</FormLabel><FormControl><Input placeholder="e.g., Psalm 23:1" {...field} className="h-12 rounded-xl bg-muted/20 border-none" /></FormControl></FormItem>)} />
-                                    <FormField control={form.control} name="text" render={({ field }) => (<FormItem><FormLabel>Message</FormLabel><FormControl><Textarea placeholder="Share the revelation..." className="min-h-[120px] rounded-xl bg-muted/20 border-none text-base" {...field} /></FormControl></FormItem>)} />
-                                    <Button type="submit" disabled={isSavingDevotional} className="w-full h-14 rounded-2xl font-black shadow-xl uppercase tracking-widest text-center">{isSavingDevotional && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}PUBLISH WORD</Button>
+                                <form onSubmit={form.handleSubmit(handleSaveDevotional)} className="space-y-6 text-left">
+                                    <FormField control={form.control} name="scheduledDate" render={({ field }) => (<FormItem className="text-left"><FormLabel className="text-left">Date</FormLabel><FormControl className="text-left"><Input type="date" {...field} className="h-12 rounded-xl bg-muted/20 border-none text-left" /></FormControl></FormItem>)} />
+                                    <FormField control={form.control} name="title" render={({ field }) => (<FormItem className="text-left"><FormLabel className="text-left">Title</FormLabel><FormControl className="text-left"><Input placeholder="e.g., Favor & Grace" {...field} className="h-12 rounded-xl bg-muted/20 border-none font-bold text-left" /></FormControl></FormItem>)} />
+                                    <FormField control={form.control} name="scripture" render={({ field }) => (<FormItem className="text-left"><FormLabel className="text-left">Scripture</FormLabel><FormControl className="text-left"><Input placeholder="e.g., Psalm 23:1" {...field} className="h-12 rounded-xl bg-muted/20 border-none text-left" /></FormControl></FormItem>)} />
+                                    <FormField control={form.control} name="text" render={({ field }) => (<FormItem className="text-left"><FormLabel className="text-left">Message</FormLabel><FormControl className="text-left"><Textarea placeholder="Share the revelation..." className="min-h-[120px] rounded-xl bg-muted/20 border-none text-base text-left" {...field} /></FormControl></FormItem>)} />
+                                    <Button type="submit" disabled={isSavingDevotional} className="w-full h-14 rounded-2xl font-black shadow-xl uppercase tracking-widest text-center text-left">{isSavingDevotional && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}PUBLISH WORD</Button>
                                 </form>
                             </Form>
                         </ScrollArea>
@@ -598,8 +599,8 @@ export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: s
             {isScheduleViewOpen && (
                 <Dialog open={isScheduleViewOpen} onOpenChange={setIsScheduleViewOpen}>
                     <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl text-left">
-                        <div className="p-8 border-b bg-muted/10 shrink-0"><DialogHeader><DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Worship Schedule</DialogTitle><DialogDescription className="text-sm font-medium mt-1">Browse upcoming devotionals and gatherings.</DialogDescription></DialogHeader></div>
-                        <ScrollArea className="flex-1 min-h-0 p-8">
+                        <div className="p-8 border-b bg-muted/10 shrink-0 text-left"><DialogHeader className="text-left"><DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Worship Schedule</DialogTitle><DialogDescription className="text-sm font-medium mt-1 text-left">Browse upcoming devotionals and gatherings.</DialogDescription></DialogHeader></div>
+                        <ScrollArea className="flex-1 min-h-0 p-8 text-left">
                             {ScheduleList}
                         </ScrollArea>
                     </DialogContent>
@@ -612,30 +613,30 @@ export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: s
             <Drawer open={isLogSoulOpen} onOpenChange={setIsLogSoulOpen}>
                 <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
                     <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left flex items-center justify-between gap-4">
-                        <DrawerHeader className="text-left flex-shrink-0 p-0">
-                            <DrawerTitle className="text-2xl font-black font-headline">Log Convert</DrawerTitle>
-                            <DrawerDescription className="text-sm font-medium mt-1">Record a new life won to this community.</DrawerDescription>
+                        <DrawerHeader className="text-left flex-shrink-0 p-0 text-left">
+                            <DrawerTitle className="text-2xl font-black font-headline text-left">Log Convert</DrawerTitle>
+                            <DrawerDescription className="text-sm font-medium mt-1 text-left">Record a new life won to this community.</DrawerDescription>
                         </DrawerHeader>
                         <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background" onClick={() => setIsLogSoulOpen(false)}>
                             <X className="h-5 w-5" />
                         </Button>
                     </div>
-                    <ScrollArea className="flex-1 min-h-0 p-8">
+                    <ScrollArea className="flex-1 min-h-0 p-8 text-left">
                         <LogSoulFormLazy onSoulLogged={() => setIsLogSoulOpen(false)} fellowships={[]} campaigns={[]} defaultFellowship={fellowship?.groupType === 'Fellowship' ? fellowship : undefined} defaultAssociation={fellowship?.groupType === 'Association' ? fellowship : undefined} />
                     </ScrollArea>
                 </DrawerContent>
             </Drawer>
 
             <AlertDialog open={!!memberToRemove} onOpenChange={(open) => !open && setMemberToRemove(null)}>
-                <AlertDialogContent className="rounded-3xl p-8">
-                    <AlertDialogHeader>
-                        <AlertDialogTitle className="text-2xl font-black font-headline">Remove Member?</AlertDialogTitle>
-                        <AlertDialogDescription className="text-sm font-medium">Are you sure you want to remove {memberToRemove?.firstName} from this community?</AlertDialogDescription>
+                <AlertDialogContent className="rounded-3xl p-8 text-left text-left">
+                    <AlertDialogHeader className="text-left text-left">
+                        <AlertDialogTitle className="text-2xl font-black font-headline text-left">Remove Member?</AlertDialogTitle>
+                        <AlertDialogDescription className="text-sm font-medium text-left">Are you sure you want to remove {memberToRemove?.firstName} from this community?</AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter className="gap-3 mt-6">
                         <AlertDialogCancel disabled={isProcessingRemoval} className="rounded-2xl h-12 font-bold">Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDeleteMember} disabled={isProcessingRemoval} className="bg-destructive hover:bg-destructive/90 rounded-2xl h-12 font-bold text-center">
-                          {isProcessingRemoval && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        <AlertDialogAction onClick={handleDeleteMember} disabled={isProcessingRemoval} className="bg-destructive hover:bg-destructive/90 rounded-2xl h-12 font-bold text-center text-left">
+                          {isProcessingRemoval && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}
                           Confirm Removal
                         </AlertDialogAction>
                     </AlertDialogFooter>
@@ -643,17 +644,18 @@ export default function FellowshipPageClient({ fellowshipId }: { fellowshipId: s
             </AlertDialog>
 
             <AlertDialog open={!!soulToUnassign} onOpenChange={(open) => !open && setSoulToUnassign(null)}>
-                <AlertDialogContent className="rounded-3xl p-8">
-                  <AlertDialogHeader>
-                    <AlertDialogTitle className="text-2xl font-black font-headline">Unassign Convert?</AlertDialogTitle>
-                    <AlertDialogDescription className="text-sm font-medium">Remove {soulToUnassign?.firstName} from this shared list?</AlertDialogDescription>
+                <AlertDialogContent className="rounded-3xl p-8 text-left text-left">
+                  <AlertDialogHeader className="text-left text-left">
+                    <AlertDialogTitle className="text-2xl font-black font-headline text-left">Unassign Convert?</AlertDialogTitle>
+                    <AlertDialogDescription className="text-sm font-medium text-left">Remove {soulToUnassign?.firstName} from this shared list?</AlertDialogDescription>
                   </AlertDialogHeader>
-                  <AlertDialogFooter className="gap-3 mt-6">
-                    <AlertDialogCancel className="rounded-xl h-11 font-bold">Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleRemoveSoul} disabled={isProcessingRemoval} className="bg-destructive hover:bg-destructive/90 rounded-xl h-11 font-bold text-center">{isProcessingRemoval && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Confirm Unassign</AlertDialogAction>
+                  <AlertDialogFooter className="gap-3 mt-6 text-left">
+                    <AlertDialogCancel className="rounded-xl h-11 font-bold text-left">Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleRemoveSoul} disabled={isProcessingRemoval} className="bg-destructive hover:bg-destructive/90 rounded-xl h-11 font-bold text-center text-left">{isProcessingRemoval && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}Confirm Unassign</AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
         </div>
     );
 }
+

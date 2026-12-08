@@ -14,7 +14,7 @@ export default function LegacyDashboardRedirectLayout({ children }: { children: 
   const [isRedirecting, setIsRedirecting] = useState(false);
 
   useEffect(() => {
-    if (pathname.startsWith('/dashboard')) {
+    if (pathname?.startsWith?.('/dashboard')) {
       const searchParams = typeof window !== 'undefined' ? window.location.search : '';
       setIsRedirecting(true);
       
