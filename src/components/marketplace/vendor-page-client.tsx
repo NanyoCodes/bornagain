@@ -148,7 +148,7 @@ function ProductDetailsDialog({
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2 opacity-40">
                     <ChevronDown className="h-4 w-4 animate-bounce" />
-                    <span className="text-[8px] font-bold uppercase tracking-widest text-left">Swipe to close</span>
+                    <span className="text-[8px] font-black uppercase tracking-widest text-left">Swipe to close</span>
                 </div>
                 <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground text-left" onClick={() => onOpenChange(false)}>
                     <X className="h-5 w-5 text-left" />
@@ -289,9 +289,7 @@ function ProductDetailsDialog({
     return (
         <Drawer open={isOpen} onOpenChange={onOpenChange}>
             <DrawerContent className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left sm:max-w-xl sm:mx-auto">
-                <DrawerHeader className="p-0 text-left">
-                    {header}
-                </DrawerHeader>
+                {header}
                 <ScrollArea className="flex-grow text-left">
                     {content}
                 </ScrollArea>
@@ -386,7 +384,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
         return (
             <div className="flex h-full w-full flex-col items-center justify-center py-32 text-center px-8 text-left">
                 <div className="h-20 w-20 bg-muted/20 rounded-full flex items-center justify-center mb-6">
-                    <Store className="h-10 w-10 text-muted-foreground opacity-20" />
+                    <Store className="h-10 w-10 text-muted-foreground opacity-20 text-left" />
                 </div>
                 <h2 className="text-2xl font-black font-headline uppercase tracking-tight text-center">Storefront Not Found</h2>
                 <p className="mt-2 text-sm text-muted-foreground max-w-xs mx-auto text-center">This Kingdom partner may have moved their station or closed their doors.</p>
@@ -609,7 +607,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                 </div>
 
                 <div className="space-y-2 text-left">
-                    <Label htmlFor="businessName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1" required>Business Name</Label>
+                    <Label htmlFor="businessName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Business Name</Label>
                     <Input id="businessName" name="businessName" defaultValue={vendor.businessName} className="h-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold" required />
                 </div>
 
@@ -718,9 +716,9 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                 </div>
             </ScrollArea>
             <div className="p-8 border-t bg-muted/5 flex flex-col sm:flex-row gap-3 shrink-0 text-left">
-                <Button type="button" variant="outline" onClick={() => { setIsAddMealOpen(false); setItemToEdit(null); setItemPhotoURL(''); }} className="flex-1 rounded-xl h-12 font-bold">Cancel</Button>
-                <Button type="submit" disabled={isSubmittingMeal || isUpdatingItem} className="flex-1 rounded-xl h-12 font-black shadow-lg uppercase tracking-widest text-center">
-                    {(isSubmittingMeal || isUpdatingItem) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button type="button" variant="outline" onClick={() => { setIsAddMealOpen(false); setItemToEdit(null); setItemPhotoURL(''); }} className="flex-1 rounded-xl h-12 font-bold text-left">Cancel</Button>
+                <Button type="submit" disabled={isSubmittingMeal || isUpdatingItem} className="flex-1 rounded-xl h-12 font-black shadow-lg uppercase tracking-widest text-center text-left">
+                    {(isSubmittingMeal || isUpdatingItem) && <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" />}
                     {isEdit ? 'SAVE CHANGES' : 'ADD TO CATALOG'}
                 </Button>
             </div>
@@ -735,25 +733,25 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                 <div className="px-4 sm:px-0 flex flex-col gap-6 pt-4 text-left">
                     <div className="flex items-center justify-between gap-4 text-left">
                         <div className="flex items-center gap-4 min-w-0 flex-1 text-left">
-                            <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm"><ArrowLeft className="h-6 w-6" /></Button>
-                            <Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/20 shadow-xl shrink-0">
-                                <AvatarImage src={vendor.photoURL || undefined} className="object-cover" />
-                                <AvatarFallback className="font-black bg-primary/10 text-primary uppercase"> {vendor.businessName?.charAt(0)}</AvatarFallback>
+                            <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-full shrink-0 h-10 w-10 border bg-background shadow-sm text-left"><ArrowLeft className="h-6 w-6 text-left" /></Button>
+                            <Avatar className="h-12 w-12 sm:h-14 sm:w-14 border-2 border-primary/20 shadow-xl shrink-0 text-left">
+                                <AvatarImage src={vendor.photoURL || undefined} className="object-cover text-left" />
+                                <AvatarFallback className="font-black bg-primary/10 text-primary uppercase text-left"> {vendor.businessName?.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="min-w-0 flex-1 text-left">
                                 <div className="flex items-center gap-2 mb-1 text-left">
-                                    {isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary" /> : <Utensils className="h-3.5 w-3.5 text-primary" />}
-                                    <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em]">{centerLabel}</span>
+                                    {isGiftVendor ? <Gift className="h-3.5 w-3.5 text-primary text-left" /> : <Utensils className="h-3.5 w-3.5 text-primary text-left" />}
+                                    <span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left">{centerLabel}</span>
                                 </div>
                                 <h1 className="text-2xl sm:text-4xl font-black font-headline uppercase leading-tight text-left">{vendor.businessName}</h1>
                                 {isOwner && (
                                     <div className="flex items-center gap-2 mt-2 text-left">
-                                        <Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background">
-                                            <Edit className="h-4 w-4" />
+                                        <Button variant="outline" size="icon" onClick={() => setIsEditVendorOpen(true)} className="h-8 w-8 rounded-full border-primary/20 text-primary hover:bg-primary/5 shadow-md bg-background text-left">
+                                            <Edit className="h-4 w-4 text-left" />
                                             <span className="sr-only text-left">Manage Store</span>
                                         </Button>
-                                        <Button variant="outline" size="icon" onClick={() => setIsDeleteVendorAlertOpen(true)} className="h-8 w-8 rounded-full border-destructive/20 text-destructive hover:bg-destructive/5 shadow-md bg-background">
-                                            <Trash2 className="h-4 w-4" />
+                                        <Button variant="outline" size="icon" onClick={() => setIsDeleteVendorAlertOpen(true)} className="h-8 w-8 rounded-full border-destructive/20 text-destructive hover:bg-destructive/5 shadow-md bg-background text-left">
+                                            <Trash2 className="h-4 w-4 text-left" />
                                             <span className="sr-only text-left">Delete Store</span>
                                         </Button>
                                     </div>
@@ -761,31 +759,31 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0 text-left">
-                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full shadow-lg border-primary/20 text-primary/60 hover:text-primary" onClick={handleShare}>
-                                <Share2 className="h-4 w-4 shrink-0" />
+                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full shadow-lg border-primary/20 text-primary/60 hover:text-primary text-left" onClick={handleShare}>
+                                <Share2 className="h-4 w-4 shrink-0 text-left" />
                             </Button>
                         </div>
                     </div>
 
                     <div className="relative w-full aspect-[21/9] sm:aspect-[3/1] rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border-4 border-background bg-muted text-left">
-                        {vendor.photoURL ? <Image src={vendor.photoURL} alt={vendor.businessName} fill className="object-cover transition-transform duration-700 group-hover:scale-105" unoptimized /> : <div className="w-full h-full flex flex-col items-center justify-center bg-primary/5"><Store className="h-16 w-16 text-primary opacity-10" /></div>}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                        {vendor.photoURL ? <Image src={vendor.photoURL} alt={vendor.businessName} fill className="object-cover transition-transform duration-700 group-hover:scale-105" unoptimized /> : <div className="w-full h-full flex flex-col items-center justify-center bg-primary/5 text-left"><Store className="h-16 w-16 text-primary opacity-10 text-left" /></div>}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent text-left" />
                         <div className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 text-white max-w-full pr-6 text-left">
                             <div className="flex items-center gap-2 opacity-80 mb-2 text-left">
-                                <MapPin className="h-3.5 w-3.5 text-primary" />
-                                <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest"> {vendor.location || 'Kingdom Network'}</p>
+                                <MapPin className="h-3.5 w-3.5 text-primary text-left" />
+                                <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-left"> {vendor.location || 'Kingdom Network'}</p>
                             </div>
                         </div>
                     </div>
 
                     <div className="bg-primary/5 border-2 border-dashed border-primary/10 p-6 rounded-[2rem] flex items-start gap-4 shadow-inner text-left">
                          <div className="flex items-start gap-4 min-w-0 text-left">
-                            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
-                                <Info className="h-6 w-6 text-primary" />
+                            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 text-left">
+                                <Info className="h-6 w-6 text-primary text-left" />
                             </div>
-                            <div className="min-w-0 flex-1">
-                                <h3 className="font-black text-lg uppercase tracking-tight leading-tight mb-1">Covenant Service</h3>
-                                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium text-balance">
+                            <div className="min-w-0 flex-1 text-left">
+                                <h3 className="font-black text-lg uppercase tracking-tight leading-tight mb-1 text-left">Covenant Service</h3>
+                                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium text-balance text-left">
                                     All transactions are coordinated directly between the sender and provider. By proceeding, you agree to settle payments using the provider's verified credentials.
                                 </p>
                             </div>
@@ -793,16 +791,16 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     </div>
 
                     <div className="relative text-left">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground opacity-40" />
-                        <Input placeholder={`Search ${itemLabel.toLowerCase()}s...`} value={itemSearchTerm} onChange={e => setItemSearchTerm(e.target.value)} className="h-12 sm:h-14 pl-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold w-full text-sm sm:text-lg" />
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground opacity-40 text-left" />
+                        <Input placeholder={`Search ${itemLabel.toLowerCase()}s...`} value={itemSearchTerm} onChange={e => setItemSearchTerm(e.target.value)} className="h-12 sm:h-14 pl-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold w-full text-sm sm:text-lg text-left" />
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 sm:px-0 text-left">
                     {isOwner && !itemSearchTerm && (
-                        <Card className="rounded-[2.5rem] border-2 border-dashed border-primary/20 bg-primary/[0.02] flex flex-col items-center justify-center p-8 text-center cursor-pointer hover:bg-primary/[0.05] transition-all min-h-[280px] shadow-sm" onClick={() => setIsAddMealOpen(true)}>
-                            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4"><Plus className="h-6 w-6 text-primary" /></div>
-                            <h3 className="font-black uppercase tracking-widest text-primary text-xs text-center"> {addLabel}</h3>
+                        <Card className="rounded-[2.5rem] border-2 border-dashed border-primary/20 bg-primary/[0.02] flex flex-col items-center justify-center p-8 text-center cursor-pointer hover:bg-primary/[0.05] transition-all min-h-[280px] shadow-sm text-left" onClick={() => setIsAddMealOpen(true)}>
+                            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-left"><Plus className="h-6 w-6 text-primary text-left" /></div>
+                            <h3 className="font-black uppercase tracking-widest text-primary text-xs text-center text-left"> {addLabel}</h3>
                         </Card>
                     )}
 
@@ -812,12 +810,12 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                             <Card key={meal.id} className="rounded-[2rem] overflow-hidden border-none shadow-md hover:shadow-xl transition-all group bg-card/50 backdrop-blur-sm flex flex-col h-full text-left" onClick={() => setViewingItem(meal)}>
                                 <CardContent className="p-0 text-left">
                                     <div className="aspect-[4/3] relative bg-muted text-left">
-                                        {meal.photoURL ? <Image src={meal.photoURL} alt={meal.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" unoptimized /> : <div className="w-full h-full flex items-center justify-center text-left">{isGiftVendor ? <Package className="h-12 w-12 text-muted-foreground opacity-10" /> : <Utensils className="h-12 w-12 text-muted-foreground opacity-10" />}</div>}
+                                        {meal.photoURL ? <Image src={meal.photoURL} alt={meal.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105 text-left" unoptimized /> : <div className="w-full h-full flex items-center justify-center text-left">{isGiftVendor ? <Package className="h-12 w-12 text-muted-foreground opacity-10 text-left" /> : <Utensils className="h-12 w-12 text-muted-foreground opacity-10 text-left" />}</div>}
                                         <div className="absolute top-4 right-4 flex flex-col items-end gap-1.5 text-left">
-                                            <Badge className="bg-primary text-white font-black text-[10px] px-3 h-8 rounded-full shadow-lg border-none tracking-widest"> {itemSymbol}{meal.price.toLocaleString()}</Badge>
-                                            {meal.deliveryFee ? <Badge variant="outline" className="bg-background/80 backdrop-blur-md text-muted-foreground font-black text-[7px] px-1.5 h-4 rounded-full border-none tracking-tighter shadow-sm"> + {itemSymbol}{meal.deliveryFee.toLocaleString()} DEL</Badge> : null}
+                                            <Badge className="bg-primary text-white font-black text-[10px] px-3 h-8 rounded-full shadow-lg border-none tracking-widest text-left"> {itemSymbol}{meal.price.toLocaleString()}</Badge>
+                                            {meal.deliveryFee ? <Badge variant="outline" className="bg-background/80 backdrop-blur-md text-muted-foreground font-black text-[7px] px-1.5 h-4 rounded-full border-none tracking-tighter shadow-sm text-left"> + {itemSymbol}{meal.deliveryFee.toLocaleString()} DEL</Badge> : null}
                                         </div>
-                                        {cartItem && <div className="absolute bottom-4 left-4 bg-primary text-white font-black text-xs h-8 w-8 rounded-full flex items-center justify-center shadow-xl animate-in zoom-in text-center"> {cartItem.quantity}</div>}
+                                        {cartItem && <div className="absolute bottom-4 left-4 bg-primary text-white font-black text-xs h-8 w-8 rounded-full flex items-center justify-center shadow-xl animate-in zoom-in text-center text-left"> {cartItem.quantity}</div>}
                                     </div>
                                     <div className="p-4 sm:p-5 space-y-1 flex-grow text-left">
                                         <h3 className="text-base sm:text-lg font-black uppercase tracking-tight truncate leading-tight mb-1 text-left">{meal.name}</h3>
@@ -826,20 +824,20 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                 </CardContent>
                                 <CardFooter className="p-4 sm:p-5 pt-0 flex gap-2 text-left" onClick={(e) => e.stopPropagation()}>
                                     {isOwner && (
-                                        <div className="flex gap-2">
-                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0" onClick={() => { setItemPhotoURL(meal.photoURL || ''); setItemToEdit(meal); }}><Edit className="h-4 w-4 text-primary" /></Button>
-                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0 text-destructive hover:bg-destructive/10" onClick={() => setItemToDelete(meal)}><Trash2 className="mr-2 h-4 w-4" /></Button>
+                                        <div className="flex gap-2 text-left">
+                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0 text-left" onClick={() => { setItemPhotoURL(meal.photoURL || ''); setItemToEdit(meal); }}><Edit className="h-4 w-4 text-primary text-left" /></Button>
+                                            <Button variant="outline" size="icon" className="h-10 w-10 rounded-xl shrink-0 text-destructive hover:bg-destructive/10 text-left" onClick={() => setItemToDelete(meal)}><Trash2 className="mr-2 h-4 w-4 text-left" /></Button>
                                         </div>
                                     )}
-                                    <div className="flex-1 min-w-0">
+                                    <div className="flex-1 min-w-0 text-left">
                                         {cartItem ? (
-                                            <div className="flex items-center gap-1 bg-muted/30 rounded-xl p-1 border">
-                                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" onClick={() => updateQuantity(meal.id, cartItem.quantity, -1)}><Minus className="h-3.5 w-3.5" /></Button>
-                                                <span className="flex-1 text-center font-black text-[10px] uppercase tracking-tighter text-center">IN PACKAGE</span>
-                                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" onClick={() => updateQuantity(meal.id, cartItem.quantity, 1)}><Plus className="h-3.5 w-3.5" /></Button>
+                                            <div className="flex items-center gap-1 bg-muted/30 rounded-xl p-1 border text-left">
+                                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-left" onClick={() => updateQuantity(meal.id, cartItem.quantity, -1)}><Minus className="h-3.5 w-3.5 text-left" /></Button>
+                                                <span className="flex-1 text-center font-black text-[10px] uppercase tracking-tighter text-center text-left">IN PACKAGE</span>
+                                                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-left" onClick={() => updateQuantity(meal.id, cartItem.quantity, 1)}><Plus className="h-3.5 w-3.5 text-left" /></Button>
                                             </div>
                                         ) : (
-                                            <Button onClick={() => addToCart(meal)} className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] shadow-lg shadow-primary/10 transition-all active:scale-90 text-center">{soulName ? `FOR ${soulName}` : 'ADD TO PACKAGE'}</Button>
+                                            <Button onClick={() => addToCart(meal)} className="w-full h-10 rounded-xl font-black uppercase tracking-widest text-[10px] shadow-lg shadow-primary/10 transition-all active:scale-90 text-center text-left">{soulName ? `FOR ${soulName}` : 'ADD TO PACKAGE'}</Button>
                                         )}
                                     </div>
                                 </CardFooter>
@@ -890,7 +888,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                                     <Edit className="h-4 w-4 text-primary text-left" />
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary text-left">Catalog Management</span>
                                 </div>
-                                <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left"> {itemLabel} Details</DialogTitle>
+                                <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left"> {itemLabel} Details</DrawerTitle>
                                 <DrawerDescription className="text-sm font-medium mt-1 text-left">Update item details and pricing.</DrawerDescription>
                             </div>
                             <div className="flex-grow min-h-0 overflow-hidden text-left">{itemForm(itemToEdit, true)}</div>
@@ -952,7 +950,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                     <AlertDialogFooter className="gap-3 mt-6 text-left">
                         <AlertDialogCancel className="rounded-xl h-11 font-bold text-left">Cancel</AlertDialogCancel>
                         <AlertDialogAction onClick={handleDeleteItem} disabled={isDeletingItem} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center">
-                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="mr-2 h-4 w-4" />}
+                            {isDeletingItem ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                             Delete
                         </AlertDialogAction>
                     </AlertDialogFooter>
@@ -971,7 +969,7 @@ export default function VendorPageClient({ vendorId }: { vendorId: string }) {
                         <AlertDialogFooter className="gap-3 mt-6 text-left">
                             <AlertDialogCancel disabled={isDeletingVendor} className="rounded-xl h-12 font-bold text-left">Cancel</AlertDialogCancel>
                             <AlertDialogAction onClick={handleDeleteVendor} disabled={isDeletingVendor} className="bg-destructive hover:bg-destructive/90 rounded-xl h-12 font-bold text-center">
-                                {isDeletingVendor ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="mr-2 h-4 w-4" />}
+                                {isDeletingVendor ? <Loader2 className="mr-2 h-4 w-4 animate-spin text-left" /> : <Trash2 className="mr-2 h-4 w-4 text-left" />}
                                 Confirm Deletion
                             </AlertDialogAction>
                         </AlertDialogFooter>
