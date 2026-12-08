@@ -359,7 +359,7 @@ function LandingContent() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center text-left">
                     <div className="order-2 lg:order-1 relative text-left">
                         <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl opacity-20 -z-10 text-left" />
-                        <Card className="rounded-[3rem] border-none shadow-2xl bg-zinc-950 overflow-hidden p-10 sm:p-16 space-y-8 text-left">
+                        <Card className="rounded-[2rem] border-none shadow-2xl bg-zinc-950 overflow-hidden p-10 sm:p-16 space-y-8 text-left">
                              <div className="flex items-center gap-3 text-left">
                                 <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20 text-left">
                                     <ShieldCheck className="h-7 w-7 text-white text-left" />

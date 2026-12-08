@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
@@ -525,7 +524,7 @@ export default function GroupCrusadeClient({ fellowshipId }: { fellowshipId: str
                                                                     <AvatarFallback className="font-black text-xl bg-muted text-muted-foreground uppercase text-left text-left text-left text-left">F</AvatarFallback>
                                                                 </Avatar>
                                                             </div>
-                                                            <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/40 animate-spin duration-[15s] opacity-20 pointer-events-none text-left text-left text-left" />
+                                                            <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/40 animate-spin [animation-duration:15s] opacity-20 pointer-events-none text-left text-left text-left" />
                                                         </div>
                                                         
                                                         <div className="space-y-2 text-center text-left text-left text-left">
@@ -587,7 +586,7 @@ export default function GroupCrusadeClient({ fellowshipId }: { fellowshipId: str
                                                     <div className="space-y-4 text-center text-left text-left">
                                                         <h3 className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight text-center text-left text-left text-left">Crusade Complete!</h3>
                                                         <div className="bg-zinc-900 rounded-[2rem] p-8 border-2 border-dashed border-primary/20 max-w-md mx-auto text-left text-left text-left text-left text-left">
-                                                            <div className="flex items-center justify-center gap-2 mb-3 text-left text-left text-left text-left">
+                                                            <div className="flex items-center justify-center gap-2 mb-3 text-left text-left text-left text-left text-left">
                                                                 <Badge className="bg-primary/20 text-primary border-none font-black text-[10px] text-left text-left text-left text-left text-left">KINGDOM VERSE</Badge>
                                                             </div>
                                                             <p className="text-xl font-black text-white uppercase tracking-widest text-center text-left text-left text-left text-left">{BIBLE_GAME_DATA[activeGameType][quizIndex]?.ref}</p>
