@@ -195,7 +195,7 @@ const SoulTableRow = React.memo(({ soul, isSelected, onSelect }: {
                         </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 text-left">
-                        <div className="font-black text-xs sm:text-sm md:text-base truncate capitalize tracking-tight">
+                        <div className="font-black text-xs sm:text-sm md:text-base truncate capitalize tracking-tight text-left">
                             {soul.firstName} {soul.lastName}
                         </div>
                         {soul.church && <div className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-1 font-medium truncate opacity-70"><Church className="h-3 w-3 shrink-0" />{soul.church}</div>}
@@ -394,3 +394,4 @@ export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, 
     </React.Fragment>
   );
 }
+
