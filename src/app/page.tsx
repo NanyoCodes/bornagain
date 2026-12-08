@@ -51,7 +51,9 @@ import {
   Sword,
   Trophy,
   Star,
-  Sun
+  Sun,
+  Palette,
+  Flag
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -661,6 +663,245 @@ function LandingContent() {
                 ))}
             </div>
           </div>
+        </section>
+
+        {/* NEW: Covenant Love Section */}
+        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
+            <div className="absolute inset-0 opacity-[0.05] pointer-events-none flex items-center justify-center">
+                <Heart className="h-[40rem] w-[40rem] text-primary" />
+            </div>
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row items-center gap-16">
+                    <div className="flex-1 space-y-8">
+                        <Badge className="bg-rose-500 text-white font-black px-4 py-1.5 rounded-full uppercase tracking-[0.2em] text-[10px]">THE COVENANT HEART</Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter">Sacrificial <span className="text-primary">Love.</span></h2>
+                        <p className="text-zinc-400 text-lg sm:text-xl leading-relaxed font-medium italic text-balance">
+                            Follow-up is not a task; it is the ultimate expression of Covenant Love. We provide the tools to ensure that when a soul enters the light, they are never left alone.
+                        </p>
+                        <div className="flex items-start gap-4 p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md">
+                            <Quote className="h-8 w-8 text-primary shrink-0 opacity-40" />
+                            <p className="text-sm text-zinc-300 font-medium leading-relaxed italic">
+                                "By this everyone will know that you are my disciples, if you love one another." — John 13:35
+                            </p>
+                        </div>
+                    </div>
+                    <div className="flex-1 grid grid-cols-2 gap-4">
+                        <div className="space-y-4 pt-12">
+                            <div className="aspect-[3/4] bg-primary/10 rounded-[2.5rem] border-2 border-dashed border-primary/20 flex items-center justify-center p-8 text-center group hover:bg-primary/20 transition-all">
+                                <div className="space-y-2">
+                                    <HandHeart className="h-10 w-10 text-primary mx-auto mb-2" />
+                                    <p className="text-xs font-black uppercase tracking-widest">Nurturing Touch</p>
+                                </div>
+                            </div>
+                            <div className="aspect-square bg-muted/10 rounded-[2.5rem] border border-white/5 flex items-center justify-center p-8 text-center">
+                                <div className="space-y-2">
+                                    <Users className="h-10 w-10 text-zinc-400 mx-auto mb-2" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-zinc-500">Shared Burden</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="space-y-4">
+                            <div className="aspect-square bg-muted/10 rounded-[2.5rem] border border-white/5 flex items-center justify-center p-8 text-center">
+                                <div className="space-y-2">
+                                    <HeartHandshake className="h-10 w-10 text-zinc-400 mx-auto mb-2" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-zinc-500">Unity Bond</p>
+                                </div>
+                            </div>
+                            <div className="aspect-[3/4] bg-indigo-500/10 rounded-[2.5rem] border-2 border-dashed border-indigo-500/20 flex items-center justify-center p-8 text-center group hover:bg-indigo-500/20 transition-all">
+                                <div className="space-y-2">
+                                    <ShieldCheck className="h-10 w-10 text-indigo-400 mx-auto mb-2" />
+                                    <p className="text-xs font-black uppercase tracking-widest text-indigo-500">Eternal Safety</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* NEW: Unshakeable Trust Section */}
+        <section className="py-24 bg-background relative overflow-hidden text-left">
+            <div className="max-w-7xl mx-auto px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div className="order-2 lg:order-1 relative">
+                        <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl opacity-20 -z-10" />
+                        <Card className="rounded-[3rem] border-none shadow-2xl bg-zinc-950 overflow-hidden p-10 sm:p-16 space-y-8">
+                             <div className="flex items-center gap-3">
+                                <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20">
+                                    <ShieldCheck className="h-7 w-7 text-white" />
+                                </div>
+                                <div className="space-y-0.5">
+                                    <h4 className="text-lg font-black text-white uppercase tracking-tight">The Trust Protocol</h4>
+                                    <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.3em]">Kingdom Standard Security</p>
+                                </div>
+                             </div>
+                             <ul className="space-y-6">
+                                {[
+                                    { t: "Identity Integrity", d: "Verified accounts ensure that every testimony and record is truthful.", i: User },
+                                    { t: "Privacy Sanctuary", d: "Your private logs and struggles remain confidential by choice.", i: Lock },
+                                    { t: "Global Credibility", d: "Strategic mobilization requires data you can rely on for the mission.", i: Globe }
+                                ].map((p, i) => (
+                                    <li key={i} className="flex gap-4 items-start group">
+                                        <div className="h-8 w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
+                                            <p.i className="h-4 w-4 text-primary" />
+                                        </div>
+                                        <div className="space-y-1">
+                                            <p className="font-bold text-zinc-200 text-sm uppercase tracking-widest">{p.t}</p>
+                                            <p className="text-xs text-zinc-500 font-medium leading-relaxed">{p.d}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                             </ul>
+                        </Card>
+                    </div>
+                    <div className="order-1 lg:order-2 space-y-8">
+                        <Badge className="bg-indigo-500/10 text-indigo-500 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">DIVINE INTEGRITY</Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter">Unshakeable <br/><span className="text-indigo-600">Trust.</span></h2>
+                        <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance">
+                            In a digital world, trust is our most valuable spiritual currency. BornAgain Global is engineered with high-fidelity security rules to protect your identity while magnifying the Glory of God.
+                        </p>
+                        <Button asChild variant="outline" className="h-12 rounded-xl font-black uppercase tracking-widest text-[10px] border-indigo-500/20 text-indigo-600 hover:bg-indigo-500/5">
+                            <Link href="/privacy-policy">OUR SECURITY COVENANT</Link>
+                        </Button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* NEW: Kingdom Community Section */}
+        <section className="py-24 bg-muted/30 relative overflow-hidden text-left">
+            <div className="max-w-7xl mx-auto px-6">
+                <div className="text-center mb-20 space-y-4">
+                    <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full">SYNERGY OF THE SAINTS</Badge>
+                    <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase tracking-tighter leading-none">The Alliance <br/><span className="text-primary">of Unity.</span></h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <Card className="rounded-[3rem] border-none shadow-xl bg-card overflow-hidden group hover:scale-[1.02] transition-all duration-500 border-l-8 border-l-blue-500">
+                        <CardHeader className="p-10 pb-4">
+                            <div className="h-14 w-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 border border-blue-500/20">
+                                <Users className="h-7 w-7 text-blue-500" />
+                            </div>
+                            <CardTitle className="text-2xl font-black uppercase tracking-tight">Community Hubs</CardTitle>
+                            <CardDescription className="text-sm font-medium mt-2 leading-relaxed">
+                                Fellowship groups and associations coordinate shared follow-up, ensuring no convert is left without a family.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardFooter className="p-10 pt-0">
+                            <Button asChild variant="link" className="p-0 text-blue-500 font-black uppercase tracking-widest text-[10px] group/btn">
+                                <Link href="/fellowships" className="flex items-center">EXPLORE HUBS <ChevronRight className="ml-1 h-3 w-3 group-hover/btn:translate-x-1 transition-transform" /></Link>
+                            </Button>
+                        </CardFooter>
+                    </Card>
+
+                    <Card className="rounded-[3rem] border-none shadow-xl bg-card overflow-hidden group hover:scale-[1.02] transition-all duration-500 border-l-8 border-l-indigo-500">
+                        <CardHeader className="p-10 pb-4">
+                            <div className="h-14 w-14 rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-6 border border-indigo-500/20">
+                                <HeartHandshake className="h-7 w-7 text-indigo-500" />
+                            </div>
+                            <CardTitle className="text-2xl font-black uppercase tracking-tight">Strategic Alliance</CardTitle>
+                            <CardDescription className="text-sm font-medium mt-2 leading-relaxed">
+                                Connect with spiritual partners for high-fidelity accountability. Iron sharpens iron in the pursuit of the Great Commission.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardFooter className="p-10 pt-0">
+                            <Button asChild variant="link" className="p-0 text-indigo-500 font-black uppercase tracking-widest text-[10px] group/btn">
+                                <Link href="/accountability" className="flex items-center">FIND A PARTNER <ChevronRight className="ml-1 h-3 w-3 group-hover/btn:translate-x-1 transition-transform" /></Link>
+                            </Button>
+                        </CardFooter>
+                    </Card>
+                </div>
+            </div>
+        </section>
+
+        {/* NEW: Global Kingdom Culture Section */}
+        <section className="py-24 bg-background relative overflow-hidden text-left">
+            <div className="absolute top-0 right-0 p-24 opacity-[0.02] pointer-events-none text-primary">
+                <Globe className="h-96 w-96" />
+            </div>
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col lg:flex-row gap-16 items-center">
+                    <div className="flex-1 space-y-10">
+                        <div className="space-y-6">
+                            <Badge className="bg-emerald-500/10 text-emerald-600 px-4 py-1.5 rounded-full font-black uppercase tracking-[0.2em] text-[10px]">GLOBAL CITIZENRY</Badge>
+                            <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase leading-none tracking-tighter">Peoples <br/>& <span className="text-emerald-600">Culture.</span></h2>
+                            <p className="text-lg text-muted-foreground font-medium leading-relaxed italic text-balance">
+                                BornAgain Global is the digital meeting point for every nation, tribe, and tongue. We celebrate the unique cultural expressions of the Body of Christ while remaining unified under one Lord.
+                            </p>
+                        </div>
+                        
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="p-6 rounded-[2rem] bg-muted/20 space-y-2 border border-dashed">
+                                <Flag className="h-6 w-6 text-primary opacity-40 mb-2" />
+                                <h4 className="font-black uppercase tracking-widest text-[10px]">National Stations</h4>
+                                <p className="text-[10px] text-muted-foreground leading-relaxed font-medium">Localized hubs to address specific territorial needs.</p>
+                            </div>
+                            <div className="p-6 rounded-[2rem] bg-muted/20 space-y-2 border border-dashed">
+                                <Palette className="h-6 w-6 text-primary opacity-40 mb-2" />
+                                <h4 className="font-black uppercase tracking-widest text-[10px]">Kingdom Art</h4>
+                                <p className="text-[10px] text-muted-foreground leading-relaxed font-medium">Creative expressions of faith from across the globe.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex-1 w-full max-w-lg">
+                        <div className="relative aspect-square rounded-[3rem] overflow-hidden shadow-2xl border-4 border-background">
+                            <Image 
+                                src="https://picsum.photos/seed/cultures/800/800" 
+                                alt="Global Cultures" 
+                                fill 
+                                className="object-cover" 
+                                data-ai-hint="global diversity"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/60 to-transparent flex flex-col justify-end p-10">
+                                <p className="text-white font-black text-2xl uppercase tracking-tighter leading-none">Unified in <br/>Diversity.</p>
+                                <p className="text-emerald-100 text-xs font-medium mt-2 italic">A global movement with a local heartbeat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* NEW: History of Evangelism Section */}
+        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden text-left">
+            <div className="max-w-7xl mx-auto px-6 relative z-10">
+                <div className="flex flex-col items-center gap-12">
+                    <div className="text-center space-y-4 max-w-3xl">
+                        <Badge variant="outline" className="text-primary border-primary/20 font-black uppercase tracking-[0.4em] text-[10px] px-8 py-2 rounded-full">GREAT COMMISSION LEGACY</Badge>
+                        <h2 className="text-4xl sm:text-7xl font-black font-headline uppercase tracking-tighter leading-none">The Engine of <br/><span className="text-primary">Transformation.</span></h2>
+                        <p className="text-zinc-400 text-lg leading-relaxed font-medium italic text-balance mx-auto">
+                            Soul-winning has always been the heartbeat of the Kingdom. From the early house churches to modern-day revivals, the proclamation of Jesus Christ remains the only solution for humanity.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
+                        {[
+                            { t: "Apostolic Zeal", d: "Early believers spread the Word with irrefutable miracle evidence.", i: Flame },
+                            { t: "Modern Revival", d: "Continuing the work of great soul-winners throughout history.", i: Sparkles },
+                            { t: "The Final Harvest", d: "Organizing the global workforce for the final move of God.", i: Target }
+                        ].map((h, i) => (
+                            <Card key={i} className="rounded-[2.5rem] bg-white/5 border border-white/10 shadow-2xl flex flex-col items-center text-center p-8 sm:p-12 hover:bg-white/10 transition-all duration-500">
+                                <div className="h-16 w-16 rounded-2xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20 mb-6">
+                                    <h.i className="h-8 w-8 text-white" />
+                                </div>
+                                <h3 className="text-xl font-black uppercase tracking-tight mb-3">{h.t}</h3>
+                                <p className="text-sm text-zinc-500 font-medium leading-relaxed italic">{h.d}</p>
+                            </Card>
+                        ))}
+                    </div>
+                    
+                    <div className="pt-12 text-center w-full">
+                        <div className="h-px bg-white/10 w-full mb-12" />
+                        <blockquote className="max-w-2xl mx-auto space-y-6">
+                            <Quote className="h-10 w-10 text-primary opacity-30 mx-auto" />
+                            <p className="text-2xl sm:text-4xl font-black uppercase tracking-tighter leading-tight italic">
+                                "The harvest is plentiful, but the laborers are few."
+                            </p>
+                            <cite className="block text-[10px] font-bold text-primary uppercase tracking-[0.4em] not-italic">— Matthew 9:37</cite>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
         </section>
 
         {/* Global Miracle Feed Section */}
