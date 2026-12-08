@@ -8,7 +8,6 @@ import { FontSizeProvider } from '@/components/font-size-provider';
 import { SearchProvider } from '@/context/search-context';
 import { Inter } from 'next/font/google';
 import { cn } from '@/lib/utils';
-import Script from 'next/script';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -113,7 +112,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn(inter.variable)} suppressHydrationWarning>
       <body className="font-body antialiased">
-        <Script
+        <script
           id="organization-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

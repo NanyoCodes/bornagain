@@ -310,19 +310,15 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
       <div className="flex shrink-0 w-auto">
         <Link href={user ? "/testimonies" : "/"} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           {logo && (
-            <Avatar className="h-11 w-11 md:h-14 md:w-14 shadow-sm transition-transform hover:scale-105 active:scale-95 border border-transparent">
-              <AvatarImage src={logo.imageUrl} alt={logo.description} className="object-cover" />
-              <AvatarFallback className="font-black font-serif flex items-center justify-center p-1">
-                <Image 
-                  src={logo.imageUrl} 
-                  alt="BornAgain" 
-                  width={40} 
-                  height={40} 
-                  className="object-contain" 
-                  priority
-                />
-              </AvatarFallback>
-            </Avatar>
+            <div className="relative h-11 w-11 md:h-14 md:w-14">
+              <Image 
+                src={logo.imageUrl} 
+                alt="BornAgain" 
+                fill
+                className="object-contain" 
+                priority
+              />
+            </div>
           )}
         </Link>
       </div>
