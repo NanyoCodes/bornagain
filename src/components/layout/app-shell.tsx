@@ -1,6 +1,7 @@
 'use client';
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState, useRef, useCallback, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -183,7 +184,7 @@ function CartButton() {
         {cartItems && cartItems.length > 0 ? (
             <div className="space-y-3">
                 {cartItems.map((item: any) => (
-                    <div key={item.id} className="flex items-center gap-3 p-3 rounded-xl border bg-muted/5 group/item">
+                    <div key={item.id} className="flex items-center gap-3 p-3 rounded-xl border bg-muted/5 group/item text-left">
                         <Avatar className="h-10 w-10 border shrink-0">
                             <AvatarImage src={item.photoURL} />
                             <AvatarFallback>P</AvatarFallback>
@@ -309,16 +310,22 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
       <div className="flex shrink-0 w-auto">
         <Link href={user ? "/testimonies" : "/"} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           {logo && (
-            <Avatar className="h-11 w-11 md:h-14 md:w-14 shadow-sm transition-transform hover:scale-105 active:scale-95 border border-transparent">
-              <AvatarImage src={logo.imageUrl} alt={logo.description} className="object-cover" />
-              <AvatarFallback className="font-black font-serif">B</AvatarFallback>
-            </Avatar>
+            <div className="relative h-11 w-11 md:h-14 md:w-14">
+              <Image 
+                src={logo.imageUrl} 
+                alt="BornAgain" 
+                fill 
+                priority
+                fetchPriority="high"
+                className="object-contain"
+              />
+            </div>
           )}
         </Link>
       </div>
 
       <nav className="hidden md:flex flex-1 justify-center items-center h-full min-w-0">
-        <div className="flex items-center gap-1 lg:gap-2 h-full max-w-full overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 lg:gap-2 h-full max-w-full overflow-x-auto no-scrollbar text-left">
           {navItems.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
             return (
@@ -789,7 +796,7 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
   );
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export default function AppShell({ children }: { children: React.ReactNode }) {
   const { user } = useUser();
   const firestore = useFirestore();
 
