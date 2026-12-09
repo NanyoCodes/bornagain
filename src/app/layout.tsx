@@ -7,7 +7,6 @@ import { CookieConsentBanner } from '@/components/cookie-consent-banner';
 import { FontSizeProvider } from '@/components/font-size-provider';
 import { Inter } from 'next/font/google';
 import { cn } from '@/lib/utils';
-import Script from 'next/script';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -72,7 +71,6 @@ export const metadata: Metadata = {
     images: [bornAgainLogoUrl],
     creator: '@bornagainglobal',
   },
-  manifest: '/manifest.webmanifest',
   icons: {
     icon: [
       { url: bornAgainLogoUrl, type: 'image/png', sizes: '192x192' },
@@ -111,8 +109,14 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={cn(inter.variable)} suppressHydrationWarning>
+<<<<<<< HEAD
       <head>
         <script
+=======
+      <body className="font-body antialiased">
+        <script
+          id="organization-schema"
+>>>>>>> origin/main
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />

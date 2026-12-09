@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -169,7 +168,7 @@ export function AssignFellowshipDialog({ soul, fellowships, isOpen, onOpenChange
                                         <span className="sr-only text-left">Unassign</span>
                                     </Button>
                                   </TooltipTrigger>
-                                  <TooltipContent className="text-left"><p className="text-[10px] sm:text-xs text-left">Unassign from this {groupType}</p></TooltipContent>
+                                  <TooltipContent className="text-left"><p className="text-[10px] font-bold text-left">Unassign from this {groupType}</p></TooltipContent>
                                 </Tooltip>
                               </TooltipProvider>
                           ) : (
@@ -309,4 +308,3 @@ export function AssignFellowshipDialog({ soul, fellowships, isOpen, onOpenChange
     </Dialog>
   );
 }
-

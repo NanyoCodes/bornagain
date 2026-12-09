@@ -6,6 +6,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '../ui/button';
 import { Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const splashScriptures = [
   "Are you BornAgain? Make known among the nations what He has done.",
@@ -54,12 +55,18 @@ export function SplashScreen({ onDismiss }: SplashScreenProps) {
                     rotate: [0, 2, -2, 0]
                 }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 text-left"
+                className="relative z-10 text-left h-32 w-32 sm:h-48 sm:w-48"
             >
-                <Avatar className="h-32 w-32 sm:h-48 sm:w-48 shadow-2xl ring-8 ring-primary/10 border-4 border-background text-left">
-                  <AvatarImage src={logoUrl} alt="BornAgain Logo" className="text-left" />
-                  <AvatarFallback className="text-4xl bg-primary/10 text-primary font-black text-left">B</AvatarFallback>
-                </Avatar>
+                {logoUrl && (
+                    <Image 
+                        src={logoUrl} 
+                        alt="BornAgain" 
+                        fill 
+                        className="object-contain drop-shadow-2xl" 
+                        priority
+                        fetchPriority="high"
+                    />
+                )}
             </motion.div>
         </div>
         

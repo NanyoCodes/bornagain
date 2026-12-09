@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -6,7 +5,7 @@ import { useDoc, useFirestore, useUser } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import type { UserProfile } from '@/lib/types';
 import { WordChallengeGame } from '@/components/accountability/word-challenge-game';
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 import { Loader2, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import React, { useMemo } from 'react';

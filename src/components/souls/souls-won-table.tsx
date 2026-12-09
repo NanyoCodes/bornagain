@@ -128,21 +128,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { bibleData } from "@/lib/bible-data";
 import { errorEmitter } from "@/firebase/error-emitter";
 import { FirestorePermissionError } from "@/firebase/errors";
-import { IntercessionHubDialog, MessageHubDialog, ShareWordDialog, SoulProfileContent, getStatusClasses } from "./soul-profile-content";
-
-const ACTION_ICON_MAP: Record<string, any> = {
-    'prayed_together': Sparkles,
-    'studied_bible': BookOpen,
-    'shared_meal': Utensils,
-    'visited_home': Home,
-    'introduced_friend': Users,
-    'gave_gift': Gift,
-    'phone_call': Phone,
-    'text_message': MessageSquare,
-    'helped_with_need': Heart,
-    'invited_to_event': Calendar,
-    'matchmaking': HeartHandshake,
-};
+import { IntercessionHubDialog, MessageHubDialog, ShareWordDialog, SoulProfileContent, getStatusClasses, ACTION_ICON_MAP } from "./soul-profile-content";
 
 const SoulCard = React.memo(({ soul, onClick }: { 
   soul: Soul; 
@@ -158,13 +144,13 @@ const SoulCard = React.memo(({ soul, onClick }: {
                             {soul.firstName?.charAt(0) || 'S'}
                         </AvatarFallback>
                     </Avatar>
-                    <div className="min-w-0 text-left text-left">
-                        <div className="flex items-center gap-2 text-left text-left flex-wrap">
+                    <div className="min-w-0 text-left">
+                        <div className="flex items-center gap-2 text-left flex-wrap">
                             <p className="font-bold truncate text-[13px] sm:text-base leading-tight capitalize tracking-tight text-left">
                               {soul.firstName || 'Unknown'} {soul.lastName || ''}
                             </p>
                         </div>
-                        <div className="flex flex-wrap gap-1.5 items-center mt-1.5 text-left text-left text-left">
+                        <div className="flex flex-wrap gap-1.5 items-center mt-1.5 text-left">
                             <Badge className={cn("h-5 px-1.5 text-[9px] uppercase font-black tracking-widest text-left", getStatusClasses(soul.status))} variant="outline">{soul.status}</Badge>
                             {soul.fellowshipName && <Badge variant="secondary" className="h-5 px-1.5 text-[8px] uppercase font-black tracking-tighter bg-primary/5 text-primary border-primary/20 shrink-0 text-left">Fellowship</Badge>}
                         </div>
@@ -208,7 +194,7 @@ const SoulTableRow = React.memo(({ soul, isSelected, onSelect }: {
 });
 SoulTableRow.displayName = "SoulTableRow";
 
-export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, onFollowUp, onViewHistory, onExportSingle, onOpenAssignDialog, onEdit, onDelete, onAssess }: {
+export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, onFollowUp, onViewHistory, onExportSingle, onOpenAssignDialog, onEdit, onDelete, onAssess, onAddChild }: {
   souls: Soul[];
   allSouls: Soul[];
   loading: boolean;
@@ -221,6 +207,7 @@ export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, 
   onEdit: (soul: Soul) => void;
   onDelete: (soul: Soul) => void;
   onAssess: (soul: Soul) => void;
+  onAddChild: (p1: Soul, p2?: Soul | null) => void;
 }) {
   const isMobile = useIsMobile();
   const [mounted, setMounted] = React.useState(false);
@@ -262,7 +249,7 @@ export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, 
 
   if (loading || !mounted) {
     return (
-        <div className="space-y-4 text-left">
+        <div className="space-y-4">
             {[...Array(5)].map((_, i) => (
                 <div key={i} className="flex items-center space-x-4 p-4 border-b last:border-0 bg-card/50 backdrop-blur-sm rounded-xl text-left">
                     <Skeleton className="h-12 w-12 rounded-full text-left" />
@@ -305,32 +292,32 @@ export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, 
 
   return (
     <React.Fragment>
-      <div className="flex flex-col lg:flex-row gap-8 items-start text-left text-left">
-          <div className="flex-1 w-full text-left text-left">
+      <div className="flex flex-col lg:flex-row gap-8 items-start text-left">
+          <div className="flex-1 w-full text-left">
               {isMobile ? (
-                  <div className="space-y-px text-left text-left">
+                  <div className="space-y-px text-left">
                       {souls.map((soul) => (
                           <SoulCard key={soul.id} soul={soul} onClick={() => onSelect(soul.id)} />
                       ))}
                   </div>
               ) : (
-                  <Card className="rounded-none sm:rounded-[2rem] border-x-0 sm:border-x shadow-xl bg-card/50 backdrop-blur-sm overflow-hidden text-left text-left">
-                      <CardHeader className="p-8 border-b bg-muted/5 text-left text-left text-left">
-                          <CardTitle className="text-2xl font-black font-headline tracking-tight flex items-center gap-3 uppercase text-left text-left">
-                              <Heart className="h-6 w-6 text-primary fill-current text-left text-left" />
+                  <Card className="rounded-none sm:rounded-[2rem] border-x-0 sm:border-x shadow-xl bg-card/50 backdrop-blur-sm overflow-hidden text-left">
+                      <CardHeader className="p-8 border-b bg-muted/5 text-left">
+                          <CardTitle className="text-2xl font-black font-headline tracking-tight flex items-center gap-3 uppercase text-left">
+                              <Heart className="h-6 w-6 text-primary fill-current text-left" />
                               Harvest Dashboard
                           </CardTitle>
-                          <CardDescription className="text-base font-medium text-left text-left">Keep track of spiritual development and community integration.</CardDescription>
+                          <CardDescription className="text-base font-medium text-left">Keep track of spiritual development and community integration.</CardDescription>
                       </CardHeader>
-                      <CardContent className="p-0 text-left text-left">
-                          <div className="overflow-x-auto text-left text-left">
-                              <Table className="text-left text-left">
-                                  <TableHeader className="bg-muted/10 text-left text-left">
-                                      <TableRow className="hover:bg-transparent text-left text-left">
-                                          <TableHead className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground text-left text-left">Soul Identity</TableHead>
+                      <CardContent className="p-0 text-left">
+                          <div className="overflow-x-auto text-left">
+                              <Table className="text-left">
+                                  <TableHeader className="bg-muted/10 text-left">
+                                      <TableRow className="hover:bg-transparent text-left">
+                                          <TableHead className="p-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground text-left">Soul Identity</TableHead>
                                       </TableRow>
                                   </TableHeader>
-                                  <TableBody className="text-left text-left">
+                                  <TableBody className="text-left">
                                       {souls.map((soul) => (
                                       <SoulTableRow 
                                           key={soul.id} 
@@ -347,7 +334,7 @@ export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, 
               )}
           </div>
 
-          <div className="hidden lg:block w-[320px] shrink-0 sticky top-24 text-left text-left">
+          <div className="hidden lg:block w-[320px] shrink-0 sticky top-24 text-left">
               <AnimatePresence mode="wait">
                   {selectedSoul ? (
                       <motion.div
@@ -358,14 +345,14 @@ export function SoulsWonTable({ souls, allSouls, loading, selectedId, onSelect, 
                           className="space-y-6 text-left"
                       >
                           {profileView}
-                          <p className="text-[8px] font-black uppercase text-muted-foreground/40 tracking-[0.3em] text-center text-left text-left text-left">
+                          <p className="text-[8px] font-black uppercase text-muted-foreground/40 tracking-[0.3em] text-center text-left">
                               {selectedSoul.firstName} {selectedSoul.lastName}
                           </p>
                       </motion.div>
                   ) : (
-                      <div className="text-center py-20 px-8 border-2 border-dashed rounded-[2rem] bg-muted/5 text-left text-left">
-                          <Users className="h-10 w-10 text-muted-foreground opacity-10 mx-auto mb-4 text-left text-left" />
-                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center text-balance text-left text-left">Select a record to preview identity</p>
+                      <div className="text-center py-20 px-8 border-2 border-dashed rounded-[2rem] bg-muted/5 text-left">
+                          <Users className="h-10 w-10 text-muted-foreground opacity-10 mx-auto mb-4 text-left" />
+                          <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 text-center text-balance text-left">Select a record to preview identity</p>
                       </div>
                   )}
               </AnimatePresence>

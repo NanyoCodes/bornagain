@@ -2,9 +2,19 @@
   "placeholderImages": [
     {
       "id": "logo",
+<<<<<<< HEAD
       "description": "BornAgain Global high-fidelity sunrise emblem",
       "imageUrl": "https://i.postimg.cc/QtNvtVgW/53615b5b-45e3-40cd-8ddf-0afceb74d114-removalai-preview.png",
       "imageHint": "bornagain sunrise logo"
+=======
+      "description": "BornAgain Global Logo",
+      "imageUrl": "https://i.postimg.cc/QtNvtVgW/53615b5b-45e3-40cd-8ddf-0afceb74d114-removalai-preview.png",
+<<<<<<< HEAD
+      "imageHint": "bornagain sunrise emblem"
+=======
+      "imageHint": "bornagain logo emblem"
+>>>>>>> backup-main-remote
+>>>>>>> origin/main
     },
     {
       "id": "hero-bg",
