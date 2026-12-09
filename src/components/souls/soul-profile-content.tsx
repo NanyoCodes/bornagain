@@ -205,15 +205,15 @@ export function IntercessionHubDialog({ isOpen, onOpenChange, soul, onComplete }
   };
   
   const headerContent = (
-    <div className="p-8 border-b bg-muted/10 shrink-0 flex items-center justify-between gap-4 text-left">
+    <div className="p-8 border-b bg-muted/10 shrink-0 flex items-center justify-between gap-4 text-left text-left">
         <div className="min-w-0 text-left">
             <DialogHeader className="p-0 text-left">
-                <div className="flex items-center gap-2 mb-1 text-left">
-                    <HandHeart className="h-4 w-4 text-primary text-left" />
-                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Kingdom Altar</span>
+                <div className="flex items-center gap-2 mb-1 text-left text-left">
+                    <HandHeart className="h-4 w-4 text-primary text-left text-left" />
+                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left">Kingdom Altar</span>
                 </div>
-                <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Intercession Hub</DialogTitle>
-                <DialogDescription className="text-sm font-medium mt-1 text-left text-left">Draft a powerful prayer for {soul?.firstName}.</DialogDescription>
+                <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">Intercession Hub</DialogTitle>
+                <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left">Draft a powerful prayer for {soul?.firstName}.</DialogDescription>
             </DialogHeader>
         </div>
         <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground text-left" onClick={() => onOpenChange(false)}>
@@ -223,10 +223,10 @@ export function IntercessionHubDialog({ isOpen, onOpenChange, soul, onComplete }
   );
 
   const contentBody = (
-    <div className="p-8 space-y-8 text-left">
+    <div className="p-8 space-y-8 text-left text-left text-left">
         <div className="space-y-3 text-left">
             <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Select Prayer Focus</label>
-            <div className="flex flex-wrap gap-2 text-left text-left">
+            <div className="flex flex-wrap gap-2 text-left text-left text-left text-left">
                 {prayerTemplates.map(t => (
                     <Button 
                         key={t.id} 
@@ -241,12 +241,12 @@ export function IntercessionHubDialog({ isOpen, onOpenChange, soul, onComplete }
             </div>
         </div>
 
-        <div className="space-y-2 relative text-left">
-            <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left">Customize Your Prayer</Label>
+        <div className="space-y-2 relative text-left text-left">
+            <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left">Customize Your Prayer</Label>
             <Textarea 
                 value={text} 
                 onChange={e => setText(e.target.value)} 
-                className="min-h-[200px] rounded-[2rem] bg-muted/20 border-none shadow-inner text-base leading-relaxed p-8 focus:ring-2 focus:ring-primary/20 text-left" 
+                className="min-h-[200px] rounded-[2rem] bg-muted/20 border-none shadow-inner text-base leading-relaxed p-8 focus:ring-2 focus:ring-primary/20 text-left text-left" 
             />
             <Button 
                 variant="ghost" 
@@ -259,9 +259,9 @@ export function IntercessionHubDialog({ isOpen, onOpenChange, soul, onComplete }
             </Button>
         </div>
 
-        <div className="p-5 rounded-2xl bg-primary/5 border border-dashed border-primary/20 flex items-start gap-4 text-left text-left">
+        <div className="p-5 rounded-2xl bg-primary/5 border border-dashed border-primary/20 flex items-start gap-4 text-left text-left text-left">
             <Info className="h-5 w-5 text-primary shrink-0 mt-0.5 text-left" />
-            <p className="text-[11px] text-muted-foreground leading-relaxed font-medium text-left text-left">
+            <p className="text-[11px] text-muted-foreground leading-relaxed font-medium text-left text-left text-left">
                 Once finalized, this prayer will be shared with the convert through your chosen messaging channel to strengthen their faith.
             </p>
         </div>
@@ -269,7 +269,7 @@ export function IntercessionHubDialog({ isOpen, onOpenChange, soul, onComplete }
         <Button 
             onClick={() => onComplete(text)} 
             disabled={!text.trim()} 
-            className="w-full h-16 rounded-[1.5rem] font-black shadow-xl shadow-primary/30 uppercase tracking-widest text-base active:scale-95 transition-all text-center"
+            className="w-full h-16 rounded-[1.5rem] font-black shadow-xl shadow-primary/30 uppercase tracking-widest text-base active:scale-95 transition-all text-center text-left"
         >
             <Send className="mr-3 h-5 w-5 text-left" />
             PROCEED TO CHANNEL
@@ -305,15 +305,15 @@ export function IntercessionHubDialog({ isOpen, onOpenChange, soul, onComplete }
 export function MessageHubDialog({ isOpen, onOpenChange, soul, onChannelSelect }: { isOpen: boolean; onOpenChange: (open: boolean) => void; soul: Soul | null; onChannelSelect: (channel: 'whatsapp' | 'sms') => void; }) {
   const isMobile = useIsMobile();
   const headerContent = (
-    <div className="p-8 border-b bg-muted/10 shrink-0 flex items-center justify-between gap-4 text-left text-left">
+    <div className="p-8 border-b bg-muted/10 shrink-0 flex items-center justify-between gap-4 text-left text-left text-left">
         <div className="min-w-0 text-left">
-            <DialogHeader className="p-0 text-left text-left">
-                <div className="flex items-center gap-2 mb-2 text-left">
-                    <MessageSquare className="h-4 w-4 text-primary text-left" />
-                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left">Channel Select</span>
+            <DialogHeader className="p-0 text-left text-left text-left">
+                <div className="flex items-center gap-2 mb-2 text-left text-left">
+                    <MessageSquare className="h-4 w-4 text-primary text-left text-left" />
+                    <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em] text-left text-left">Channel Select</span>
                 </div>
-                <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left">Message Hub</DialogTitle>
-                <DialogDescription className="text-sm font-medium mt-1 text-left">How would you like to encourage {soul?.firstName}?</DialogDescription>
+                <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left">Message Hub</DialogTitle>
+                <DialogDescription className="text-sm font-medium mt-1 text-left text-left text-left">How would you like to encourage {soul?.firstName}?</DialogDescription>
             </DialogHeader>
         </div>
         <Button variant="outline" size="icon" className="rounded-full h-9 w-9 shrink-0 border bg-background text-muted-foreground/60 hover:text-foreground text-left" onClick={() => onOpenChange(false)}>
@@ -322,12 +322,12 @@ export function MessageHubDialog({ isOpen, onOpenChange, soul, onChannelSelect }
     </div>
   );
   const contentBody = (
-    <div className="flex flex-col gap-3 p-8 text-left">
-        <Button onClick={() => onChannelSelect('whatsapp')} className="h-14 rounded-2xl gap-3 font-black uppercase tracking-[0.1em] shadow-lg text-center text-left">
-            <WhatsAppIcon className="h-5 w-5 text-left" /> WhatsApp External
+    <div className="flex flex-col gap-3 p-8 text-left text-left">
+        <Button onClick={() => onChannelSelect('whatsapp')} className="h-14 rounded-2xl gap-3 font-black uppercase tracking-[0.1em] shadow-lg text-center text-left text-left">
+            <WhatsAppIcon className="h-5 w-5 text-left text-left" /> WhatsApp External
         </Button>
-        <Button onClick={() => onChannelSelect('sms')} variant="outline" className="h-14 rounded-2xl gap-3 font-black uppercase tracking-[0.1em] border-2 border-primary/20 text-primary hover:bg-primary/5 text-center text-left">
-            <MessageSquare className="h-5 w-5 text-left" /> Standard SMS
+        <Button onClick={() => onChannelSelect('sms')} variant="outline" className="h-14 rounded-2xl gap-3 font-black uppercase tracking-[0.1em] border-2 border-primary/20 text-primary hover:bg-primary/5 text-center text-left text-left">
+            <MessageSquare className="h-5 w-5 text-left text-left" /> Standard SMS
         </Button>
     </div>
   );
@@ -401,68 +401,67 @@ export function ShareWordDialog({ isOpen, onOpenChange, soul, onSelectVerse }: {
 
   const headerContent = (
     <div className="p-8 border-b bg-muted/10 shrink-0 flex items-center justify-between gap-4 text-left text-left text-left text-left">
-      <div className="min-w-0 text-left text-left">
-        <DialogHeader className="p-0 text-left text-left text-left">
-          <div className="flex items-center gap-3 mb-2 text-left">
+      <div className="min-w-0 text-left text-left text-left text-left">
+        <DialogHeader className="p-0 text-left text-left text-left text-left">
+          <div className="flex items-center gap-3 mb-2 text-left text-left text-left">
             {view !== 'hub' && <Button variant="ghost" size="icon" className="h-6 w-6 rounded-full -ml-2 text-left text-left" onClick={() => setView(view === 'verses' ? 'chapters' : view === 'chapters' ? 'books' : 'hub')}><ArrowLeft className="h-4 w-4 text-left text-left" /></Button>}
-            <Target className="h-5 w-5 text-primary text-left text-left" /><span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left">Kingdom Study</span>
+            <Target className="h-5 w-5 text-primary text-left text-left text-left" /><span className="text-[10px] font-black text-primary uppercase tracking-[0.3em] text-left text-left text-left">Kingdom Study</span>
           </div>
-          <DialogTitle className="text-xl sm:text-2xl font-black font-headline uppercase tracking-tight text-left text-left">
+          <DialogTitle className="text-xl sm:text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left">
               {view === 'hub' ? "Share the Word" : view === 'books' ? "Select Book" : view === 'chapters' ? `${selectedBook}: Chapter` : `${selectedBook} ${selectedChapter}`}
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm font-medium text-left text-left text-left">
+          <DialogDescription className="text-xs sm:text-sm font-medium text-left text-left text-left text-left">
               {view === 'hub' ? `Equip ${soul?.firstName} with the living Word.` : `Browsing ${selectedBook || 'Bible'}...`}
           </DialogDescription>
         </DialogHeader>
       </div>
-      {view !== 'hub' && <Button variant="outline" size="icon" className="rounded-full h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground/40 text-left text-left" onClick={() => onOpenChange(false)}><X className="h-5 w-5 text-left text-left" /></Button>}
+      {view !== 'hub' && <Button variant="outline" size="icon" className="rounded-full h-8 w-8 sm:h-10 sm:w-10 text-muted-foreground/40 text-left text-left text-left" onClick={() => onOpenChange(false)}><X className="h-5 w-5 text-left text-left text-left" /></Button>}
     </div>
   );
 
   const contentBody = (
     <div className="p-4 sm:p-10 text-left text-left text-left text-left">
         {view === 'hub' && (
-            <div className="space-y-8 text-left text-left">
-                <div className="relative text-left text-left"><Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground opacity-40 text-left text-left" /><Input placeholder="Search Bible (e.g. John 3:16)..." value={bibleSearch} onChange={e => setBibleSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSearch()} className="h-12 pl-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left text-left" /></div>
-                {searchResults.map((res, idx) => (<Button key={idx} variant="outline" className="w-full h-auto p-4 rounded-2xl border-primary/20 bg-primary/5 flex flex-col items-start gap-3 border-2 border-dashed text-left text-left" onClick={() => onSelectVerse(`"${res.text.trim()}" — ${res.reference}`)}><span className="font-black text-[9px] uppercase tracking-widest text-primary text-left text-left"> {res.reference}</span><p className="text-xs text-muted-foreground italic line-clamp-4 text-left text-left">"{res.text.trim()}"</p></Button>))}
-                <div className="grid grid-cols-2 gap-4 text-left text-left">
-                    <Button onClick={() => setView('books')} variant="outline" className="h-24 rounded-2xl border-2 border-primary/20 text-primary flex flex-col items-center justify-center p-4 text-center text-left">
-                        <BookOpen className="h-6 w-6 mb-1 text-left text-left" />
-                        <span className="text-[10px] font-black uppercase text-center text-left text-left">Browse Bible</span>
+            <div className="space-y-8 text-left text-left text-left">
+                <div className="relative text-left text-left text-left"><Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground opacity-40 text-left text-left text-left" /><Input placeholder="Search Bible (e.g. John 3:16)..." value={bibleSearch} onChange={e => setBibleSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleSearch()} className="h-12 pl-12 rounded-2xl bg-muted/20 border-none shadow-inner font-bold text-left text-left text-left" /></div>
+                {searchResults.map((res, idx) => (<Button key={idx} variant="outline" className="w-full h-auto p-4 rounded-2xl border-primary/20 bg-primary/5 flex flex-col items-start gap-3 border-2 border-dashed text-left text-left text-left" onClick={() => onSelectVerse(`"${res.text.trim()}" — ${res.reference}`)}><span className="font-black text-[9px] uppercase tracking-widest text-primary text-left text-left text-left"> {res.reference}</span><p className="text-xs text-muted-foreground italic line-clamp-4 text-left text-left text-left">"{res.text.trim()}"</p></Button>))}
+                <div className="grid grid-cols-2 gap-4 text-left text-left text-left">
+                    <Button onClick={() => setView('books')} variant="outline" className="h-24 rounded-2xl border-2 border-primary/20 text-primary flex flex-col items-center justify-center p-4 text-center text-left text-left">
+                        <BookOpen className="h-6 w-6 mb-1 text-left text-left text-left" />
+                        <span className="text-[10px] font-black uppercase text-center text-left text-left text-left">Browse Bible</span>
                     </Button>
-                    <Button variant="outline" asChild className="h-24 rounded-2xl border-2 border-primary/20 text-primary flex flex-col items-center justify-center p-4 text-center text-left">
+                    <Button variant="outline" asChild className="h-24 rounded-2xl border-2 border-primary/20 text-primary flex flex-col items-center justify-center p-4 text-center text-left text-left">
                         <Link href="/dashboard/bible">
-                            <BookMarked className="h-6 w-6 mb-1 text-left text-left" />
-                            <span className="text-[10px] font-black uppercase text-center text-left text-left">Open Reader</span>
+                            <BookMarked className="h-6 w-6 mb-1 text-left text-left text-left" />
+                            <span className="text-[10px] font-black uppercase text-center text-left text-left text-left">Open Reader</span>
                         </Link>
                     </Button>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-left">{kingdomVerses.map((v, idx) => (
-                    <Button key={idx} variant="ghost" className="w-full justify-start h-auto py-4 px-4 rounded-2xl bg-muted/5 border border-transparent hover:bg-primary/10 transition-all text-left block text-left text-left" onClick={() => onSelectVerse(`"${v.text.trim()}" — ${v.reference}`)}>
-                        <span className="font-black text-[9px] uppercase tracking-widest text-primary text-left text-left"> {v.reference}</span>
-                        <p className="text-xs text-muted-foreground italic line-clamp-2 text-left text-left">"{v.text}"</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-left text-left">{kingdomVerses.map((v, idx) => (
+                    <Button key={idx} variant="ghost" className="w-full justify-start h-auto py-4 px-4 rounded-2xl bg-muted/5 border border-transparent hover:bg-primary/10 transition-all text-left block text-left text-left text-left" onClick={() => onSelectVerse(`"${v.text.trim()}" — ${v.reference}`)}>
+                        <span className="font-black text-[9px] uppercase tracking-widest text-primary text-left text-left text-left"> {v.reference}</span>
+                        <p className="text-xs text-muted-foreground italic line-clamp-2 text-left text-left text-left">"{v.text}"</p>
                     </Button>))}
                 </div>
             </div>
         )}
-        {view === 'books' && <div className="p-2 grid grid-cols-2 sm:grid-cols-3 gap-2 text-left text-left">{bibleData.map(book => (<Button key={book.name} variant="outline" className="h-12 rounded-xl font-bold uppercase text-[9px] text-center text-left" onClick={() => { setSelectedBook(book.name); setView('chapters'); }}>{book.name}</Button>))}</div>}
-        {view === 'chapters' && <div className="p-2 grid grid-cols-5 sm:grid-cols-8 gap-2 text-left text-left">{selectedBook && bibleData.find(b => b.name === selectedBook)?.chapters.map(ch => (<Button key={ch.chapter} variant="outline" className="h-9 w-9 p-0 rounded-lg font-black text-xs text-center text-left" onClick={() => handleSelectChapter(ch.chapter)}>{ch.chapter}</Button>))}</div>}
-        {view === 'verses' && <div className="space-y-4 pb-12 text-left text-left"><div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 mb-6 text-left text-left text-left"><p className="text-[10px] font-black uppercase text-primary mb-1 text-left text-left">SELECTED</p><p className="text-xs font-bold text-muted-foreground text-left text-left">{selectedVerses.length > 0 ? `${selectedBook} ${selectedChapter}:${selectedVerses.join(', ')}` : 'Select verses below...'}</p></div><div className="space-y-1 font-serif text-left text-left text-left">{loadingVerses ? <div className="flex justify-center py-20 text-left text-left text-left"><Loader2 className="h-8 w-8 animate-spin text-primary opacity-20 text-left text-left text-left" /></div> : chapterContent?.verses.map(v => (<div key={v.verse} className={cn("p-3 rounded-xl transition-all cursor-pointer border-2 text-left text-left", selectedVerses.includes(v.verse) ? "bg-primary/10 border-primary/40" : "bg-transparent border-transparent hover:bg-muted/50")} onClick={() => setSelectedVerses(prev => prev.includes(v.verse) ? prev.filter(vs => vs !== v.verse) : [...prev, v.verse].sort((a,b)=>a-b))}><sup className="text-[10px] font-black mr-2 opacity-40 text-left text-left">{v.verse}</sup><span className="text-sm leading-relaxed text-left text-left">{v.text}</span></div>))}</div></div>}
+        {view === 'books' && <div className="p-2 grid grid-cols-2 sm:grid-cols-3 gap-2 text-left text-left text-left">{bibleData.map(book => (<Button key={book.name} variant="outline" className="h-12 rounded-xl font-bold uppercase text-[9px] text-center text-left text-left" onClick={() => { setSelectedBook(book.name); setView('chapters'); }}>{book.name}</Button>))}</div>}
+        {view === 'chapters' && <div className="p-2 grid grid-cols-5 sm:grid-cols-8 gap-2 text-left text-left text-left">{selectedBook && bibleData.find(b => b.name === selectedBook)?.chapters.map(ch => (<Button key={ch.chapter} variant="outline" className="h-9 w-9 p-0 rounded-lg font-black text-xs sm:text-sm text-center text-left text-left" onClick={() => handleSelectChapter(ch.chapter)}>{ch.chapter}</Button>))}</div>}
+        {view === 'verses' && <div className="space-y-4 pb-12 text-left text-left text-left"><div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 mb-6 text-left text-left text-left text-left"><p className="text-[10px] font-black uppercase text-primary mb-1 text-left text-left text-left">SELECTED</p><p className="text-xs font-bold text-muted-foreground text-left text-left text-left">{selectedVerses.length > 0 ? `${selectedBook} ${selectedChapter}:${selectedVerses.join(', ')}` : 'Select verses below...'}</p></div><div className="space-y-1 font-serif text-left text-left text-left text-left">{loadingVerses ? <div className="flex justify-center py-20 text-left text-left text-left text-left"><Loader2 className="h-8 w-8 animate-spin text-primary opacity-20 text-left text-left text-left text-left" /></div> : chapterContent?.verses.map(v => (<div key={v.verse} className={cn("p-3 rounded-xl transition-all cursor-pointer border-2 text-left text-left text-left", selectedVerses.includes(v.verse) ? "bg-primary/10 border-primary/40" : "bg-transparent border-transparent hover:bg-muted/50")} onClick={() => setSelectedVerses(prev => prev.includes(v.verse) ? prev.filter(vs => vs !== v.verse) : [...prev, v.verse].sort((a,b)=>a-b))}><sup className="text-[10px] font-black mr-2 opacity-40 text-left text-left text-left">{v.verse}</sup><span className="text-sm leading-relaxed text-left text-left text-left">{v.text}</span></div>))}</div></div>}
     </div>
   );
 
-  const footer = view === 'verses' && <div className="p-6 border-t bg-muted/5 flex flex-col sm:flex-row gap-3 shrink-0 text-left text-left"><Button variant="outline" onClick={() => setSelectedVerses([])} className="rounded-xl h-12 flex-1 font-bold text-center text-left">Clear</Button><Button onClick={handleShareSelected} disabled={selectedVerses.length === 0} className="rounded-xl h-12 flex-[2] font-black uppercase tracking-widest shadow-lg shadow-primary/20 text-center text-center text-left">SHARE SELECTED ({selectedVerses.length})</Button></div>;
+  const footer = view === 'verses' && <div className="p-6 border-t bg-muted/5 flex flex-col sm:flex-row gap-3 shrink-0 text-left text-left text-left"><Button variant="outline" onClick={() => setSelectedVerses([])} className="rounded-xl h-12 flex-1 font-bold text-center text-left text-left">Clear</Button><Button onClick={handleShareSelected} disabled={selectedVerses.length === 0} className="rounded-xl h-12 flex-[2] font-black uppercase tracking-widest shadow-lg shadow-primary/20 text-center text-center text-left text-left">SHARE SELECTED ({selectedVerses.length})</Button></div>;
 
   if (isMobile) return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-        <SheetHeader className="p-0 text-left text-left text-left">
+      <SheetContent side="bottom" className="h-[95dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
+        <SheetHeader className="p-0 text-left text-left text-left text-left">
           {headerContent}
         </SheetHeader>
         <ScrollArea className="flex-grow text-left text-left">
           {contentBody}
         </ScrollArea>
-        {footer}
       </SheetContent>
     </Sheet>
   );
@@ -474,7 +473,6 @@ export function ShareWordDialog({ isOpen, onOpenChange, soul, onSelectVerse }: {
         <ScrollArea className="flex-1 min-h-0 text-left text-left">
           {contentBody}
         </ScrollArea>
-        {footer}
       </DialogContent>
     </Dialog>
   );
@@ -706,7 +704,7 @@ export function SoulProfileContent({ soul, onFollowUp, onViewHistory, onEdit, on
                     <div className="space-y-4 pl-1 text-left text-left">
                         {sortedHistory.length > 0 ? sortedHistory.slice(0, 3).map((log, index) => { 
                             const logDate = safeToDate(log.date); 
-                            const logMemberName = typeof log.memberName === 'string' ? log.memberName.split(' ')[0] : 'Member';
+                            const logMemberName = (typeof log.memberName === 'string' && log.memberName.trim()) ? log.memberName.split(' ')[0] : 'Member';
                             return (
                                 <div key={index} className="relative text-left text-left">
                                     <div className="pl-4 border-l-4 border-primary/20 space-y-4 text-left text-left">
@@ -788,13 +786,13 @@ export function SoulProfileContent({ soul, onFollowUp, onViewHistory, onEdit, on
         <Dialog open={isHelpNeedDialogOpen} onOpenChange={setIsHelpNeedDialogOpen}>
             <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl text-left text-left text-left">
                 <div className="p-8 border-b bg-muted/10 text-left text-left text-left">
-                    <DialogHeader className="text-left text-left text-left">
+                    <DialogHeader className="text-left text-left text-left text-left">
                         <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left">Health Status</DialogTitle>
                         <DialogDescription className="text-sm font-medium text-left text-left text-left">Record a health-related update for {soul?.firstName}.</DialogDescription>
                     </DialogHeader>
                 </div>
                 <div className="p-8 space-y-6 text-left text-left text-left">
-                    <div className="space-y-2 text-left text-left text-left text-left">
+                    <div className="space-y-2 text-left text-left text-left text-left text-left">
                         <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1 text-left text-left text-left">Update Details</Label>
                         <Textarea 
                             placeholder="e.g. Visited for checkup, confirmed recovery, prayed for healing..." 
