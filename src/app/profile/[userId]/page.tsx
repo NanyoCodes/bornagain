@@ -1,5 +1,5 @@
 import UserProfileClient from "@/components/profile/user-profile-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 
 type Params = Promise<{ userId: string }>;
 

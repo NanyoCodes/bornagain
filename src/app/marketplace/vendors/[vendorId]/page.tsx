@@ -1,15 +1,13 @@
-'use client';
-
 import VendorPageClient from "@/components/marketplace/vendor-page-client";
-import { AppShell } from "@/components/layout/app-shell";
-import { useParams } from "next/navigation";
+import AppShell from "@/components/layout/app-shell";
+
+type Params = Promise<{ vendorId: string }>;
 
 /**
  * @fileOverview Root-level page for individual vendor storefronts.
  */
-export default function VendorStorefrontPage() {
-    const params = useParams();
-    const vendorId = params.vendorId as string;
+export default async function VendorStorefrontPage({ params }: { params: Params }) {
+    const { vendorId } = await params;
     
     return (
         <AppShell>

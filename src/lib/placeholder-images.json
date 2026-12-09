@@ -4,7 +4,11 @@
       "id": "logo",
       "description": "BornAgain Global Logo",
       "imageUrl": "https://i.postimg.cc/QtNvtVgW/53615b5b-45e3-40cd-8ddf-0afceb74d114-removalai-preview.png",
+<<<<<<< HEAD
       "imageHint": "bornagain sunrise emblem"
+=======
+      "imageHint": "bornagain logo emblem"
+>>>>>>> backup-main-remote
     },
     {
       "id": "hero-bg",

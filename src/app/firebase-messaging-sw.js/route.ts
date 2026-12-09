@@ -1,3 +1,4 @@
+
 import { NextResponse } from 'next/server';
 
 /**
@@ -26,7 +27,7 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification.title || 'Kingdom Alert';
   const notificationOptions = {
     body: payload.notification.body || 'A new update is available in the Kingdom Network.',
-    icon: 'https://i.postimg.cc/NMWvPrRn/Born-Again-Sunrise-Emblem.png'
+    icon: 'https://i.postimg.cc/QtNvtVgW/53615b5b-45e3-40cd-8ddf-0afceb74d114-removalai-preview.png'
   };
 
   self.registration.showNotification(notificationTitle, notificationOptions);

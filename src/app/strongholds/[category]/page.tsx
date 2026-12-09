@@ -1,5 +1,5 @@
 import { StrongholdCategoryClient } from '@/components/strongholds/stronghold-category-client';
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 
 type Params = Promise<{ category: string }>;
 

@@ -604,7 +604,7 @@ export default function CampaignPageClient({ campaignId }: { campaignId: string 
                                 {participants?.map(p => (
                                     <Link key={p.id} href={`/profile/${p.userId}`} className="flex items-center gap-3 p-3 rounded-2xl border bg-muted/5 hover:bg-muted/10 transition-all text-left text-left text-left text-left">
                                         <Avatar className="h-9 w-9 border shadow-sm text-left text-left text-left text-left text-left"><AvatarImage src={p.photoURL} className="text-left text-left text-left text-left" /><AvatarFallback className="font-bold text-xs text-left text-left text-left text-left"> {p.firstName?.charAt(0)}</AvatarFallback></Avatar>
-                                        <div className="min-w-0 flex-1 text-left text-left text-left text-left"><p className="font-bold text-sm truncate uppercase tracking-tight text-left text-left text-left text-left">{p.firstName} {p.lastName}</p></div>
+                                        <div className="min-w-0 flex-1 text-left text-left text-left text-left text-left text-left"><p className="font-bold text-sm truncate uppercase tracking-tight text-left text-left text-left text-left">{p.firstName} {p.lastName}</p></div>
                                     </Link>
                                 ))}
                             </div>
@@ -695,7 +695,7 @@ export default function CampaignPageClient({ campaignId }: { campaignId: string 
                         <CardHeader className="pb-3 text-left text-left text-left text-left text-left"><CardTitle className="text-sm font-bold uppercase tracking-widest text-muted-foreground text-left text-left text-left text-left">Organizer</CardTitle></CardHeader>
                         <CardContent className="text-left text-left text-left text-left text-left">
                             <Link href={isOwner ? '/profile' : `/profile/${campaign.organizerId}`} className="flex items-center gap-4 group p-3 -mx-3 rounded-2xl hover:bg-muted/50 transition-all text-left text-left text-left text-left">
-                                <Avatar className="h-12 w-12 border-2 border-primary/20 shadow-xl text-left text-left text-left text-left text-left"><AvatarFallback className="font-black text-left text-left text-left text-left text-left"> {campaign.organizerFirstName?.charAt(0)}</AvatarFallback></Avatar>
+                                <Avatar className="h-12 w-12 border-2 border-primary/20 shadow-xl shrink-0 text-left text-left text-left text-left text-left"><AvatarFallback className="font-black text-left text-left text-left text-left text-left"> {campaign.organizerFirstName?.charAt(0)}</AvatarFallback></Avatar>
                                 <div className="min-w-0 flex-1 text-left text-left text-left text-left text-left"><span className="font-black text-base group-hover:text-primary transition-colors block truncate uppercase text-left text-left text-left text-left"> {campaign.organizerFirstName} {campaign.organizerLastName}</span><span className="text-[9px] font-black uppercase text-muted-foreground tracking-widest text-left text-left text-left text-left">Mission Leader</span></div>
                             </Link>
                         </CardContent>
@@ -712,8 +712,8 @@ export default function CampaignPageClient({ campaignId }: { campaignId: string 
                             <DrawerDescription className="text-sm font-medium mt-1">Record a soul won in "{campaign.title}".</DrawerDescription>
                         </DrawerHeader>
                     </div>
-                    <div className="flex-1 overflow-y-auto no-scrollbar text-left text-left text-left text-left">
-                        <div className="p-8 text-left text-left text-left text-left">
+                    <div className="flex-1 overflow-y-auto no-scrollbar text-left text-left text-left text-left text-left">
+                        <div className="p-8 text-left text-left text-left text-left text-left">
                             <LogSoulFormLazy onSoulLogged={() => setIsLogSoulOpen(false)} fellowships={activeFellowships || []} campaigns={[]} defaultCampaign={campaign} />
                         </div>
                     </div>

@@ -1,9 +1,9 @@
-
 'use client';
 
 import ChallengeDetailsClient from "@/components/territories/challenge-details-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 import { useParams } from "next/navigation";
+import { Loader2 } from "lucide-react";
 
 /**
  * @fileOverview Dynamic route for regional challenge details and solutions.

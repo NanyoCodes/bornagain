@@ -1,7 +1,6 @@
-
 'use client';
 
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 import GroupCrusadeClient from '@/components/games/group-crusade-client';
 import { useParams } from 'next/navigation';
 import { Suspense } from 'react';

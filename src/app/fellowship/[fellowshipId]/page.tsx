@@ -1,6 +1,5 @@
-
 import FellowshipPageClient from "@/components/fellowship/fellowship-page-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 
 type Params = Promise<{ fellowshipId: string }>;
 
