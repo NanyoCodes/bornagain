@@ -246,7 +246,7 @@ function CartButton() {
         <div className="p-8 border-b bg-muted/10 shrink-0">
             <div className="flex items-center gap-2 mb-1">
                 <ShoppingCart className="h-5 w-5 text-primary" />
-                <span className="text-[10px) font-black uppercase text-primary tracking-[0.3em]">Kingdom Offering</span>
+                <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em]">Kingdom Offering</span>
             </div>
             <DialogHeader className="text-left">
                 <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Pending Offering</DialogTitle>
@@ -312,7 +312,6 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
                 alt="BornAgain" 
                 fill 
                 priority
-                fetchPriority="high"
                 className="object-contain"
               />
             </div>
@@ -661,15 +660,15 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
 
   const isTakeoverPage = useMemo(() => {
     return (
-      pathname.startsWith('/chats') ||
-      pathname.startsWith('/dashboard/chats') ||
-      pathname.startsWith('/notes') ||
-      pathname.startsWith('/dashboard/notes') ||
-      pathname.startsWith('/bible') ||
-      pathname.startsWith('/dashboard/bible') ||
-      pathname.startsWith('/notifications') ||
-      pathname.startsWith('/dashboard/notifications') ||
-      pathname.startsWith('/games/crusade')
+      pathname?.startsWith('/chats') ||
+      pathname?.startsWith('/dashboard/chats') ||
+      pathname?.startsWith('/notes') ||
+      pathname?.startsWith('/dashboard/notes') ||
+      pathname?.startsWith('/bible') ||
+      pathname?.startsWith('/dashboard/bible') ||
+      pathname?.startsWith('/notifications') ||
+      pathname?.startsWith('/dashboard/notifications') ||
+      pathname?.startsWith('/games/crusade')
     );
   }, [pathname]);
 
@@ -711,7 +710,7 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
 
   const isProfileIncomplete = !!(user && userProfile && (!userProfile.firstName?.trim() || !userProfile.lastName?.trim() || !userProfile.photoURL?.trim()));
 
-  const showBottomNav = !isTakeoverPage || pathname.includes('/chats');
+  const showBottomNav = !isTakeoverPage || pathname?.includes('/chats');
 
   return (
     <div className={cn("flex w-full flex-col overflow-x-hidden text-left", isTakeoverPage ? "h-dvh" : "min-h-dvh")}>
