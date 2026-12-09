@@ -111,12 +111,13 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={cn(inter.variable)} suppressHydrationWarning>
-      <body className="font-body antialiased text-left">
-        <Script
-          id="organization-schema"
+      <head>
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+      </head>
+      <body className="font-body antialiased text-left">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
