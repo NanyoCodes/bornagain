@@ -96,20 +96,16 @@ const navItems = [
   { href: "/growth", label: "Growth", icon: TrendingUp, color: "text-orange-500" },
   { href: "/souls-won", label: "Souls", icon: UserPlus, color: "text-amber-500" },
   { href: "/testimonies", label: "TESTIMONIES", icon: Newspaper, color: "text-primary" },
-  { href: "/victory-hub", label: "Victory", icon: ShieldCheck, color: "text-indigo-600" },
-  { href: "/territories", label: "Regions", icon: Globe, color: "text-primary" },
-  { href: "/games", label: "Games", icon: Gamepad2, color: "text-primary" },
   { href: "/campaigns", label: "Missions", icon: Target, color: "text-rose-500" },
+  { href: "/victory-hub", label: "Victory", icon: ShieldCheck, color: "text-indigo-600" },
 ];
 
 const itemColors: Record<string, string> = {
   "/growth": "from-orange-500 to-orange-600",
   "/souls-won": "from-amber-500 to-amber-600",
   "/testimonies": "from-primary to-orange-600",
-  "/victory-hub": "from-indigo-600 to-violet-700",
-  "/territories": "from-primary to-blue-600",
-  "/games": "from-primary to-purple-600",
   "/campaigns": "from-rose-500 to-rose-600",
+  "/victory-hub": "from-indigo-600 to-violet-700",
 };
 
 const inspirationalMessages = [
@@ -140,6 +136,49 @@ const SYSTEM_NOTIFICATION_TYPES = [
   'pending_provision',
   'org_invite'
 ];
+
+/**
+ * @fileOverview Standard AppShell for BornAgain Global.
+ * Moved to default export to ensure reliable evaluation in the App Router.
+ */
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const unreadChatNotificationsQuery = useMemo(() => {
+    if (!user?.uid || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', '==', 'new_chat_message'), where('isRead', '==', false));
+  }, [user?.uid, firestore]);
+  const { data: unreadChatNotifications } = useCollection<Notification>(unreadChatNotificationsQuery);
+
+  const unreadOtherNotificationsQuery = useMemo(() => {
+    if (!user?.uid || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', 'in', SYSTEM_NOTIFICATION_TYPES), where('isRead', '==', false));
+  }, [user?.uid, firestore]);
+  const { data: unreadOtherNotifications } = useCollection<Notification>(unreadOtherNotificationsQuery);
+
+  const unreadChatCount = unreadChatNotifications?.length ?? 0;
+  const unreadNotifCount = unreadOtherNotifications?.length ?? 0;
+
+  return (
+    <SearchProvider>
+        <Suspense fallback={
+            <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center text-left">
+                <div className="relative mx-auto w-fit text-left">
+                    <Loader2 className="h-10 w-10 animate-spin text-primary text-left" />
+                </div>
+            </div>
+        }>
+            <ShellInner 
+              unreadChatCount={unreadChatCount} 
+              unreadNotifCount={unreadNotifCount}
+            >
+              {children}
+            </ShellInner>
+        </Suspense>
+    </SearchProvider>
+  );
+}
 
 function CartButton() {
   const { user } = useUser();
@@ -310,19 +349,15 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
       <div className="flex shrink-0 w-auto">
         <Link href={user ? "/testimonies" : "/"} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           {logo && (
-            <Avatar className="h-11 w-11 md:h-14 md:w-14 shadow-sm transition-transform hover:scale-105 active:scale-95 border border-transparent">
-              <AvatarImage src={logo.imageUrl} alt={logo.description} className="object-cover" />
-              <AvatarFallback className="font-black font-serif flex items-center justify-center p-1">
-                <Image 
-                  src={logo.imageUrl} 
-                  alt="BornAgain" 
-                  width={40} 
-                  height={40} 
-                  className="object-contain" 
-                  priority
-                />
-              </AvatarFallback>
-            </Avatar>
+             <Image 
+                src={logo.imageUrl} 
+                alt="BornAgain" 
+                width={56} 
+                height={56} 
+                className="h-11 w-11 md:h-14 md:w-14 object-contain transition-transform hover:scale-105 active:scale-95" 
+                priority
+                fetchPriority="high"
+            />
           )}
         </Link>
       </div>
@@ -796,44 +831,5 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
         </Dialog>
       ) : null}
     </div>
-  );
-}
-
-export function AppShell({ children }: { children: React.ReactNode }) {
-  const { user } = useUser();
-  const firestore = useFirestore();
-
-  const unreadChatNotificationsQuery = useMemo(() => {
-    if (!user?.uid || !firestore) return null;
-    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', '==', 'new_chat_message'), where('isRead', '==', false));
-  }, [user?.uid, firestore]);
-  const { data: unreadChatNotifications } = useCollection<Notification>(unreadChatNotificationsQuery);
-
-  const unreadOtherNotificationsQuery = useMemo(() => {
-    if (!user?.uid || !firestore) return null;
-    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', 'in', SYSTEM_NOTIFICATION_TYPES), where('isRead', '==', false));
-  }, [user?.uid, firestore]);
-  const { data: unreadOtherNotifications } = useCollection<Notification>(unreadOtherNotificationsQuery);
-
-  const unreadChatCount = unreadChatNotifications?.length ?? 0;
-  const unreadNotifCount = unreadOtherNotifications?.length ?? 0;
-
-  return (
-    <SearchProvider>
-        <Suspense fallback={
-            <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center text-left">
-                <div className="relative mx-auto w-fit text-left">
-                    <Loader2 className="h-10 w-10 animate-spin text-primary text-left" />
-                </div>
-            </div>
-        }>
-            <ShellInner 
-              unreadChatCount={unreadChatCount} 
-              unreadNotifCount={unreadNotifCount}
-            >
-              {children}
-            </ShellInner>
-        </Suspense>
-    </SearchProvider>
   );
 }
