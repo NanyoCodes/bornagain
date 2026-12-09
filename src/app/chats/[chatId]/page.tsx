@@ -1,8 +1,9 @@
 'use client';
 
 import ChatPageClient from "@/components/chat/chat-page-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 import { useParams } from "next/navigation";
+import { Loader2 } from "lucide-react";
 
 /**
  * @fileOverview Standalone root-level page for specific chat conversations.

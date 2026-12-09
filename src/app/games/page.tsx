@@ -1,6 +1,6 @@
 'use client';
 
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 import GamesPageClient from '@/components/games/games-page-client';
 import { Suspense } from 'react';
 import { Loader2 } from 'lucide-react';

@@ -1,8 +1,7 @@
-
 'use client';
 
 import ChallengeDetailsClient from "@/components/territories/challenge-details-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 import { useParams } from "next/navigation";
 
 /**

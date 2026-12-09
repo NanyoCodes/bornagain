@@ -96,20 +96,16 @@ const navItems = [
   { href: "/growth", label: "Growth", icon: TrendingUp, color: "text-orange-500" },
   { href: "/souls-won", label: "Souls", icon: UserPlus, color: "text-amber-500" },
   { href: "/testimonies", label: "TESTIMONIES", icon: Newspaper, color: "text-primary" },
-  { href: "/victory-hub", label: "Victory", icon: ShieldCheck, color: "text-indigo-600" },
-  { href: "/territories", label: "Regions", icon: Globe, color: "text-primary" },
-  { href: "/games", label: "Games", icon: Gamepad2, color: "text-primary" },
   { href: "/campaigns", label: "Missions", icon: Target, color: "text-rose-500" },
+  { href: "/victory-hub", label: "Victory", icon: ShieldCheck, color: "text-indigo-600" },
 ];
 
 const itemColors: Record<string, string> = {
   "/growth": "from-orange-500 to-orange-600",
   "/souls-won": "from-amber-500 to-amber-600",
   "/testimonies": "from-primary to-orange-600",
-  "/victory-hub": "from-indigo-600 to-violet-700",
-  "/territories": "from-primary to-blue-600",
-  "/games": "from-primary to-purple-600",
   "/campaigns": "from-rose-500 to-rose-600",
+  "/victory-hub": "from-indigo-600 to-violet-700",
 };
 
 const inspirationalMessages = [
@@ -231,7 +227,7 @@ function CartButton() {
                         <ShoppingCart className="h-5 w-5 text-primary" />
                         <span className="text-[10px] font-black uppercase text-primary tracking-[0.3em]">Kingdom Offering</span>
                     </div>
-                    <DrawerHeader className="text-left flex-shrink-0">
+                    <DrawerHeader className="text-left flex-shrink-0 p-0">
                         <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight">Kindness Package</DrawerTitle>
                         <DrawerDescription className="text-sm font-medium mt-1">Review selection for gifting.</DrawerDescription>
                     </DrawerHeader>

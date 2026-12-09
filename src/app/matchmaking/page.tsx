@@ -1,8 +1,7 @@
-
 'use client';
 
 import { Suspense } from 'react';
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 import MatchmakingClient from '@/components/souls/matchmaking-client';
 import { Loader2 } from 'lucide-react';
 

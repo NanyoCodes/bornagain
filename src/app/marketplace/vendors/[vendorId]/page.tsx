@@ -1,7 +1,7 @@
 'use client';
 
 import VendorPageClient from "@/components/marketplace/vendor-page-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 import { useParams } from "next/navigation";
 
 /**

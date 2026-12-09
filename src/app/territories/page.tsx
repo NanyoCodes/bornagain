@@ -1,8 +1,7 @@
-
 'use client';
 
 import TerritoriesPageClient from "@/components/territories/territories-page-client";
-import { AppShell } from "@/components/layout/app-shell";
+import AppShell from "@/components/layout/app-shell";
 
 /**
  * @fileOverview Main dashboard for the Regional Territories Hub.

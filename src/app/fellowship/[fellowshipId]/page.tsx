@@ -1,15 +1,15 @@
+'use client';
 
 import FellowshipPageClient from "@/components/fellowship/fellowship-page-client";
-import { AppShell } from "@/components/layout/app-shell";
-
-type Params = Promise<{ fellowshipId: string }>;
+import AppShell from "@/components/layout/app-shell";
+import { useParams } from "next/navigation";
 
 /**
  * @fileOverview Flattened route for fellowship details.
- * Correctly awaits async params for Next.js 15 compatibility.
  */
-export default async function FellowshipDetailsPage({ params }: { params: Params }) {
-    const { fellowshipId } = await params;
+export default function FellowshipDetailsPage() {
+    const params = useParams();
+    const fellowshipId = params?.fellowshipId as string;
     
     return (
         <AppShell>
