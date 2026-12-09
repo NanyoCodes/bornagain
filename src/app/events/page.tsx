@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 import EventPageClient from '@/components/events/event-page-client';
 
 export const metadata: Metadata = {

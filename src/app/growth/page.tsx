@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { ProgressPageContent } from '@/components/dashboard/progress-page-content';
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 
 export const metadata: Metadata = {
   title: 'Spiritual Growth & Evangelism Tracking',

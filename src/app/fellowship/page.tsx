@@ -1,6 +1,5 @@
-
 import { Metadata } from 'next';
-import { AppShell } from '@/components/layout/app-shell';
+import AppShell from '@/components/layout/app-shell';
 import FellowshipPageContent from '@/app/dashboard/fellowship/page';
 
 export const metadata: Metadata = {
