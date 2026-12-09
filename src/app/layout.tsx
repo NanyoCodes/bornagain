@@ -72,7 +72,6 @@ export const metadata: Metadata = {
     images: [bornAgainLogoUrl],
     creator: '@bornagainglobal',
   },
-  manifest: '/manifest.webmanifest',
   icons: {
     icon: [
       { url: bornAgainLogoUrl, type: 'image/png', sizes: '192x192' },
