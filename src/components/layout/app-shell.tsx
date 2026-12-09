@@ -9,7 +9,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   Bell,
-  BookOpen,
   LogOut,
   MessagesSquare,
   Newspaper,
@@ -32,8 +31,6 @@ import {
   Globe,
   Sparkles,
   ChevronRight,
-  Heart,
-  X,
   Utensils,
   Info,
   ChevronDown,
@@ -52,10 +49,8 @@ import {
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   Drawer,
@@ -68,10 +63,9 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetDescription,
-  SheetTrigger,
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -90,8 +84,6 @@ import { PageTransition } from "../page-transition";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { SplashScreen } from "../common/splash-screen";
 import { useToast } from "@/hooks/use-toast";
-
-const SPLASH_COOLDOWN = 12 * 60 * 60 * 1000;
 
 const navItems = [
   { href: "/growth", label: "Growth", icon: TrendingUp, color: "text-orange-500" },
@@ -112,18 +104,6 @@ const itemColors: Record<string, string> = {
   "/games": "from-primary to-purple-600",
   "/campaigns": "from-rose-500 to-rose-600",
 };
-
-const inspirationalMessages = [
-  "GOD FIRST",
-  "SEEK THE KINGDOM",
-  "POWER IN TESTIMONY",
-  "GLORY TO THE MOST HIGH",
-  "EMPOWERING THE HARVEST",
-  "JESUS IS LORD",
-  "THE HARVEST IS PLENTIFUL",
-  "STAND FIRM IN FAITH",
-  "REJOICE ALWAYS"
-];
 
 const SYSTEM_NOTIFICATION_TYPES = [
   'campaign_join', 
@@ -311,14 +291,13 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
       <div className="flex shrink-0 w-auto">
         <Link href={user ? "/testimonies" : "/"} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           {logo && (
-            <div className="relative h-11 w-11 md:h-14 md:w-14">
+            <div className="relative h-10 w-10 sm:h-12 sm:w-12">
               <Image 
                 src={logo.imageUrl} 
                 alt="BornAgain" 
                 fill
                 className="object-contain" 
                 priority
-                fetchPriority="high"
               />
             </div>
           )}
@@ -393,7 +372,7 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
                 <Button variant="ghost" size="icon" className="rounded-full relative hover:scale-105 transition-transform h-11 w-11 shrink-0">
                   <Avatar className="h-10 w-10 border shadow-sm">
                     <AvatarImage src={user.photoURL ?? undefined} className="object-cover" />
-                    <AvatarFallback className="text-xs font-bold font-black font-serif text-center">
+                    <AvatarFallback className="text-xs font-bold font-black flex items-center justify-center">
                         {logo ? (
                             <Image 
                                 src={logo.imageUrl} 
@@ -414,75 +393,33 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
                   )}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 rounded-[1.5rem] shadow-2xl p-2 border-none max-h-[70vh] overflow-y-auto no-scrollbar text-left" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal p-4 text-left">
-                  <div className="flex flex-col space-y-1 text-left">
-                    <p className="text-sm font-black leading-none truncate uppercase tracking-tight text-left">{user.displayName || 'User'}</p>
-                    <p className="text-[10px] text-muted-foreground truncate text-left">{user.email}</p>
+              <DropdownMenuContent className="w-56 rounded-[1.5rem] shadow-2xl p-2 border-none max-h-[80vh] overflow-y-auto no-scrollbar text-left" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal p-4">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-black leading-none truncate uppercase tracking-tight">{user.displayName || 'User'}</p>
+                    <p className="text-[10px] text-muted-foreground truncate">{user.email}</p>
                   </div>
                 </DropdownMenuLabel>
                 
                 <DropdownMenuSeparator />
                 
                 <div className="p-1 space-y-1 text-left">
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/profile" className="flex items-center gap-3 w-full text-left">
-                      <User className="h-3.5 w-3.5 text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Profile Identity</span>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/profile" className="flex items-center gap-3 w-full">
+                      <User className="h-3.5 w-3.5" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Profile Identity</span>
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/accountability" className="flex items-center gap-3 w-full text-left">
-                      <HeartHandshake className="h-3.5 w-3.5 text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Partners</span>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/accountability" className="flex items-center gap-3 w-full">
+                      <HeartHandshake className="h-3.5 w-3.5" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Partners</span>
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/settings" className="flex items-center gap-3 w-full text-left">
-                      <Settings className="h-3.5 w-3.5 text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Settings</span>
-                    </Link>
-                  </DropdownMenuItem>
-                </div>
-
-                <DropdownMenuSeparator />
-                
-                <div className="p-1 space-y-1 text-left">
-                  <p className="text-[9px] font-black uppercase text-muted-foreground/60 px-3 py-1.5 tracking-[0.2em] text-left">Kingdom Hubs</p>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/victory-hub" className="flex items-center gap-3 w-full text-left">
-                      <ShieldCheck className="h-3.5 w-3.5 text-primary text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Victory Hub</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/territories" className="flex items-center gap-3 w-full text-left">
-                      <Globe className="h-3.5 w-3.5 text-primary text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Regions Hub</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/campaigns" className="flex items-center gap-3 w-full text-left">
-                      <Target className="h-3.5 w-3.5 text-primary text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Missions Hub</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/games" className="flex items-center gap-3 w-full text-left">
-                      <Gamepad2 className="h-3.5 w-3.5 text-primary text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Games Arena</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/fellowships" className="flex items-center gap-3 w-full text-left">
-                      <Users className="h-3.5 w-3.5 text-primary text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Fellowship Hub</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/events" className="flex items-center gap-3 w-full text-left">
-                      <CalendarDays className="h-3.5 w-3.5 text-primary text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Events Hub</span>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/settings" className="flex items-center gap-3 w-full">
+                      <Settings className="h-3.5 w-3.5" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Settings</span>
                     </Link>
                   </DropdownMenuItem>
                 </div>
@@ -490,23 +427,17 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
                 <DropdownMenuSeparator />
                 
                 <div className="p-1 space-y-1 text-left">
-                  <p className="text-[9px] font-black uppercase text-muted-foreground/60 px-3 py-1.5 tracking-[0.2em] text-left">Provision & Support</p>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/marketplace" className="flex items-center gap-3 w-full text-left">
-                      <Utensils className="h-3.5 w-3.5 text-blue-500 text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Meals Center</span>
+                  <p className="text-[9px] font-black uppercase text-muted-foreground/60 px-3 py-1.5 tracking-[0.2em]">Kingdom Hubs</p>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/victory-hub" className="flex items-center gap-3 w-full">
+                      <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Victory Hub</span>
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/marketplace/gifts" className="flex items-center gap-3 w-full text-left">
-                      <Gift className="h-3.5 w-3.5 text-indigo-600 text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Kindness Center</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                    <Link href="/marketplace/orders" className="flex items-center gap-3 w-full text-left">
-                      <Package className="h-3.5 w-3.5 text-muted-foreground text-left" />
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-left">Order Hub</span>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/fellowships" className="flex items-center gap-3 w-full">
+                      <Users className="h-3.5 w-3.5 text-primary" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Fellowship Hub</span>
                     </Link>
                   </DropdownMenuItem>
                 </div>
@@ -514,44 +445,345 @@ function AppHeader({ unreadChatCount, unreadNotifCount, isPublicRoute, isProfile
                 <DropdownMenuSeparator />
                 
                 <div className="p-1 space-y-1 text-left">
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
-                      <Link href="/guide" className="flex items-center gap-3 w-full text-left">
-                        <Info className="h-3.5 w-3.5 text-left" />
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-left">App Guide</span>
+                  <p className="text-[9px] font-black uppercase text-muted-foreground/60 px-3 py-1.5 tracking-[0.2em]">Provision & Support</p>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/marketplace" className="flex items-center gap-3 w-full">
+                      <Utensils className="h-3.5 w-3.5 text-blue-500" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Meals Center</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                    <Link href="/marketplace/gifts" className="flex items-center gap-3 w-full">
+                      <Gift className="h-3.5 w-3.5 text-indigo-600" />
+                      <span className="text-[11px] font-bold uppercase tracking-widest">Kindness Center</span>
+                    </Link>
+                  </DropdownMenuItem>
+                </div>
+
+                <DropdownMenuSeparator />
+                
+                <div className="p-1 space-y-1">
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer">
+                      <Link href="/guide" className="flex items-center gap-3 w-full">
+                        <Info className="h-3.5 w-3.5" />
+                        <span className="text-[11px] font-bold uppercase tracking-widest">App Guide</span>
                       </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left text-left">
-                      <Link href="/resources" className="flex items-center gap-3 w-full text-left">
-                        <BookMarked className="h-3.5 w-3.5 text-left" />
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-left">Kingdom Library</span>
+                  <DropdownMenuItem asChild className="rounded-xl h-10 px-3 transition-colors cursor-pointer text-left">
+                      <Link href="/resources" className="flex items-center gap-3 w-full">
+                        <BookMarked className="h-3.5 w-3.5" />
+                        <span className="text-[11px] font-bold uppercase tracking-widest">Kingdom Library</span>
                       </Link>
                   </DropdownMenuItem>
                 </div>
 
                 <DropdownMenuSeparator />
                 
-                <div className="p-1 text-left">
-                  <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive rounded-xl h-10 px-3 cursor-pointer text-left">
-                    <LogOut className="mr-3 h-4 w-4 text-left" />
-                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-left">Sign Out</span>
+                <div className="p-1">
+                  <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive rounded-xl h-10 px-3 cursor-pointer">
+                    <LogOut className="mr-3 h-4 w-4" />
+                    <span className="text-[11px] font-black uppercase tracking-[0.2em]">Sign Out</span>
                   </DropdownMenuItem>
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>
           </>
         ) : showGuestButtons ? (
-          <div className="flex items-center gap-2 text-left">
-            <Button variant="ghost" asChild size="sm" className="hidden sm:inline-flex h-10 px-4 rounded-full font-bold text-left text-left">
-              <Link href="/login" className="text-left">Sign In</Link>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" asChild size="sm" className="hidden sm:inline-flex h-10 px-4 rounded-full font-bold">
+              <Link href="/login">Sign In</Link>
             </Button>
-            <Button asChild size="sm" className="h-10 px-6 rounded-full font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20 text-left text-left">
-              <Link href="/signup" className="text-left">Join Movement</Link>
+            <Button asChild size="sm" className="h-10 px-6 rounded-full font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20">
+              <Link href="/signup">Join Movement</Link>
             </Button>
           </div>
         ) : (
-          <div className="h-11 w-11 md:h-12 md:w-12 animate-pulse rounded-full bg-muted text-left" />
+          <div className="h-11 w-11 md:h-12 md:w-12 animate-pulse rounded-full bg-muted" />
         )}
       </div>
     </header>
+  );
+}
+
+function BottomNavBar() {
+    const pathname = usePathname();
+  
+    return (
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#09090b] border-t border-white/5 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] md:hidden">
+        <div className="flex h-16 items-stretch justify-around px-1 py-1">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={true}
+                className="relative flex flex-1 flex-col items-center justify-center min-w-0"
+                aria-label={item.label}
+              >
+                <motion.div
+                  className="relative flex flex-col items-center justify-center rounded-xl px-1 py-1 h-full w-full"
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <div className="relative h-11 w-11 flex items-center justify-center mb-0.5">
+                    {isActive && (
+                      <motion.div
+                        layoutId="nav-active-circle"
+                        className={cn(
+                            "absolute inset-0 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.4)] bg-gradient-to-br",
+                            itemColors[Object.keys(itemColors).find(path => pathname === path || (path !== '/' && pathname.startsWith(path))) || "/testimonies"]
+                        )}
+                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      />
+                    )}
+                    <item.icon className={cn(
+                      "h-5.5 w-5.5 relative z-10 transition-colors duration-300",
+                      isActive ? "text-white" : "text-zinc-500"
+                    )} />
+                  </div>
+                  <span className={cn(
+                    "text-[9px] font-black uppercase tracking-tighter transition-colors duration-300 leading-none",
+                    isActive ? "text-white" : "text-zinc-500"
+                  )}>
+                    {item.label}
+                  </span>
+                </motion.div>
+              </Link>
+            )
+          })}
+        </div>
+      </nav>
+    );
+}
+
+function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children: React.ReactNode, unreadChatCount: number, unreadNotifCount: number }) {
+  const { user, loading: authLoading } = useUser();
+  const { userProfile, loading: profileLoading } = useUserProfile();
+  const router = useRouter();
+  const pathname = usePathname();
+  const isMobile = useIsMobile();
+  const [mounted, setMounted] = useState(false);
+  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState("");
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  
+  const [showSplash, setShowSplash] = useState(false);
+  const [contentVisible, setContentVisible] = useState(false);
+
+  const handleDismissSplash = useCallback(() => {
+    setShowSplash(false);
+    localStorage.setItem('testify_splash_last_shown', Date.now().toString());
+    setContentVisible(true);
+  }, []);
+
+  useEffect(() => { 
+    setMounted(true); 
+    setLoadingMessage(inspirationalMessages[Math.floor(Math.random() * inspirationalMessages.length)]);
+
+    const lastShown = typeof window !== 'undefined' ? localStorage.getItem('testify_splash_last_shown') : null;
+    const forceSplash = typeof window !== 'undefined' ? sessionStorage.getItem('testify_force_splash') === 'true' : false;
+    const now = Date.now();
+
+    if (forceSplash || !lastShown || now - parseInt(lastShown || '0', 10) > SPLASH_COOLDOWN) {
+        if (forceSplash) sessionStorage.removeItem('testify_force_splash');
+        setShowSplash(true);
+        const timer = setTimeout(() => {
+            setShowSplash(false);
+            localStorage.setItem('testify_splash_last_shown', now.toString());
+            setContentVisible(true);
+        }, 2500); 
+        return () => clearTimeout(timer);
+    } else {
+        setContentVisible(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (scrollContainerRef.current) scrollContainerRef.current.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const root = document.documentElement;
+    if (userProfile?.backgroundImage) {
+      const isGradient = userProfile.backgroundImage.startsWith('linear-gradient');
+      const bgValue = isGradient ? userProfile.backgroundImage : `url('${userProfile.backgroundImage}')`;
+      root.style.setProperty('--app-bg-image', bgValue);
+    }
+    if (userProfile?.backgroundOverlayOpacity != null) {
+      root.style.setProperty('--app-bg-overlay', userProfile.backgroundOverlayOpacity.toString());
+    }
+  }, [userProfile, mounted]);
+
+  const publicRoutes = ['/testimonies', '/campaigns', '/about', '/contact', '/resources', '/guide', '/terms-of-service', '/privacy-policy', '/growth', '/fellowships', '/events', '/marketplace', '/marketplace/gifts', '/marketplace/orders', '/victory-hub', '/strongholds'];
+  const isPublicRoute = publicRoutes.some(route => pathname === route || pathname.startsWith(route + '/')) || pathname === '/';
+
+  const isTakeoverPage = useMemo(() => {
+    return (
+      pathname.startsWith('/chats') ||
+      pathname.startsWith('/dashboard/chats') ||
+      pathname.startsWith('/notes') ||
+      pathname.startsWith('/dashboard/notes') ||
+      pathname.startsWith('/bible') ||
+      pathname.startsWith('/dashboard/bible') ||
+      pathname.startsWith('/notifications') ||
+      pathname.startsWith('/dashboard/notifications')
+    );
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!authLoading && !user && !isPublicRoute) router.push('/login');
+  }, [authLoading, user, router, isPublicRoute]);
+
+  useEffect(() => {
+    if (!profileLoading && userProfile) {
+        const isNewUserSession = sessionStorage.getItem('isNewUserSession') === 'true';
+        const welcomePopupShown = sessionStorage.getItem('welcomePopupShown');
+        const isProfileComplete = !!(userProfile.firstName && userProfile.lastName && userProfile.photoURL);
+        if (isNewUserSession && isProfileComplete && !welcomePopupShown) {
+            const timer = setTimeout(() => {
+                setShowWelcomePopup(true);
+                sessionStorage.setItem('welcomePopupShown', 'true');
+            }, 500);
+            return () => clearTimeout(timer);
+        }
+    }
+  }, [profileLoading, userProfile]);
+
+  if (authLoading || (profileLoading && !userProfile) || (!user && !isPublicRoute)) {
+    return (
+      <div className="flex h-screen w-full flex-col items-center justify-center bg-background animate-in fade-in duration-1000">
+        <div className="relative mb-8 mx-auto w-fit">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+            <div className="absolute inset-0 flex items-center justify-center">
+                <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            </div>
+        </div>
+        <p className="text-2xl font-black font-headline tracking-[0.4em] uppercase text-primary animate-pulse text-center px-6 mt-8">
+          {loadingMessage || "GOD FIRST"}
+        </p>
+        <p className="mt-4 text-[10px] uppercase font-bold tracking-[0.2em] text-muted-foreground/60 text-center">
+            Kingdom Network Active
+        </p>
+      </div>
+    );
+  }
+
+  const isProfileIncomplete = !!(user && userProfile && (!userProfile.firstName?.trim() || !userProfile.lastName?.trim() || !userProfile.photoURL?.trim()));
+
+  const showBottomNav = !isTakeoverPage || pathname.includes('/chats');
+
+  return (
+    <div className={cn("flex-1 flex flex-col overflow-x-hidden", isTakeoverPage ? "h-dvh" : "min-h-dvh")}>
+      <AnimatePresence>
+          {showSplash && <SplashScreen onDismiss={handleDismissSplash} />}
+      </AnimatePresence>
+
+      <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: contentVisible ? 1 : 0 }}
+          transition={{ duration: 1 }}
+          className="flex-1 flex flex-col min-h-0"
+      >
+          {!isTakeoverPage && (
+            <AppHeader 
+                unreadChatCount={unreadChatCount} 
+                unreadNotifCount={unreadNotifCount}
+                isPublicRoute={isPublicRoute}
+                isProfileIncomplete={isProfileIncomplete}
+            />
+          )}
+          <div className="flex-1 relative min-h-0">
+          <main 
+              ref={scrollContainerRef}
+              className={cn(
+                  "absolute inset-0", 
+                  !isTakeoverPage ? "overflow-y-auto" : "overflow-hidden"
+              )}
+          >
+              <div className={cn(
+              "mx-auto h-full", 
+              (!isTakeoverPage || isMobile) ? "max-w-7xl p-3 md:p-6 pb-24 sm:pb-6" : "w-full flex flex-col" 
+              )}>
+                  <PageTransition>{children}</PageTransition>
+              </div>
+          </main>
+          </div>
+      </motion.div>
+
+      {user && showBottomNav && <BottomNavBar />}
+      
+      {user && !isProfileIncomplete && <WelcomePopup isOpen={showWelcomePopup} onClose={() => setShowWelcomePopup(false)} userName={userProfile?.firstName} />}
+      
+      {user && mounted && isMobile ? (
+        <Sheet open={!!isProfileIncomplete} onOpenChange={() => {}}>
+          <SheetContent side="bottom" className="h-[95dvh] flex flex-col p-0 rounded-t-2xl">
+            <div className="p-8 border-b flex-shrink-0 bg-muted/10 pt-[env(safe-area-inset-top)]">
+              <SheetHeader className="text-left flex-shrink-0">
+                <SheetTitle className="text-xl font-bold">Complete Your Profile</SheetTitle>
+                <SheetDescription className="text-xs">Join the global movement by introducing yourself.</SheetDescription>
+              </SheetHeader>
+            </div>
+            <div className="flex-grow overflow-y-auto p-8">
+              {userProfile && <EditProfileModal userProfile={userProfile} onClose={() => {}} />}
+            </div>
+          </SheetContent>
+        </Sheet>
+      ) : user ? (
+        <Dialog open={!!isProfileIncomplete}>
+          <DialogContent hideCloseButton className="sm:max-w-lg rounded-[2rem] overflow-hidden p-0">
+            <div className="p-6 border-b bg-muted/10">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold">Complete Your Profile</DialogTitle>
+                <DialogDescription className="text-sm">Please provide your name and photo to join the Kingdom workforce.</DialogDescription>
+              </DialogHeader>
+            </div>
+            <div className="p-6 max-h-[70vh] overflow-y-auto">
+              {userProfile && <EditProfileModal userProfile={userProfile} onClose={() => {}} />}
+            </div>
+          </DialogContent>
+        </Dialog>
+      ) : null}
+    </div>
+  );
+}
+
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const unreadChatNotificationsQuery = useMemo(() => {
+    if (!user?.uid || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', '==', 'new_chat_message'), where('isRead', '==', false));
+  }, [user?.uid, firestore]);
+  const { data: unreadChatNotifications } = useCollection<Notification>(unreadChatNotificationsQuery);
+
+  const unreadOtherNotificationsQuery = useMemo(() => {
+    if (!user?.uid || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', 'in', SYSTEM_NOTIFICATION_TYPES), where('isRead', '==', false));
+  }, [user?.uid, firestore]);
+  const { data: unreadOtherNotifications } = useCollection<Notification>(unreadOtherNotificationsQuery);
+
+  const unreadChatCount = unreadChatNotifications?.length ?? 0;
+  const unreadNotifCount = unreadOtherNotifications?.length ?? 0;
+
+  return (
+    <SearchProvider>
+        <Suspense fallback={
+            <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center">
+                <div className="relative mx-auto w-fit">
+                    <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                </div>
+            </div>
+        }>
+            <ShellInner 
+              unreadChatCount={unreadChatCount} 
+              unreadNotifCount={unreadNotifCount}
+            >
+              {children}
+            </ShellInner>
+        </Suspense>
+    </SearchProvider>
   );
 }
