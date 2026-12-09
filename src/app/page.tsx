@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useMemo, useState, useEffect, Suspense } from 'react';
@@ -180,7 +181,7 @@ function LandingContent() {
   const router = useRouter();
   const { user, loading: authLoading } = useUser();
   const firestore = useFirestore();
-  const logoUrl = "https://i.postimg.cc/NMWvPrRn/Born-Again-Sunrise-Emblem.png";
+  const logoUrl = "https://i.postimg.cc/QtNvtVgW/53615b5b-45e3-40cd-8ddf-0afceb74d114-removalai-preview.png";
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   useEffect(() => {

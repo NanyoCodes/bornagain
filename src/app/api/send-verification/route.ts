@@ -1,3 +1,4 @@
+
 import { NextResponse } from 'next/server';
 import { getApps, initializeApp, cert } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
         <body>
           <div class="wrapper">
             <div class="container">
-              <img src="https://i.postimg.cc/NMWvPrRn/Born-Again-Sunrise-Emblem.png" class="logo" alt="BornAgain" />
+              <img src="https://i.postimg.cc/QtNvtVgW/53615b5b-45e3-40cd-8ddf-0afceb74d114-removalai-preview.png" class="logo" alt="BornAgain" />
               <h1>Activate Your Identity</h1>
               <p>Welcome to the global movement of the redeemed. To ensure the integrity of our community and testimonies, please verify your email address below to activate your account.</p>
               <a href="${link}" class="button">ACTIVATE NOW</a>
