@@ -329,28 +329,17 @@ function TestimoniesContent() {
       />
       
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 text-left">
-        <div className="lg:col-span-8 space-y-6 md:space-y-10 text-left">
+        <div className="lg:col-span-8 space-y-6 md:space-y-10">
           <div
             className="bg-card border border-white/5 rounded-2xl p-2.5 flex items-center gap-3 mx-4 sm:mx-0 shadow-lg backdrop-blur-md cursor-pointer hover:bg-card/40 transition-all active:scale-[0.98] text-left"
             onClick={() => setIsTestimonyDialogOpen(true)}
           >
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-                {logo && (
-                    <Link href="/testimonies" className="shrink-0 transition-transform active:scale-95">
-                        <div className="relative h-9 w-9">
-                            <Image 
-                                src={logo.imageUrl} 
-                                alt="BornAgain" 
-                                fill 
-                                priority
-                                className="object-contain"
-                            />
-                        </div>
-                    </Link>
-                )}
-                <div className="flex-1 min-w-0 text-left">
-                  <p className="text-[12px] font-bold text-foreground/80 leading-tight text-left">Share God's goodness today...</p>
-                </div>
+            <Avatar className="h-9 w-9 border shadow-sm shrink-0 text-left">
+              <AvatarImage src={user?.photoURL ?? undefined} className="object-cover text-left" />
+              <AvatarFallback className="bg-primary/10 text-primary font-bold text-[10px] text-left">{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
+            </Avatar>
+            <div className="flex-1 min-w-0 text-left text-left">
+              <p className="text-[12px] font-bold text-foreground/80 leading-tight text-left">Share God's goodness today...</p>
             </div>
             <div className="flex items-center gap-2 text-left">
               <TooltipProvider>
@@ -582,7 +571,7 @@ function TestimoniesContent() {
                     </DialogHeader>
                   </div>
                   <ScrollArea className="flex-1 min-h-0 text-left text-left text-left text-left text-left text-left text-left">
-                    <div className="p-8 text-left text-left text-left text-left text-left text-left">{testimonyToEdit && <EditTestimonyForm testimony={testimonyToEdit} onTestimonyUpdated={() => setTestimonyToEdit(null)} />}</div>
+                    <div className="p-8 text-left text-left text-left text-left text-left">{testimonyToEdit && <EditTestimonyForm testimony={testimonyToEdit} onTestimonyUpdated={() => setTestimonyToEdit(null)} />}</div>
                   </ScrollArea>
                 </DialogContent>
               </Dialog>
@@ -615,7 +604,7 @@ function TestimoniesContent() {
                   <div className="p-8 border-b bg-muted/10 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
                     <DialogHeader className="text-left p-0 text-left text-left text-left text-left text-left text-left text-left">
                         <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left">Share Prayer Request</DialogTitle>
-                        <DialogDescription className="text-sm font-medium text-left text-left text-left text-left text-left text-left text-left text-left">Share your request with the Body of Christ.</DialogDescription>
+                        <DialogDescription className="text-sm font-medium text-left text-left text-left text-left">Share your request with the Body of Christ.</DialogDescription>
                     </DialogHeader>
                   </div>
                   <ScrollArea className="max-h-[70vh] text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><div className="p-8 text-left text-left text-left text-left text-left text-left text-left text-left text-left">{prayerFormContent}</div></ScrollArea>
