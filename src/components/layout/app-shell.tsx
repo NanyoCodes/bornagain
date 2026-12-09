@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -788,5 +789,44 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
         </Dialog>
       ) : null}
     </div>
+  );
+}
+
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const unreadChatNotificationsQuery = useMemo(() => {
+    if (!user?.uid || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', '==', 'new_chat_message'), where('isRead', '==', false));
+  }, [user?.uid, firestore]);
+  const { data: unreadChatNotifications } = useCollection<Notification>(unreadChatNotificationsQuery);
+
+  const unreadOtherNotificationsQuery = useMemo(() => {
+    if (!user?.uid || !firestore) return null;
+    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', 'in', SYSTEM_NOTIFICATION_TYPES), where('isRead', '==', false));
+  }, [user?.uid, firestore]);
+  const { data: unreadOtherNotifications } = useCollection<Notification>(unreadOtherNotificationsQuery);
+
+  const unreadChatCount = unreadChatNotifications?.length ?? 0;
+  const unreadNotifCount = unreadOtherNotifications?.length ?? 0;
+
+  return (
+    <SearchProvider>
+        <Suspense fallback={
+            <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center text-left">
+                <div className="relative mx-auto w-fit text-left">
+                    <Loader2 className="h-10 w-10 animate-spin text-primary text-left" />
+                </div>
+            </div>
+        }>
+            <ShellInner 
+              unreadChatCount={unreadChatCount} 
+              unreadNotifCount={unreadNotifCount}
+            >
+              {children}
+            </ShellInner>
+        </Suspense>
+    </SearchProvider>
   );
 }
