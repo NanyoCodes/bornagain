@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Newspaper, HandHeart, Loader2, Trash2, Edit, Camera, Flame, Sparkles, X, ChevronDown, Send, Globe, Hourglass, UserPlus } from 'lucide-react';
 import { CreateTestimonyForm } from '@/components/testimonies/create-testimony-form';
@@ -10,7 +11,6 @@ import { PrayerRequestCard } from '@/components/prayer/PrayerRequestCard';
 import { CreatePrayerRequestForm } from '@/components/prayer/CreatePrayerRequestForm';
 import { KingdomAdSpot } from '@/components/testimonies/kingdom-ad-spot';
 import { AdsenseAd } from '@/components/common/adsense-ad';
-import { BibleGameCard } from '@/components/testimonies/bible-game-card';
 import Script from 'next/script';
 import {
   Dialog,
@@ -110,14 +110,14 @@ function TestimoniesContent() {
 
   const testimoniesQuery = useMemo(() => {
     if (!firestore) return null;
-    return query(collection(firestore, "testimonies"), orderBy("createdAt", "desc"));
+    return query(collection(firestore, 'testimonies'), orderBy('createdAt', 'desc'));
   }, [firestore]);
 
   const { data: testimonies, loading: loadingTestimonies } = useCollection<Testimony>(testimoniesQuery);
 
   const prayerRequestsQuery = useMemo(() => {
     if (!firestore) return null;
-    return query(collection(firestore, "prayerRequests"), orderBy("createdAt", "desc"));
+    return query(collection(firestore, 'prayerRequests'), orderBy('createdAt', 'desc'));
   }, [firestore]);
 
   const { data: prayerRequests, loading: loadingPrayers } = useCollection<PrayerRequest>(prayerRequestsQuery);
@@ -195,25 +195,17 @@ function TestimoniesContent() {
             } as any);
         }
       }
-      
-      const gameInterval = 5 + (i % 5); 
-      const randomTrigger = Math.random() > 0.4; 
-      if ((i + 1) % gameInterval === 0 && randomTrigger) {
-          list.push({ id: `game-testimony-${i}`, isGame: true } as any);
-      }
     });
     return list;
   }, [filteredTestimonies]);
 
   const filteredPrayerRequests = useMemo(() => {
     if (!prayerRequests) return [];
-    if (activeTab === 'prayers' && searchTerm) {
-        const term = searchTerm.toLowerCase();
-        return prayerRequests.filter(
-            (req) => req.content.toLowerCase().includes(term) || req.category.toLowerCase().includes(term)
-        );
-    }
-    return prayerRequests;
+    if (activeTab !== 'prayers' || !searchTerm) return prayerRequests;
+    const term = searchTerm.toLowerCase();
+    return prayerRequests.filter(
+      (req) => req.content.toLowerCase().includes(term) || req.category.toLowerCase().includes(term)
+    );
   }, [prayerRequests, searchTerm, activeTab]);
 
   const interleavedPrayers = useMemo(() => {
@@ -231,12 +223,6 @@ function TestimoniesContent() {
               adType: adIdx % 2 === 0 ? 'business' : 'event'
             } as any);
         }
-      }
-
-      const gameInterval = 6 + (i % 4); 
-      const randomTrigger = Math.random() > 0.3; 
-      if ((i + 1) % gameInterval === 0 && randomTrigger) {
-          list.push({ id: `game-prayer-${i}`, isGame: true } as any);
       }
     });
     return list;
@@ -327,7 +313,7 @@ function TestimoniesContent() {
         strategy="afterInteractive"
       />
       
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 text-left">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
         <div className="lg:col-span-8 space-y-6 md:space-y-10">
           <div
             className="bg-card border border-white/5 rounded-2xl p-2.5 flex items-center justify-between gap-4 mx-4 sm:mx-0 shadow-lg backdrop-blur-md cursor-pointer hover:bg-card/40 transition-all active:scale-[0.98]"
@@ -335,7 +321,7 @@ function TestimoniesContent() {
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
                 {logo && (
-                    <Link href="/testimonies" className="shrink-0 transition-transform active:scale-95">
+                    <Link href="/testimonies" className="shrink-0 transition-transform active:scale-95" onClick={(e) => e.stopPropagation()}>
                         <Image 
                             src={logo.imageUrl} 
                             alt="BornAgain" 
@@ -349,31 +335,59 @@ function TestimoniesContent() {
                 )}
                 <div className="flex-1 min-w-0 text-left">
                   <p className="text-[14px] font-bold text-foreground/80 leading-tight">Share God's goodness today...</p>
-                  <p className="text-[10px] font-medium text-muted-foreground mt-0.5 uppercase tracking-widest opacity-60">Visible to Global Community</p>
                 </div>
             </div>
-            <div className="flex items-center gap-3 pr-2">
-                <button 
-                    className="h-10 w-10 rounded-full bg-muted/40 flex items-center justify-center text-zinc-400 hover:text-white transition-colors shadow-sm"
-                    onClick={(e) => { e.stopPropagation(); setIsTestimonyDialogOpen(true); }}
-                >
-                    <Camera className="h-5 w-5" />
-                </button>
+            <div className="flex items-center gap-2 pr-2">
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        className="h-10 w-10 rounded-full bg-muted/40 flex items-center justify-center text-zinc-400 hover:text-white transition-colors shadow-sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsTestimonyDialogOpen(true);
+                        }}
+                      >
+                        <Newspaper className="h-5 w-5" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="text-[10px] font-black uppercase">Share Testimony</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        className="h-10 w-10 rounded-full bg-muted/40 flex items-center justify-center text-zinc-400 hover:text-white transition-colors shadow-sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsPrayerDialogOpen(true);
+                        }}
+                      >
+                        <HandHeart className="h-5 w-5" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="text-[10px] font-black uppercase">Request Prayer</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
             </div>
           </div>
-
           <div className="px-4 sm:px-0 text-left">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full text-left">
               <TabsList className="grid w-full grid-cols-2 rounded-2xl bg-muted/40 p-1 h-12 sm:h-14 mb-8">
-                <TabsTrigger value="testimonies" className="rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-widest h-full text-center">
+                <TabsTrigger value="testimonies" className="rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-widest h-full">
                   Testimonies
                 </TabsTrigger>
-                <TabsTrigger value="prayers" className="rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-widest h-full text-center">
+                <TabsTrigger value="prayers" className="rounded-xl font-black text-[10px] sm:text-xs uppercase tracking-widest h-full">
                   Prayer Requests
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="testimonies" className="outline-none text-left">
-                <div className="flex flex-col gap-0 sm:gap-6 pb-24 sm:pb-12 -mx-3 sm:mx-0 w-[calc(100%+1.5rem)] sm:w-full text-left">
+                <div className="flex flex-col gap-0 sm:gap-6 pb-24 sm:pb-12 -mx-3 sm:mx-0 w-[calc(100%+1.5rem)] sm:w-full">
                   {loading ? (
                     [...Array(3)].map((_, i) => (
                       <Card key={i} className="flex flex-col h-full rounded-none sm:rounded-3xl border bg-card/50 backdrop-blur-sm text-left"><CardContent className="p-6 space-y-4 text-left"><Skeleton className="h-12 w-12 rounded-full text-left" /><div className="w-full space-y-2 text-left"><Skeleton className="h-4 w-1/4 text-left" /><Skeleton className="h-4 w-1/5 text-left" /></div><Skeleton className="h-5 w-3/4 text-left" /><Skeleton className="h-4 w-full text-left" /><Skeleton className="h-4 w-full text-left" /></CardContent></Card>
@@ -384,8 +398,6 @@ function TestimoniesContent() {
                         item.adType === 'adsense' 
                             ? <AdsenseAd key={item.id} adSlot="5186166468" />
                             : <KingdomAdSpot key={item.id} type={item.adType as any} />
-                      ) : item.isGame ? (
-                        <BibleGameCard key={item.id} />
                       ) : (
                         <TestimonyCard
                           key={item.id}
@@ -400,10 +412,10 @@ function TestimoniesContent() {
                     ))
                   )}
                   {!loading && filteredTestimonies?.length === 0 && (
-                    <div className="col-span-full text-center py-32 px-8 flex flex-col items-center text-left">
-                      <Newspaper className="h-20 w-20 text-muted-foreground opacity-10 mb-6 text-left" />
-                      <h3 className="text-2xl font-black font-headline uppercase tracking-tight text-center text-left">Your Altar of Praise</h3>
-                      <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm text-balance text-center text-left">
+                    <div className="col-span-full text-center py-32 px-8 flex flex-col items-center">
+                      <Newspaper className="h-20 w-20 text-muted-foreground opacity-10 mb-6" />
+                      <h3 className="text-2xl font-black font-headline uppercase tracking-tight">Your Altar of Praise</h3>
+                      <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm text-balance text-center">
                         Every miracle shared strengthens a brother. Be the first to record God's goodness in this feed!
                       </p>
                     </div>
@@ -411,7 +423,7 @@ function TestimoniesContent() {
                 </div>
               </TabsContent>
               <TabsContent value="prayers" className="outline-none text-left">
-                <div className="flex flex-col gap-0 sm:gap-6 pb-24 sm:pb-12 -mx-3 sm:mx-0 w-[calc(100%+1.5rem)] sm:w-full text-left">
+                <div className="flex flex-col gap-0 sm:gap-6 pb-24 sm:pb-12 -mx-3 sm:mx-0 w-[calc(100%+1.5rem)] sm:w-full">
                   {loading ? (
                     [...Array(3)].map((_, i) => (
                       <Card key={i} className="flex flex-col h-full rounded-none sm:rounded-3xl border bg-card/50 backdrop-blur-sm text-left"><CardContent className="p-6 space-y-4 text-left"><Skeleton className="h-12 w-12 rounded-full text-left" /><div className="w-full space-y-2 text-left"><Skeleton className="h-4 w-1/4 text-left" /><Skeleton className="h-4 w-1/5 text-left" /></div><Skeleton className="h-5 w-3/4 text-left" /><Skeleton className="h-4 w-full text-left" /><Skeleton className="h-4 w-full text-left" /></CardContent></Card>
@@ -422,8 +434,6 @@ function TestimoniesContent() {
                         item.adType === 'adsense' 
                             ? <AdsenseAd key={item.id} adSlot="5186166468" />
                             : <KingdomAdSpot key={item.id} type={item.adType as any} />
-                      ) : item.isGame ? (
-                        <BibleGameCard key={item.id} />
                       ) : (
                         <PrayerRequestCard
                           key={item.id}
@@ -436,12 +446,12 @@ function TestimoniesContent() {
                     ))
                   )}
                   {!loading && filteredPrayerRequests?.length === 0 && (
-                    <div className="col-span-full text-center py-32 px-8 flex flex-col items-center text-left">
-                      <div className="h-20 w-20 bg-muted/10 rounded-full flex items-center justify-center mb-6 text-left">
-                        <HandHeart className="h-10 w-10 text-muted-foreground opacity-10 text-left" />
+                    <div className="col-span-full text-center py-32 px-8 flex flex-col items-center">
+                      <div className="h-20 w-20 bg-muted/10 rounded-full flex items-center justify-center mb-6">
+                        <HandHeart className="h-10 w-10 text-muted-foreground opacity-10" />
                       </div>
-                      <h3 className="text-2xl font-black font-headline uppercase tracking-tight text-center text-left">United in Faith</h3>
-                      <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm text-balance text-center text-left">
+                      <h3 className="text-2xl font-black font-headline uppercase tracking-tight">United in Faith</h3>
+                      <p className="mt-2 text-sm text-muted-foreground italic font-medium max-w-sm text-balance text-center">
                         No one should walk through a trial alone. Share your request with the global community.
                       </p>
                     </div>
@@ -451,20 +461,20 @@ function TestimoniesContent() {
             </Tabs>
           </div>
         </div>
-        <div className="lg:col-span-4 text-left">
+        <div className="lg:col-span-4">
           <FeedSidebar mode="testimonies" />
         </div>
       </div>
       <AlertDialog open={!!itemToDelete} onOpenChange={(open) => !open && setItemToDelete(null)}>
         <AlertDialogContent className="w-[90vw] max-w-lg rounded-[2rem] p-8 border-none shadow-2xl text-left">
-          <AlertDialogHeader className="text-left text-left">
-            <AlertDialogTitle className="font-black text-2xl font-headline tracking-tight text-left">Remove from Feed?</AlertDialogTitle>
-            <AlertDialogDescription className="text-left text-sm font-medium text-left">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-black text-2xl font-headline tracking-tight">Remove from Feed?</AlertDialogTitle>
+            <AlertDialogDescription className="text-sm font-medium">
               This will permanently delete this {itemToDelete?.type}. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="gap-3 mt-6 text-left text-left">
-            <AlertDialogCancel disabled={isDeleting} className="rounded-2xl h-11 font-bold text-left text-left">
+          <AlertDialogFooter className="gap-3 mt-6">
+            <AlertDialogCancel disabled={isDeleting} className="rounded-2xl h-11 font-bold">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction onClick={handleConfirmDelete} disabled={isDeleting} className="bg-destructive hover:bg-destructive/90 rounded-2xl h-12 font-bold text-center">{isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Confirm Deletion</AlertDialogAction>
@@ -476,10 +486,10 @@ function TestimoniesContent() {
           {isMobile ? (
             <>
               <Drawer open={!!testimonyToEdit} onOpenChange={(open) => !open && setTestimonyToEdit(null)}>
-                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left">
-                  <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left">
-                    <DrawerHeader className="text-left flex-shrink-0 text-left text-left">
-                      <div className="flex items-center gap-2 mb-4 text-left text-left">
+                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
+                  <div className="p-8 border-b flex-shrink-0 bg-muted/10">
+                    <DrawerHeader className="text-left flex-shrink-0 p-0">
+                      <div className="flex items-center gap-2 mb-4">
                         <ChevronDown className="h-4 w-4 text-muted-foreground animate-bounce" />
                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">SWIPE DOWN TO CLOSE</span>
                       </div>
@@ -493,51 +503,51 @@ function TestimoniesContent() {
                 </DrawerContent>
               </Drawer>
               <Drawer open={!!prayerToEdit} onOpenChange={(open) => !open && setPrayerToEdit(null)}>
-                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left">
-                  <div className="p-8 border-b flex-shrink-0 bg-muted/10 text-left text-left">
-                    <DrawerHeader className="text-left flex-shrink-0 text-left text-left text-left">
-                      <div className="flex items-center gap-2 mb-4 text-left text-left">
+                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
+                  <div className="p-8 border-b flex-shrink-0 bg-muted/10">
+                    <DrawerHeader className="text-left flex-shrink-0 p-0">
+                      <div className="flex items-center gap-2 mb-4">
                         <ChevronDown className="h-4 w-4 text-muted-foreground animate-bounce" />
                         <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">SWIPE DOWN TO CLOSE</span>
                       </div>
-                      <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">Edit Prayer Request</DrawerTitle>
-                      <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">Update your request for the Body of Christ.</DrawerDescription>
+                      <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight">Edit Prayer Request</DrawerTitle>
+                      <DrawerDescription className="text-sm font-medium mt-1">Update your request for the Body of Christ.</DrawerDescription>
                     </DrawerHeader>
                   </div>
-                  <ScrollArea className="flex-grow text-left text-left">
-                    <div className="p-8 text-left text-left">{prayerToEdit && <EditPrayerRequestForm prayerRequest={prayerToEdit} onPrayerRequestUpdated={() => setPrayerToEdit(null)} />}</div>
+                  <ScrollArea className="flex-grow">
+                    <div className="p-8">{prayerToEdit && <EditPrayerRequestForm prayerRequest={prayerToEdit} onPrayerRequestUpdated={() => setPrayerToEdit(null)} />}</div>
                   </ScrollArea>
                 </DrawerContent>
               </Drawer>
               <Drawer open={isTestimonyDialogOpen} onOpenChange={(open) => !open && setIsTestimonyDialogOpen(false)}>
-                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left text-left">
-                  <div className="p-8 border-b flex-shrink-0 bg-muted/10 flex-shrink-0 text-left text-left text-left">
-                    <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left text-left">
-                        <div className="flex items-center gap-2 mb-4 text-left text-left"><ChevronDown className="h-4 w-4 text-muted-foreground animate-bounce" /><span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">SWIPE DOWN TO CLOSE</span></div>
-                        <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">
+                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
+                  <div className="p-8 border-b flex-shrink-0 bg-muted/10 flex-shrink-0">
+                    <DrawerHeader className="text-left flex-shrink-0 p-0">
+                        <div className="flex items-center gap-2 mb-4"><ChevronDown className="h-4 w-4 text-muted-foreground animate-bounce" /><span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">SWIPE DOWN TO CLOSE</span></div>
+                        <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight">
                           {prayerToAnswer ? 'Record Answer' : 'Share Testimony'}
                         </DrawerTitle>
-                        <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">
+                        <DrawerDescription className="text-sm font-medium mt-1">
                           {prayerToAnswer ? 'Share how God answered this prayer.' : 'Encourage others with what God has done.'}
                         </DrawerDescription>
                     </DrawerHeader>
                   </div>
-                  <ScrollArea className="flex-grow text-left text-left">
-                    <div className="p-8 text-left text-left">{testimonyFormContent}</div>
+                  <ScrollArea className="flex-grow">
+                    <div className="p-8">{testimonyFormContent}</div>
                   </ScrollArea>
                 </DrawerContent>
               </Drawer>
               <Drawer open={isPrayerDialogOpen} onOpenChange={(open) => !open && setIsPrayerDialogOpen(false)}>
-                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left text-left text-left">
-                  <div className="p-8 border-b flex-shrink-0 bg-muted/10 flex-shrink-0 text-left text-left text-left">
-                    <DrawerHeader className="text-left flex-shrink-0 p-0 text-left text-left text-left text-left">
-                        <div className="flex items-center gap-2 mb-4 text-left text-left"><ChevronDown className="h-4 w-4 text-muted-foreground animate-bounce" /><span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">SWIPE DOWN TO CLOSE</span></div>
-                        <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left">Request Prayer</DrawerTitle>
-                        <DrawerDescription className="text-sm font-medium mt-1 text-left text-left">Share your need with the global community.</DrawerDescription>
+                <DrawerContent className="h-[90dvh] flex flex-col p-0 rounded-t-[2.5rem] text-left">
+                  <div className="p-8 border-b flex-shrink-0 bg-muted/10 flex-shrink-0">
+                    <DrawerHeader className="text-left flex-shrink-0 p-0">
+                        <div className="flex items-center gap-2 mb-4"><ChevronDown className="h-4 w-4 text-muted-foreground animate-bounce" /><span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">SWIPE DOWN TO CLOSE</span></div>
+                        <DrawerTitle className="text-2xl font-black font-headline uppercase tracking-tight">Request Prayer</DrawerTitle>
+                        <DrawerDescription className="text-sm font-medium mt-1">Share your need with the global community.</DrawerDescription>
                     </DrawerHeader>
                   </div>
-                  <ScrollArea className="flex-grow text-left text-left">
-                    <div className="p-8 text-left text-left">{prayerFormContent}</div>
+                  <ScrollArea className="flex-grow">
+                    <div className="p-8">{prayerFormContent}</div>
                   </ScrollArea>
                 </DrawerContent>
               </Drawer>
@@ -545,51 +555,51 @@ function TestimoniesContent() {
           ) : (
             <>
               <Dialog open={!!testimonyToEdit} onOpenChange={(open) => !open && setTestimonyToEdit(null)}>
-                <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left text-left text-left text-left">
-                  <div className="p-8 border-b shrink-0 bg-muted/10 text-left text-left text-left text-left text-left">
-                    <DialogHeader className="text-left text-left text-left text-left text-left">
-                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left">Edit Testimony</DialogTitle>
-                        <DialogDescription className="text-sm font-medium text-left text-left text-left text-left">Make changes to your testimony here.</DialogDescription>
+                <DialogContent className="sm:max-w-xl max-h-[90dvh] flex flex-col p-0 overflow-hidden rounded-[2rem] border-none shadow-2xl text-left">
+                  <div className="p-8 border-b shrink-0 bg-muted/10">
+                    <DialogHeader>
+                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Edit Testimony</DialogTitle>
+                        <DialogDescription className="text-sm font-medium">Make changes to your testimony here.</DialogDescription>
                     </DialogHeader>
                   </div>
-                  <ScrollArea className="flex-1 min-h-0 text-left text-left text-left text-left text-left text-left text-left">
-                    <div className="p-8 text-left text-left text-left text-left text-left">{testimonyToEdit && <EditTestimonyForm testimony={testimonyToEdit} onTestimonyUpdated={() => setTestimonyToEdit(null)} />}</div>
+                  <ScrollArea className="flex-1 min-h-0">
+                    <div className="p-8">{testimonyToEdit && <EditTestimonyForm testimony={testimonyToEdit} onTestimonyUpdated={() => setTestimonyToEdit(null)} />}</div>
                   </ScrollArea>
                 </DialogContent>
               </Dialog>
               <Dialog open={!!prayerToEdit} onOpenChange={(open) => !open && setPrayerToEdit(null)}>
-                <DialogContent className="sm:max-w-lg rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl text-left text-left text-left text-left text-left text-left">
-                  <div className="p-8 border-b bg-muted/10 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                    <DialogHeader className="text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left">Edit Prayer Request</DialogTitle>
-                        <DialogDescription className="text-sm font-medium text-left text-left text-left text-left text-left text-left">Update the details of your request.</DialogDescription>
+                <DialogContent className="sm:max-w-lg rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl text-left">
+                  <div className="p-8 border-b bg-muted/10">
+                    <DialogHeader>
+                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Edit Prayer Request</DialogTitle>
+                        <DialogDescription className="text-sm font-medium">Update the details of your request.</DialogDescription>
                     </DialogHeader>
                   </div>
-                  <ScrollArea className="max-h-[70vh] text-left text-left text-left text-left text-left text-left text-left"><div className="p-8 text-left text-left text-left text-left text-left text-left text-left">{prayerToEdit && <EditPrayerRequestForm prayerRequest={prayerToEdit} onPrayerRequestUpdated={() => setPrayerToEdit(null)} />}</div></ScrollArea>
+                  <ScrollArea className="max-h-[70vh]"><div className="p-8">{prayerToEdit && <EditPrayerRequestForm prayerRequest={prayerToEdit} onPrayerRequestUpdated={() => setPrayerToEdit(null)} />}</div></ScrollArea>
                 </DialogContent>
               </Dialog>
               <Dialog open={isTestimonyDialogOpen} onOpenChange={(open) => !open && setIsTestimonyDialogOpen(false)}>
-                <DialogContent className="sm:max-w-3xl rounded-3xl p-0 overflow-hidden border-none shadow-2xl text-left text-left text-left text-left text-left text-left text-left">
-                  <div className="p-8 border-b bg-muted/10 text-left text-left text-left text-left text-left text-left text-left text-left">
-                    <DialogHeader className="text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                        <DialogTitle className="text-2xl font-bold font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left">
+                <DialogContent className="sm:max-w-3xl rounded-3xl p-0 overflow-hidden border-none shadow-2xl text-left">
+                  <div className="p-8 border-b bg-muted/10">
+                    <DialogHeader>
+                        <DialogTitle className="text-2xl font-bold font-headline uppercase tracking-tight">
                           {prayerToAnswer ? 'Record Answer' : 'Share Testimony'}
                         </DialogTitle>
-                        <DialogDescription className="text-sm font-medium text-left text-left text-left text-left text-left text-left">{prayerToAnswer ? "Share how God answered this prayer request." : "Encourage others by sharing God's goodness."}</DialogDescription>
+                        <DialogDescription className="text-sm font-medium">{prayerToAnswer ? "Share how God answered this prayer request." : "Encourage others by sharing God's goodness."}</DialogDescription>
                     </DialogHeader>
                   </div>
-                  <ScrollArea className="max-h-[70vh] text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><div className="p-8 text-left text-left text-left text-left text-left text-left text-left">{testimonyFormContent}</div></ScrollArea>
+                  <ScrollArea className="max-h-[70vh]"><div className="p-8">{testimonyFormContent}</div></ScrollArea>
                 </DialogContent>
               </Dialog>
               <Dialog open={isPrayerDialogOpen} onOpenChange={(open) => !open && setIsPrayerDialogOpen(false)}>
-                <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden border-none shadow-2xl text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                  <div className="p-8 border-b bg-muted/10 text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                    <DialogHeader className="text-left text-left text-left text-left text-left text-left text-left text-left text-left">
-                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight text-left text-left text-left text-left text-left text-left text-left">Share Prayer Request</DialogTitle>
-                        <DialogDescription className="text-sm font-medium text-left text-left text-left text-left text-left text-left text-left">Share your request with the Body of Christ.</DialogDescription>
+                <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden border-none shadow-2xl text-left">
+                  <div className="p-8 border-b bg-muted/10">
+                    <DialogHeader>
+                        <DialogTitle className="text-2xl font-black font-headline uppercase tracking-tight">Share Prayer Request</DialogTitle>
+                        <DialogDescription className="text-sm font-medium">Share your request with the Body of Christ.</DialogDescription>
                     </DialogHeader>
                   </div>
-                  <ScrollArea className="max-h-[70vh] text-left text-left text-left text-left text-left text-left text-left text-left text-left text-left"><div className="p-8 text-left text-left text-left text-left text-left text-left text-left text-left text-left">{prayerFormContent}</div></ScrollArea>
+                  <ScrollArea className="max-h-[70vh]"><div className="p-8">{prayerFormContent}</div></ScrollArea>
                 </DialogContent>
               </Dialog>
             </>
@@ -603,7 +613,7 @@ function TestimoniesContent() {
 export default function TestimoniesPage() {
     return (
         <AppShell>
-            <Suspense fallback={<div className="flex justify-center py-20 text-left text-left text-left text-left text-left"><Loader2 className="h-8 w-8 animate-spin text-primary text-left text-left text-left text-left text-left" /></div>}>
+            <Suspense fallback={<div className="flex justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>}>
                 <TestimoniesContent />
             </Suspense>
         </AppShell>

@@ -137,49 +137,6 @@ const SYSTEM_NOTIFICATION_TYPES = [
   'org_invite'
 ];
 
-/**
- * @fileOverview Standard AppShell for BornAgain Global.
- * Moved to default export to ensure reliable evaluation in the App Router.
- */
-export default function AppShell({ children }: { children: React.ReactNode }) {
-  const { user } = useUser();
-  const firestore = useFirestore();
-
-  const unreadChatNotificationsQuery = useMemo(() => {
-    if (!user?.uid || !firestore) return null;
-    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', '==', 'new_chat_message'), where('isRead', '==', false));
-  }, [user?.uid, firestore]);
-  const { data: unreadChatNotifications } = useCollection<Notification>(unreadChatNotificationsQuery);
-
-  const unreadOtherNotificationsQuery = useMemo(() => {
-    if (!user?.uid || !firestore) return null;
-    return query(collection(firestore, `users/${user.uid}/notifications`), where('type', 'in', SYSTEM_NOTIFICATION_TYPES), where('isRead', '==', false));
-  }, [user?.uid, firestore]);
-  const { data: unreadOtherNotifications } = useCollection<Notification>(unreadOtherNotificationsQuery);
-
-  const unreadChatCount = unreadChatNotifications?.length ?? 0;
-  const unreadNotifCount = unreadOtherNotifications?.length ?? 0;
-
-  return (
-    <SearchProvider>
-        <Suspense fallback={
-            <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center text-left">
-                <div className="relative mx-auto w-fit text-left">
-                    <Loader2 className="h-10 w-10 animate-spin text-primary text-left" />
-                </div>
-            </div>
-        }>
-            <ShellInner 
-              unreadChatCount={unreadChatCount} 
-              unreadNotifCount={unreadNotifCount}
-            >
-              {children}
-            </ShellInner>
-        </Suspense>
-    </SearchProvider>
-  );
-}
-
 function CartButton() {
   const { user } = useUser();
   const firestore = useFirestore();
@@ -801,7 +758,7 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
         <Sheet open={!!isProfileIncomplete} onOpenChange={() => {}}>
           <SheetContent side="bottom" className="h-auto max-h-[95dvh] flex flex-col p-0 rounded-t-2xl text-left">
             <div className="p-8 border-b flex-shrink-0 bg-muted/10 pt-[env(safe-area-inset-top)] text-left">
-              <SheetHeader className="text-left flex-shrink-0 p-0 text-left">
+              <SheetHeader className="text-left flex-shrink-0 p-0">
                 <SheetTitle className="text-xl font-bold text-left">Complete Your Profile</SheetTitle>
                 <SheetDescription className="text-xs text-left">Join the global movement by introducing yourself.</SheetDescription>
               </SheetHeader>
