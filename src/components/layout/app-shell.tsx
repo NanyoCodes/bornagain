@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from "next/link";
@@ -66,6 +65,7 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
+  SheetTrigger,
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -104,6 +104,18 @@ const itemColors: Record<string, string> = {
   "/games": "from-primary to-purple-600",
   "/campaigns": "from-rose-500 to-rose-600",
 };
+
+const inspirationalMessages = [
+  "GOD FIRST",
+  "SEEK THE KINGDOM",
+  "POWER IN TESTIMONY",
+  "GLORY TO THE MOST HIGH",
+  "EMPOWERING THE HARVEST",
+  "JESUS IS LORD",
+  "THE HARVEST IS PLENTIFUL",
+  "STAND FIRM IN FAITH",
+  "REJOICE ALWAYS"
+];
 
 const SYSTEM_NOTIFICATION_TYPES = [
   'campaign_join', 
@@ -584,6 +596,7 @@ function ShellInner({ children, unreadChatCount, unreadNotifCount }: { children:
     const forceSplash = typeof window !== 'undefined' ? sessionStorage.getItem('testify_force_splash') === 'true' : false;
     const now = Date.now();
 
+    const SPLASH_COOLDOWN = 12 * 60 * 60 * 1000;
     if (forceSplash || !lastShown || now - parseInt(lastShown || '0', 10) > SPLASH_COOLDOWN) {
         if (forceSplash) sessionStorage.removeItem('testify_force_splash');
         setShowSplash(true);
